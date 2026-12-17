@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      CAPTURE_REVISION: '75b0ae7d028a28dd5bdbaba84f60615e5b4605df'
+      CAPTURE_REVISION: '896d119552d8a879ab230070eb7237e1fbf2676b'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
