@@ -24,7 +24,7 @@ The unknown device is a calibrated controlled Hermitian reflection $`O`$, so $`O
 
 ```math
 F=\langle\psi|O|\psi\rangle,\qquad
-v=E^\dagger O\psi,\quad y_j=a_j\operatorname{Re}v_j,\qquad
+v=E^\dagger O\psi,\quad y_j=a_j\mathrm{Re}\,v_j,\qquad
 \theta'=\theta-\beta y,\quad \beta=2\eta.
 ```
 

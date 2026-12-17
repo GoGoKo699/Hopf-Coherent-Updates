@@ -36,7 +36,7 @@ Each requested batch must be correct jointly with probability at least $`2/3`$ f
 Purify the algorithm and average over uniform signs. For a fixed request history write $`\xi_s`$ for its normalized joint state. Let
 
 ```math
-h_j=1-\mathbb{E}_s \operatorname{Re}\langle\xi_s|\xi_{s^{(j)}}\rangle ,
+h_j=1-\mathbb{E}_s \mathrm{Re}\,\langle\xi_s|\xi_{s^{(j)}}\rangle ,
 ```
 
 where $`s^{(j)}`$ flips one bit. Initially $`h_j=0`$. To answer bit $`j`$ with error at most $`\delta\lt 1/2`$ for every input one needs $`h_j\ge c_\delta=1-2\sqrt{\delta(1-\delta)}`$, by binary distinguishability. The same applies just before any later decoder that has no objective access.
@@ -65,7 +65,7 @@ This proves the stated worst-case order even with arbitrary preprocessing and qu
 
 **Ordinary gradient variant.** For the small ordinary step on this family the last angles are $`\pi/4-\beta s_j/K`$. All preceding derivatives vanish because $`B_s`$ has its final qubit in the tangent sector. Storing the angles to accuracy $`\beta/(3K)`$ still reveals the signs and costs order $`K`$ before a late arbitrary address.
 
-In contrast, an exact live frame needs at most three objective calls here. Prepare $`B_s=O_s A`$ and project the prepared index onto a coherent address $`j`$ and the last qubit onto $`t`$. This encodes $`D_s/\sqrt{K}`$ for $`D_s=\operatorname{diag}(s_j)`$. The correction after the old frame is
+In contrast, an exact live frame needs at most three objective calls here. Prepare $`B_s=O_s A`$ and project the prepared index onto a coherent address $`j`$ and the last qubit onto $`t`$. This encodes $`D_s/\sqrt{K}`$ for $`D_s=\mathrm{diag}(s_j)`$. The correction after the old frame is
 
 ```math
 \cos(\beta/K)I-\sin(\beta/K)D_s\otimes R(\pi/2).

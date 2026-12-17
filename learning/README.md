@@ -75,7 +75,7 @@ first leaf, called the marker. Thus
 
 ```math
 y_j=\tfrac{1}{2}\partial_j F
-   =a_j\operatorname{Re}\langle e_j|O|\psi\rangle,
+   =a_j\mathrm{Re}\,\langle e_j|O|\psi\rangle,
 \qquad
 \theta'_j=\theta_j-\beta y_j.
 ```

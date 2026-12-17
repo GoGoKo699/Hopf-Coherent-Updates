@@ -74,7 +74,7 @@ Here $`|j\rangle`$ denotes the corresponding marker and $`s_j\in\{-1,1\}`$. The 
 Given an ordinary string $`z`$, let $`\rho_z`$ be the processor's output on the root input, averaging all remaining randomness. This density matrix can be evaluated to arbitrary accuracy at no objective charge. Crucially, the processor has no other information about $`s`$. With $`\sigma_s=|\psi_s'\rangle\langle\psi_s'|`$, the averaged-channel promise gives
 
 ```math
-\mathbb{E}_z(1-\operatorname{Tr}\rho_z\sigma_s)\le\epsilon,\qquad
+\mathbb{E}_z(1-\mathrm{Tr}\,\rho_z\sigma_s)\le\epsilon,\qquad
 \mathbb{E}_z\|\rho_z-\sigma_s\|_1^2\le4\epsilon .
 ```
 

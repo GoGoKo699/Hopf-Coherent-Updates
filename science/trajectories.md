@@ -8,7 +8,7 @@ Use the [model](model.md) with one fixed real reflection and $`0\lt \beta\le1/8`
 
 ## The obstruction in one qubit
 
-Use $`O_x=R(x)\operatorname{diag}(1,-1)`$ and start at $`\theta_0=0`$. The objective is $`\cos(2\theta-x)`$. Set $`u_t=\theta_t-x/2`$. The update is
+Use $`O_x=R(x)\mathrm{diag}(1,-1)`$ and start at $`\theta_0=0`$. The objective is $`\cos(2\theta-x)`$. Set $`u_t=\theta_t-x/2`$. The update is
 
 ```math
 u_{t+1}=f(u_t)=u_t+\beta\sin(2u_t).

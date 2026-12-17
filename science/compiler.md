@@ -23,7 +23,7 @@ where $`j\prec k`$ denotes strict ancestry. Differentiate the rotations once or 
 
 ## A formula for all changed rotations
 
-Use $`D_y=\operatorname{diag}(y)`$, $`B=D_y S^\dagger`$ and $`R_{jk}=\mathbf{1}_{d_k\lt d_j} y_jy_k\langle s_j,s_k\rangle`$, with $`d_j`$ the depth. Define
+Use $`D_y=\mathrm{diag}(y)`$, $`B=D_y S^\dagger`$ and $`R_{jk}=\mathbf{1}_{d_k\lt d_j} y_jy_k\langle s_j,s_k\rangle`$, with $`d_j`$ the depth. Define
 
 ```math
 L=[B^\dagger\ \ E],\quad
@@ -62,7 +62,7 @@ This is less than $`3.3`$ at $`\beta=1/8`$. Truncate by **total Taylor degree**,
 
 ## Precision and its converse
 
-For complex $`t`$ the squared norm of a pair $`(b,x_j)`$ after its rotation is bounded by $`c(|b|^2+|x_j|^2)+2s|b||x_j|`$, where $`u=|\operatorname{Im}(t)\beta y_j|`$, $`c=\cosh(2u)`$ and $`s=\sinh(2u)`$. The cross term is at most $`(s^2/c)|b|^2+c|x_j|^2`$. Use the bound
+For complex $`t`$ the squared norm of a pair $`(b,x_j)`$ after its rotation is bounded by $`c(|b|^2+|x_j|^2)+2s|b||x_j|`$, where $`u=|\mathrm{Im}\,(t)\beta y_j|`$, $`c=\cosh(2u)`$ and $`s=\sinh(2u)`$. The cross term is at most $`(s^2/c)|b|^2+c|x_j|^2`$. Use the bound
 
 ```math
 c+s^2/c=\cosh(2u)(1+\tanh^2(2u))\le e^{6u^2}.
@@ -71,7 +71,7 @@ c+s^2/c=\cosh(2u)(1+\tanh^2(2u))\le e^{6u^2}.
 Charge each fresh marker twice in the initial squared-norm budget and consume it once. This gives
 
 ```math
-\|W(\theta-t\beta y)\|\le\sqrt{2} e^{3\beta^2|\operatorname{Im}t|^2},\qquad
+\|W(\theta-t\beta y)\|\le\sqrt{2} e^{3\beta^2|\mathrm{Im}\,t|^2},\qquad
 \|[t^k]W(\theta-t\beta y)\|\le\sqrt{2}(6e\beta^2/k)^{k/2}.
 ```
 
@@ -79,7 +79,7 @@ The second estimate is Cauchy's bound on the circle of radius $`\sqrt{k/(6\beta^
 
 For clarity, let $`A`$ denote the prepared linear combination, $`\Pi`$ its projection onto clean work, and $`S_0=I-2\Pi`$. Use $`(-A S_0 A^\dagger S_0)^3 A`$. On singular subspaces of the projected block this gives the stated odd polynomial, whose operator Lipschitz constant is bounded by telescoping the fixed products of the block and its adjoint. For unitary target $`V`$, $`\|UJ-JV\|^2\le2\|J^\dagger UJ-V\|`$.
 
-**Converse.** Take one split at zero and $`O_x=R(x)\operatorname{diag}(1,-1)`$. The updated state's Pauli $`X`$ mean is $`-\sin(2\beta\sin x)`$. A $`q`$-query output mean is a trigonometric polynomial of degree at most $`2q`$. Its missing odd Fourier coefficient at $`k=2q+1`$ has target magnitude $`J_k(2\beta)\sim\beta^k/k!`$. Uniform error must dominate this coefficient up to a constant. Stirling's bound gives the claimed lower order. Embedding at the root with inactive other directions gives the same obstruction for every depth.
+**Converse.** Take one split at zero and $`O_x=R(x)\mathrm{diag}(1,-1)`$. The updated state's Pauli $`X`$ mean is $`-\sin(2\beta\sin x)`$. A $`q`$-query output mean is a trigonometric polynomial of degree at most $`2q`$. Its missing odd Fourier coefficient at $`k=2q+1`$ has target magnitude $`J_k(2\beta)\sim\beta^k/k!`$. Uniform error must dominate this coefficient up to a constant. Stirling's bound gives the claimed lower order. Embedding at the root with inactive other directions gives the same obstruction for every depth.
 
 ## What is stored?
 
