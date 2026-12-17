@@ -1,0 +1,71 @@
+# Sources and related work
+
+[Project overview](../README.md) · [Research notes](../science/README.md) · [BibTeX](references.bib)
+
+## From a gradient to an operation
+
+[Lin and Chen](https://arxiv.org/abs/2610.14177) give the addressed Hopf
+frame, the shared parity measurement and the coordinate gradient in
+Eqs. (18)–(20) and (47). The [model](../science/model.md) keeps the
+sign of the amplitude entering each split. The question here is how to
+apply the **entire frame after one specified gradient step**, including
+its action on inputs orthogonal to the root.
+
+Coherent optimization has several precedents.
+[Verdon, Pye and Broughton](https://arxiv.org/abs/1806.09729) develop
+Baqprop and [Rebentrost et al.](https://arxiv.org/abs/1612.01789) study
+gradient and Newton steps for constrained polynomial optimization.
+[Acedo et al.](https://arxiv.org/abs/2609.03640) evolve a parameter
+register under a loss Hamiltonian. [Wesołowski, Eisert and Pira](https://arxiv.org/abs/2612.15679)
+bound learning in that model using the integrated strength of the loss.
+
+## What can be saved for later?
+
+[Bisio et al.](https://arxiv.org/abs/0903.0543) study storage and retrieval
+of an unknown unitary. [Yang, Renner and Chiribella](https://arxiv.org/abs/2007.10363)
+study the size of a universal program. Here the queried operation is a
+reflection and the operation to be retrieved is a function of it.
+We count calls to the reflection before access ends.
+
+The [reuse experiment](../science/reuse.md) tests one fixed update in
+$`k`$ adaptive uses. A classical program is a hidden random string.
+For each objective and each tester, average the final state over that
+string and the processor's randomness before measuring error. A quantum
+program may be consumed during the interaction. Both face one joint
+test, which can retain a reference and choose later inputs from earlier
+outputs. See [Gutoski](https://arxiv.org/abs/1008.4636) on distinguishing
+interactive strategies. Certifying a particular printed circuit with
+high probability is a [separate guarantee](../science/programs.md).
+
+Three results clarify what copies of a state can supply.
+
+- [Ji, Liu and Song, Theorem 5](https://arxiv.org/abs/1711.00385) replace
+  a reflection query by a reflection about the symmetric subspace of
+  the data and a shared bank of $`m`$ copies. For $`q`$ queries the final
+  trace distance is at most $`2q/\sqrt{m+1}`$.
+- [Schoute et al., Theorem 2.8](https://arxiv.org/abs/2411.03648v2)
+  optimize the reflection channel within the class of processors that
+  apply a unitary linear combination of permutations and discard the program.
+- [Tang, Wright and Zhandry, Lemma 2.9](https://arxiv.org/abs/2510.07622v2)
+  give a single reflection channel with diamond distance $`\delta`$ using
+  $`O(1/\delta)`$ copies. This follows from density matrix exponentiation by
+  [Lloyd, Mohseni and Rebentrost](https://arxiv.org/abs/1307.0401) and
+  its sample analysis by [Kimmel et al.](https://arxiv.org/abs/1608.00281).
+  The same paper by Tang and colleagues also explains why access to an
+  adjoint can differ from access to an entrywise conjugate.
+
+## Tools used in the proofs
+
+| Question | Background |
+| --- | --- |
+| How can amplitudes control an operation? | [Gilyén et al.](https://arxiv.org/abs/1806.01838) on block encodings and singular value transformation, [Berry et al.](https://arxiv.org/abs/1412.4687) on Taylor series and oblivious amplification, [Rattew and Rebentrost](https://arxiv.org/abs/2309.09839) on nonlinear amplitude transformations. |
+| How can a clock estimate a phase? | [Bužek, Derka and Massar, Eq. (10)](https://arxiv.org/abs/quant-ph/9808042) give the asymptotic sine profile. [Berry and Wiseman, Eq. (10)](https://arxiv.org/abs/quant-ph/0009117) give the exact finite sine amplitudes. [Low and Chuang](https://arxiv.org/abs/1610.06546) provide qubitization for the weighted clock evolution. |
+| How can we recover entries? | [Brassard et al.](https://arxiv.org/abs/quant-ph/0005055) on amplitude amplification, [Arunachalam et al.](https://arxiv.org/abs/2002.07688) on quantum coupon collection, [Huggins et al.](https://arxiv.org/abs/2111.09283) on estimating many expectations and [van Apeldoorn et al.](https://arxiv.org/abs/2207.08800) on tomography with preparation unitaries. |
+| What limits the query count? | [Bennett et al.](https://arxiv.org/abs/quant-ph/9701001) on hybrid arguments, [Beals et al.](https://arxiv.org/abs/quant-ph/9802049) on the polynomial method and [Ambainis](https://arxiv.org/abs/quant-ph/0002066) on adversary bounds. [Liu et al.](https://arxiv.org/abs/2011.03185) give a related instability obstruction for nonlinear dynamics. |
+
+For a tutorial, see [de Wolf's lecture notes, version 6](https://arxiv.org/abs/1907.09415v6)
+and the [reading guide](../learning/README.md). For circuit costs, see
+[Low, Kliuchnikov and Schaeffer](https://arxiv.org/abs/1812.00954) on the
+tradeoff between gates and workspace for data lookup. The bounds here
+count objective queries. Looking up old angles, synthesizing rotations,
+preparing clocks and storing the program all require separate resources.
