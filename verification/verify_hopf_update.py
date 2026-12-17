@@ -114,6 +114,36 @@ def path_suite():
     print(f'128 path checks, max norm ratio {worst:.6f} <= 2')
 
 
+def gradient_suite():
+    """Differentiate the objective itself, independently of the marker formula."""
+    random = np.random.default_rng(437)
+    step, worst, count = 1e-5, 0., 0
+    for n in range(1, 6):
+        size = 2**n
+        for trial in range(10):
+            theta = random.uniform(-np.pi, np.pi, size-1)
+            if trial < 2:
+                theta.fill(0)
+            w = random.normal(size=size)
+            if trial % 2:
+                w = w + 1j*random.normal(size=size)
+            w /= norm(w)
+            oracle = np.eye(size) - 2*np.outer(w, w.conj())
+            frame, _, _, tangents, incoming = tree(n, theta)
+            gradient = 2*incoming*(tangents.T @ oracle @ frame[:, 0]).real
+
+            def objective(t):
+                psi = tree(n, t)[0][:, 0]
+                return np.vdot(psi, oracle @ psi).real
+
+            for j, direction in enumerate(np.eye(size-1)):
+                diff = objective(theta+step*direction) - objective(theta-step*direction)
+                worst = max(worst, abs(diff/(2*step) - gradient[j]))
+                count += 1
+    assert count == 570 and worst < 1e-8
+    print(f'{count} objective derivatives, max central difference error {worst:.3g}')
+
+
 def sign_suite():
     max_err = 0.
     plus, tangent = np.array([1., 1.])/np.sqrt(2), np.array([-1., 1.])/np.sqrt(2)
@@ -169,6 +199,7 @@ def fourier_suite():
 
 
 if __name__ == '__main__':
+    gradient_suite()
     frame_suite()
     sign_suite()
     trajectory_suite()

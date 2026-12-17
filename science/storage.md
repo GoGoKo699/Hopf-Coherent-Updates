@@ -17,7 +17,7 @@ p=(1+\|r_H\|^2)/2\ge1/2,\qquad
 \zeta=(|\perp\rangle-r_H)/\sqrt{2p}.
 ```
 
-Each success can be relabeled into the retained list plus one reference symbol. The processor knows the inverse relabeling. Applying the reflection that negates $`\zeta`$ gives a retained column $`r_H/p`$. Attenuate this block by the empirical success fraction $`\hat p`$ using a single controlled rotation. The effective response is a contraction because $`\|r_H\|\le p`$. The associated half-gradient $`\tilde y`$ satisfies
+Each success can be relabeled into the retained list plus one reference symbol. The processor knows the inverse relabeling. Applying the reflection that negates $`\zeta`$ to $`|\perp\rangle`$ and projecting the output block onto the retained markers gives $`r_H/p`$. This projection is part of the block encoding. Attenuate this block by the empirical success fraction $`\hat p`$ using a single controlled rotation. The effective response is a contraction because $`\|r_H\|\le p`$. The associated half-gradient $`\tilde y`$ satisfies
 
 ```math
 \|\tilde y-y\|_2\le \tau+|\hat p-p|.

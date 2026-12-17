@@ -18,6 +18,8 @@ Take one ordinary gradient step. Keep that updated model fixed and ask for $`k`$
 
 These are worst-case **calls to the controlled objective before disconnection**, at fixed small step and sufficiently small fixed error. The processor may spend additional gates and workspace. The classical file may describe an arbitrary quantum algorithm. The proof even allows hidden classical randomness and arbitrary processing between uses.
 
+For one future use, the smallest program needs **$`\Theta(\log(n+1))`$ qubits** at fixed accuracy. This counts all information saved about the objective. The known old circuit and workspace for running the program are separate.
+
 The quantum program stores a coherent response to the objective. A circuit uses it to change the rotations throughout the tree. If the response must instead fit in an ordinary file, the file can be inspected repeatedly. On a hard family this would reveal many independent signs. Preparing such a file takes more calls.
 
 [Read the one-use comparison](science/programs.md) · [Follow the repeated-use proof](science/reuse.md) · [Check the memory cost](science/storage.md)
