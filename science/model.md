@@ -14,7 +14,7 @@ R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmat
 
 The anchors are the leftmost leaves of its two children. Apply parent rotations before descendants. Write $`W=W(\theta)`$ for the whole frame, $`\psi=W|0\rangle`$, and $`P`$ for the map selecting the nonzero input markers, one right anchor per node. Let $`E=WP^\dagger`$ have columns $`e_j`$. Write $`S=[s_j]`$ for the normalized states obtained by starting at the node's left anchor and applying its split and all descendants. The signed amplitude arriving at that split from the original root input is $`a_j`$. Then $`\partial_j\psi=a_je_j`$ and $`\sum_{j\text{ at depth }d} a_j^2=1`$.
 
-**Two-qubit example.** With leaves in binary order, the three rotations act on pairs $`(0,2)`$, $`(0,1)`$ and $`(2,3)`$ in that order. The markers are $`2,1,3`$. The incoming weights are $`1,\cos\theta_1,\sin\theta_1`$. The first output column is the state. The other three columns each replace one local split by its orthogonal complement, with descendants still applied. This is why a circuit preparing just the first column need not implement the frame.
+**Two-qubit example.** With leaves in binary order, the three rotations act on pairs $`(0,2)`$, $`(0,1)`$ and $`(2,3)`$ in that order. The markers are $`2,1,3`$. The incoming weights are $`1,\cos\theta_1,\sin\theta_1`$. The first output column is the state. Each other column starts at the right anchor of its own split. That split sends it into the orthogonal complement of the local incoming column. Descendant rotations then propagate it within that subtree, with zero amplitude outside. This is why a circuit preparing just the first column need not implement the frame.
 
 For arbitrary depth the marker at depth $`d`$, offset $`r`$ from the left, is $`(2r+1)2^{n-d-1}`$. These markers partition the nonzero input labels by trailing zeros. Previously applied rotations leave a fresh marker untouched. Differentiating the local rotation exchanges the incoming column with its complement, giving the derivative above even for negative or zero incoming weights.
 
@@ -24,7 +24,7 @@ The unknown device is a calibrated controlled Hermitian reflection $`O`$, so $`O
 
 ```math
 F=\langle\psi|O|\psi\rangle,\qquad
-v=E^\dagger O\psi,\quad y_j=a_j\operatorname{Re}v_j,\qquad
+v=E^\dagger O\psi,\quad y_j=a_j\mathrm{Re}\,v_j,\qquad
 \theta'=\theta-\beta y,\quad \beta=2\eta.
 ```
 
@@ -48,6 +48,6 @@ All comparisons use worst-case calls to the unknown objective over the indicated
 
 For a detached program the operational error is the supremum of the trace norm of the difference of the final states over all testers, **after averaging over private construction outcomes**. There is no factor $`1/2`$ here. At one use this is the diamond norm of a channel difference. At $`k`$ uses a tester may retain a reference, run arbitrary operations between forward calls and choose later inputs adaptively. It cannot access private work. The ideal device applies the same frame on every use. The approximation concerns the entire interaction. A new training step instead changes the frame.
 
-We use $`n\ge2`$, a fixed $`0\lt \beta\le1/8`$ and real objectives for the detached results. A constant error always means sufficiently small relative to that fixed step. Unrestricted basis inputs are essential. Measuring only a population or testing a single prepared state need not detect the same errors.
+We use $`n\ge2`$, a fixed $`0\lt \beta\le1/8`$ and real objectives for the detached results. A constant error always means sufficiently small relative to that fixed step. The guarantee covers every input. Some lower bounds already use the root alone. Repeated-use testers may feed outputs back into the circuit. A check on the root alone cannot certify the entire frame.
 
 See [the live circuit](compiler.md), [detached programs](programs.md) and [repeated use](reuse.md).

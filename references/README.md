@@ -4,7 +4,8 @@
 
 ## From a gradient to an operation
 
-[Lin and Chen](https://arxiv.org/abs/2610.14177) give the addressed Hopf
+[Lin and Li](https://arxiv.org/abs/2607.14231) introduce the Hopf ansatz
+and its diagonal metric. [Lin and Chen](https://arxiv.org/abs/2610.14177) give the addressed Hopf
 frame, the shared parity measurement and the coordinate gradient in
 Eqs. (18)–(20) and (47). The [model](../science/model.md) keeps the
 sign of the amplitude entering each split. The question here is how to
@@ -23,9 +24,18 @@ bound learning in that model using the integrated strength of the loss.
 
 [Bisio et al.](https://arxiv.org/abs/0903.0543) study storage and retrieval
 of an unknown unitary. [Yang, Renner and Chiribella](https://arxiv.org/abs/2007.10363)
-study the size of a universal program. Here the queried operation is a
-reflection and the operation to be retrieved is a function of it.
-We count calls to the reflection before access ends.
+study the size of a universal program.
+[Yoshida, Miyazaki and Murao](https://arxiv.org/abs/2507.10784) show a
+quantum advantage when the operation to retrieve is the queried isometry
+itself. [Hashimoto, Yoshida and Murao](https://arxiv.org/abs/2611.02441)
+use randomized classical programs to cancel first-order channel errors
+and study program size for smooth families of unitaries.
+
+Here the device supplies a reflection. The operation to retrieve is a
+different unitary, the frame determined by a gradient step. We count
+calls to the reflection before access ends as the tree depth and the
+number of later uses vary. The classical comparison allows randomized
+programs, including first-order cancellation.
 
 The [reuse experiment](../science/reuse.md) tests one fixed update in
 $`k`$ adaptive uses. A classical program is a hidden random string.
@@ -42,7 +52,7 @@ Three results clarify what copies of a state can supply.
 - [Ji, Liu and Song, Theorem 5](https://arxiv.org/abs/1711.00385) replace
   a reflection query by a reflection about the symmetric subspace of
   the data and a shared bank of $`m`$ copies. For $`q`$ queries the final
-  trace distance is at most $`2q/\sqrt{m+1}`$.
+  trace distance (half the trace norm) is at most $`2q/\sqrt{m+1}`$.
 - [Schoute et al., Theorem 2.8](https://arxiv.org/abs/2411.03648v2)
   optimize the reflection channel within the class of processors that
   apply a unitary linear combination of permutations and discard the program.

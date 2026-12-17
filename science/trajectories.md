@@ -8,13 +8,13 @@ Use the [model](model.md) with one fixed real reflection and $`0\lt \beta\le1/8`
 
 ## The obstruction in one qubit
 
-Use $`O_x=R(x)\operatorname{diag}(1,-1)`$ and start at $`\theta_0=0`$. The objective is $`\cos(2\theta-x)`$. Set $`u_t=\theta_t-x/2`$. The update is
+Use $`O_x=R(x)\mathrm{diag}(1,-1)`$ and start at $`\theta_0=0`$. The objective is $`\cos(2\theta-x)`$. Set $`u_t=\theta_t-x/2`$. The update is
 
 ```math
 u_{t+1}=f(u_t)=u_t+\beta\sin(2u_t).
 ```
 
-For $`x=0`$ the angle stays at zero. Fix $`0\lt c\lt \pi/8`$ and take $`u_0=f^{-T_0}(c)`$ on the increasing branch between zero and $`c`$, with $`x=-2u_0`$. The final angle is $`c-u_0`$. On this interval $`f(u)\ge(1+\beta)u`$. For $`\lambda=1+2\beta`$, the logarithm of $`f(u)/(\lambda u)`$ is $`O_\beta(u^2)`$ and its sum along the orbit stays bounded by the backward geometric estimate. Thus $`u_0=\Theta_{\beta,c}(\lambda^{-T_0})`$. The two objectives differ by at most $`2u_0`$ in operator norm. Replacing calls one at a time bounds the output distance by $`2q u_0`$ after $`q`$ calls. A constant target separation forces $`\Omega_\beta(\lambda^{T_0})`$ calls.
+For $`x=0`$ the angle stays at zero. Fix $`0\lt c\lt \pi/8`$ and take $`u_0=f^{-T_0}(c)`$ on the increasing branch between zero and $`c`$, with $`x=-2u_0`$. The final angle is $`c-u_0`$. On this interval $`f(u)\ge(1+\beta)u`$. For $`\lambda=1+2\beta`$, the logarithm of $`f(u)/(\lambda u)`$ is $`O_\beta(u^2)`$ and its sum along the orbit stays bounded by the backward geometric estimate. Thus $`u_0=\Theta_{\beta,c}(\lambda^{-T_0})`$. The two objectives differ by at most $`2u_0`$ in operator norm. Replacing calls one at a time bounds the output trace distance (half the trace norm) by $`2q u_0`$ after $`q`$ calls. A constant target separation forces $`\Omega_\beta(\lambda^{T_0})`$ calls.
 
 For this one-parameter family the exponential base is tight at fixed error. The product $`O_x Z`$ is a rotation with a known eigenbasis. Phase estimation determines $`x`$ modulo $`2\pi`$ to $`O(\epsilon/\lambda^{T_0})`$ with constant high probability using $`O(\lambda^{T_0}/\epsilon)`$ calls. Iterating the scalar recursion with that value incurs at most $`(\lambda^{T_0}+1)|\delta x|/2`$ angle error, with the nearest periodic representative. This gives the matching fixed-accuracy state bound, allowing a constant failure probability as small as the fixed error requires.
 
@@ -25,7 +25,7 @@ For every interval $`I`$ of depths, including the empty one, implement the zero-
 Let $`w_d`$ be the sum of absolute scalar weights at degree $`d`$ before amplification. All other factors are block contractions. For $`r=3/2`$ the majorant from [the one-step construction](compiler.md) gives
 
 ```math
-\sum_d w_d r^d\le 1+\frac{4h(r)}{1-2h(r)}<\infty,\qquad
+\sum_d w_d r^d\le 1+\frac{4h(r)}{1-2h(r)}\lt\infty,\qquad
 h(r)=2(e^{\beta r}-1).
 ```
 
@@ -34,7 +34,7 @@ To target block error $`\delta\lt 1`$, at degree $`d`$ ask the preceding step fo
 Pad coherently selected branches to the longest query list, routing registers to a common port and enabling each primitive type conditionally. Nonquery control logic can be expensive. If $`Q_t`$ counts calls to both the objective and the original interval-controlled frame, $`Q_0=1`$ and
 
 ```math
-Q_t(\delta)\le C\max_{d:\delta_d<1}(d+1)Q_{t-1}(\delta_d).
+Q_t(\delta)\le C\max_{d:\delta_d\lt 1}(d+1)Q_{t-1}(\delta_d).
 ```
 
 On any maximizing path, $`b\sum_i d_i \lt \log(1/\delta)+T_0\log K_0`$. Apply the arithmetic-geometric mean inequality to $`\prod_i(d_i+1)`$. Taking $`\delta=\epsilon^2/2`$ gives the clean-isometry upper bound

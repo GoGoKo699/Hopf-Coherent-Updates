@@ -36,7 +36,7 @@ Each requested batch must be correct jointly with probability at least $`2/3`$ f
 Purify the algorithm and average over uniform signs. For a fixed request history write $`\xi_s`$ for its normalized joint state. Let
 
 ```math
-h_j=1-\mathbb{E}_s \operatorname{Re}\langle\xi_s|\xi_{s^{(j)}}\rangle ,
+h_j=1-\mathbb{E}_s \mathrm{Re}\,\langle\xi_s|\xi_{s^{(j)}}\rangle ,
 ```
 
 where $`s^{(j)}`$ flips one bit. Initially $`h_j=0`$. To answer bit $`j`$ with error at most $`\delta\lt 1/2`$ for every input one needs $`h_j\ge c_\delta=1-2\sqrt{\delta(1-\delta)}`$, by binary distinguishability. The same applies just before any later decoder that has no objective access.
@@ -65,7 +65,7 @@ This proves the stated worst-case order even with arbitrary preprocessing and qu
 
 **Ordinary gradient variant.** For the small ordinary step on this family the last angles are $`\pi/4-\beta s_j/K`$. All preceding derivatives vanish because $`B_s`$ has its final qubit in the tangent sector. Storing the angles to accuracy $`\beta/(3K)`$ still reveals the signs and costs order $`K`$ before a late arbitrary address.
 
-In contrast, an exact live frame needs at most three objective calls here. Prepare $`B_s=O_s A`$ and project the prepared index onto a coherent address $`j`$ and the last qubit onto $`t`$. This encodes $`D_s/\sqrt{K}`$ for $`D_s=\operatorname{diag}(s_j)`$. The correction after the old frame is
+In contrast, an exact live frame needs at most three objective calls here. Prepare $`B_s=O_s A`$ and project the prepared index onto a coherent address $`j`$ and the last qubit onto $`t`$. This encodes $`D_s/\sqrt{K}`$ for $`D_s=\mathrm{diag}(s_j)`$. The correction after the old frame is
 
 ```math
 \cos(\beta/K)I-\sin(\beta/K)D_s\otimes R(\pi/2).
@@ -84,7 +84,7 @@ x_j=w_j\langle e_j|O|A\rangle,\qquad
 D(R)=\sqrt{\sum_{j\in R}w_j^2}.
 ```
 
-A layer with parent probabilities $`p_j\gt 0`$ has $`w_j=\sqrt{p_j}`$ for half the ordinary gradient, $`w_j=1/\sqrt{p_j}`$ for half the natural gradient. Fix a nonempty finite family of possible request sets $`\mathcal{F}`$ and $`B_0`$ rounds. Each set is announced just before its answers are due. Charge all objective calls, including preprocessing. Demand joint accuracy $`\epsilon`$ on each announced set with probability at least $`2/3`$ for every fixed schedule and each round separately. This does not promise simultaneous success over all rounds.
+For a signed Hopf layer, put $`p_j=a_j^2\gt 0`$ and absorb the known sign of $`a_j`$ into the tangent direction used in this experiment. The positive weights are $`w_j=\sqrt{p_j}`$ for half the ordinary gradient and $`w_j=1/\sqrt{p_j}`$ for half the natural gradient. Fix a nonempty finite family of possible request sets $`\mathcal{F}`$ and $`B_0`$ rounds. Each set is announced just before its answers are due. Charge all objective calls, including preprocessing. Demand joint accuracy $`\epsilon`$ on each announced set with probability at least $`2/3`$ for every fixed schedule and each round separately. This does not promise simultaneous success over all rounds.
 
 For $`\epsilon \sqrt{\sum_j w_j^{-2}}\le1/4`$, the worst-case query law is
 
@@ -104,6 +104,6 @@ At each frequency tuple prepare the known vector $`\sum_j w_j\omega_j e_j/\Lambd
 
 Just before each request let $`C`$ contain all coordinates with $`h_j\ge c_{1/3}/2`$. The preceding calls have cost at least a constant times $`D(C)/\epsilon`$. Pick a set $`R`$ maximizing $`D(R\setminus C)`$. This schedule depends only on the algorithm and its averaged progress for a fixed prefix, so it can be fixed in advance independently of signs and measurement results. The additional cost that round is at least a constant times $`D(R\setminus C)/\epsilon`$ since each fresh address needs positive constant progress. Choose the cheapest round of the resulting schedule. Its cost is at most $`Q/B_0`$, and its preceding cost at most $`Q`$. That round's $`C`$ witnesses the displayed minimum at most a constant times $`\epsilon Q`$.
 
-For all size-$`r`$ menus and equal weights the formula reduces to $`\Theta(w\min\{\sqrt{K},B_0\sqrt{r}\}/\epsilon)`$. For unequal weights the corresponding order is $`\epsilon^{-1}`$ times the Euclidean norm of the largest $`\min(K,B_0^2r)`$ weights. To see this, store those largest coordinates first. Each remaining weight is at most their norm divided by $`B_0\sqrt{r}`$ when a remainder exists. Conversely the largest set left uncovered can be partitioned into at most $`B_0^2`$ groups of at most $`r`$ members, so its norm is bounded by $`B_0`$ times the maximal remaining menu norm.
+For all size-$`r`$ menus and equal weights the formula reduces to $`\Theta(w\min\{\sqrt{K},B_0\sqrt{r}\}/\epsilon)`$. For unequal weights the corresponding order is $`\epsilon^{-1}`$ times the Euclidean norm of the largest $`\min(K,B_0^2r)`$ weights. To see this, store those largest coordinates first. Each remaining weight is at most their norm divided by $`B_0\sqrt{r}`$ when a remainder exists. Conversely, fix any stored set $`C`$. Among the largest $`\min(K,B_0^2r)`$ coordinates, the part in $`C`$ has norm at most $`D(C)`$. The rest can be partitioned into at most $`B_0^2`$ groups of at most $`r`$ members, so its norm is bounded by $`B_0`$ times the maximal remaining menu norm.
 
 No uniform polynomial bound on gate count for the weighted packet preparation is required for the query statement. For ordinary updates, [the path bound](programs.md) converts the simultaneous angle guarantee into an operator guarantee.

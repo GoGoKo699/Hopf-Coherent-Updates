@@ -74,11 +74,11 @@ Here $`|j\rangle`$ denotes the corresponding marker and $`s_j\in\{-1,1\}`$. The 
 Given an ordinary string $`z`$, let $`\rho_z`$ be the processor's output on the root input, averaging all remaining randomness. This density matrix can be evaluated to arbitrary accuracy at no objective charge. Crucially, the processor has no other information about $`s`$. With $`\sigma_s=|\psi_s'\rangle\langle\psi_s'|`$, the averaged-channel promise gives
 
 ```math
-\mathbb{E}_z(1-\operatorname{Tr}\rho_z\sigma_s)\le\epsilon,\qquad
+\mathbb{E}_z(1-\mathrm{Tr}\,\rho_z\sigma_s)\le\epsilon,\qquad
 \mathbb{E}_z\|\rho_z-\sigma_s\|_1^2\le4\epsilon .
 ```
 
-The second inequality uses pure-state trace distance. The squared Euclidean error in one column is bounded by the squared trace norm. Reading signs therefore gives mean bit error at most $`4\epsilon/(0.97\beta\lambda)^2`$. Set $`\lambda=10\sqrt\epsilon/\beta`$. This is below $`1/2`$ by a constant. Flipping one sign changes $`w_s`$ by $`\sqrt{2/n}\lambda`$ in one orthogonal direction. The [overlap bound](lookup.md#progress-under-one-reflection) then forces $`\Omega(n/\lambda)`$ calls, proving the averaged lower bound. The decoding proof would fail for an unknown quantum program, since the builder cannot simply read its classical description.
+The second inequality uses pure-state trace distance. The squared Euclidean error in one column is bounded by the squared trace norm. Reading signs therefore gives mean bit error at most $`4\epsilon/(0.97\beta\lambda)^2`$. Setting $`\lambda=10\sqrt\epsilon/\beta`$ makes this error fraction at most $`4/(9.7)^2\lt 1/2`$. Flipping one sign changes $`w_s`$ by $`\sqrt{2/n}\lambda`$ in one orthogonal direction. The [overlap bound](lookup.md#progress-under-one-reflection) then forces $`\Omega(n/\lambda)`$ calls, proving the averaged lower bound. The decoding proof would fail for an unknown quantum program, since the builder cannot simply read its classical description.
 
 ## A description that is itself reliable
 

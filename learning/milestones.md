@@ -46,7 +46,7 @@ explains why the inverse frame can separate the responses.
 **Depends on 2.** [Gradient and oracle](../science/model.md#the-update)
 
 Differentiate $`F=\langle\psi|O|\psi\rangle`$ to obtain
-$`y_j=a_j\operatorname{Re}\langle e_j|O|\psi\rangle`$ for half the
+$`y_j=a_j\mathrm{Re}\,\langle e_j|O|\psi\rangle`$ for half the
 gradient. Check that $`\sum_{j\text{ at depth }d}a_j^2=1`$.
 This identity later controls how much information a sample can carry.
 Count the objective call separately from the two frame traversals.

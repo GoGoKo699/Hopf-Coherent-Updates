@@ -75,6 +75,9 @@ def classical_repeats():
 def clock_test():
     rng = np.random.default_rng(15)
     worst, alias = 0., 0.
+    probe = np.eye(2).ravel()/np.sqrt(2)
+    witness = None
+    repeated = 0
     for m in (2, 5, 8, 19):
         l = np.arange(m)
         amplitude = np.sqrt(2/(m+1))*np.sin(np.pi*(l+1)/(m+1))
@@ -89,19 +92,45 @@ def clock_test():
                     alias = max(alias, residual)
                     continue
                 worst = max(worst, residual)
-                # Repeat the SAME noise sample k times amid known unitaries.
+                if m == 5 and grid == 11 and abs(phase) < 1e-12:
+                    # On |0>, two aligned rotations give sin²(e1+e2).
+                    shared = prob @ np.sin(2*e)**2
+                    fresh = prob @ (np.sin(e[:, None]+e[None, :])**2) @ prob
+                    witness = shared, fresh
+                    np.testing.assert_allclose(witness, (11/24, 95/288),
+                                               rtol=0, atol=1e-13)
+                # A real two-dimensional QR mixer can be a reflection,
+                # cancelling the same rotation error on every second use.
+                # Use complex gates coupling the qubit to retained memory.
                 for k in (1, 2, 6):
-                    mixer = [np.linalg.qr(rng.normal(size=(2, 2)))[0] for _ in range(k)]
+                    mixer = [np.linalg.qr(rng.normal(size=(4, 4))
+                                         + 1j*rng.normal(size=(4, 4)))[0]
+                             for _ in range(k)]
+
                     def interaction(error):
                         c, s = np.cos(error), np.sin(error)
-                        R = np.array([[c, -s], [s, c]])
-                        A = np.eye(2)
+                        R = np.kron([[c, -s], [s, c]], np.eye(2))
+                        A = np.eye(4)
                         for gate in mixer:
                             A = R @ gate @ A
                         return A
-                    mean = sum(p*interaction(x) for p, x in zip(prob, e))
-                    require(NORM(mean-interaction(0), 2) <= k*k*(1-gamma)+1e-12,
-                            "correlated clock bound")
+
+                    ideal = interaction(0)
+                    paths = np.stack([interaction(x) for x in e])
+                    mean = np.einsum('i,ijk->jk', prob, paths)
+                    bias = NORM(mean-ideal, 2)
+                    require(bias <= k*k*(1-gamma)+1e-12, "correlated clock bound")
+                    actual = paths @ probe
+                    target = ideal @ probe
+                    diff = (actual.T*prob) @ actual.conj() - np.outer(target, target.conj())
+                    error = np.abs(np.linalg.eigvalsh(diff)).sum()
+                    require(error <= 4*k*k*(1-gamma)+1e-12, "joint trace norm")
+                    if k > 1:
+                        require(min(bias, error) > 1e-10, "repeated error cancelled")
+                        repeated += 1
+    require(witness is not None and repeated == 208, "missing reuse cases")
+    print(f"{repeated} repeated clock tests, shared vs fresh outcome probabilities "
+          f"{witness[0]:.6f} vs {witness[1]:.6f}")
     require(worst < 1e-12 and alias > .1, "clock moment or alias control")
     print(f"Sine clock error {worst:.2g}, undersized grid error {alias:.3f}")
 
