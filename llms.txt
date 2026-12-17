@@ -1,0 +1,26 @@
+# Hopf Coherent Updates
+
+> Given a known real Hopf tree and temporary access to an objective reflection, what must a builder save to run the updated operation after access ends?
+
+## Fast routes
+
+- [Overview](README.md) gives the fixed-error rates and scope.
+- [Science index](science/README.md) maps results to proofs.
+- [Worked examples](learning/README.md) start at one split. Follow the [30 milestones](learning/milestones.md) to learn the project.
+- [Related work](references/README.md) and [BibTeX](references/references.bib) distinguish inherited tools from project claims.
+
+## Research questions
+
+- Which inputs, which norm and what access? [The model](science/model.md) defines calibration, signed incoming amplitudes and three output conventions.
+- Can the gradient act without numerical readout? [One-step compiler](science/compiler.md) proves a complete-frame query bound via ordered changes and a Taylor expansion.
+- Is a classical file as good as a quantum register? [One-use programs](science/programs.md) compares average channels and separately prices a reliable printed description.
+- Do the hidden random angles get drawn again each time? [Reuse](science/reuse.md) treats correlated mistakes across k forward calls and an arbitrary adaptive tester.
+- What quantum memory survives? [Storage](science/storage.md) gives compression and a late-choice lower bound.
+- What does it cost to request angles? [Lookup](science/lookup.md) covers a natural-gradient example, an ordinary-step variant and weighted responses to successive menus.
+- Is the objective real? [Complex access](science/complex.md) depends on whether the entrywise conjugate is supplied.
+- Can repeated training be sped up? [Trajectories](science/trajectories.md) proves worst-case instability for a prescribed orbit.
+- How do I test the algebra? [Finite verification](verification/README.md) lists commands, controls and limitations.
+
+## Interpretation
+
+Reuse holds the learned frame fixed. Training computes a new response each time. The main program comparison allows a classical record to control a quantum computer and compares the same averaged interaction. The reliable-description bound is a different guarantee. Calls to the objective, stored qubits and execution gates are distinct resources. No free QRAM or speedup for a training application is established.
