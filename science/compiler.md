@@ -62,7 +62,13 @@ This is less than $`3.3`$ at $`\beta=1/8`$. Truncate by **total Taylor degree**,
 
 ## Precision and its converse
 
-For complex $`t`$ the squared norm of a pair $`(b,x_j)`$ after its rotation is bounded by $`c(|b|^2+|x_j|^2)+2s|b||x_j|`$, where $`u=|\operatorname{Im}(t)\beta y_j|`$, $`c=\cosh(2u)`$ and $`s=\sinh(2u)`$. The cross term is at most $`(s^2/c)|b|^2+c|x_j|^2`$. Since $`c+s^2/c=\cosh(2u)(1+\tanh^2(2u))\le e^{6u^2}`$, charge each fresh marker twice in the initial squared-norm budget and consume it once. This gives
+For complex $`t`$ the squared norm of a pair $`(b,x_j)`$ after its rotation is bounded by $`c(|b|^2+|x_j|^2)+2s|b||x_j|`$, where $`u=|\operatorname{Im}(t)\beta y_j|`$, $`c=\cosh(2u)`$ and $`s=\sinh(2u)`$. The cross term is at most $`(s^2/c)|b|^2+c|x_j|^2`$. Use the bound
+
+```math
+c+s^2/c=\cosh(2u)(1+\tanh^2(2u))\le e^{6u^2}.
+```
+
+Charge each fresh marker twice in the initial squared-norm budget and consume it once. This gives
 
 ```math
 \|W(\theta-t\beta y)\|\le\sqrt{2} e^{3\beta^2|\operatorname{Im}t|^2},\qquad
