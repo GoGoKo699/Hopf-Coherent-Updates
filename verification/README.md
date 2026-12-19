@@ -2,13 +2,17 @@
 
 [Project](../README.md) · [Proof guide](../science/README.md)
 
-Use Python 3.11 or later with NumPy. Run these commands from the repository root. Use a normal Python interpreter with assertions enabled. Setting OPENBLAS_NUM_THREADS=1 can speed up the many small matrix products.
+Use Python 3.11 or later with NumPy and SciPy. The largest precision example uses several hundred megabytes. Run these commands from the repository root. Use a normal Python interpreter with assertions enabled. Setting OPENBLAS_NUM_THREADS=1 can speed up the many small matrix products.
 
 ```bash
 python -m pip install -r verification/requirements.txt
 python verification/verify_hopf_update.py
 python verification/verify_programs.py
 python verification/verify_reuse.py
+python verification/verify_joint.py
+python verification/verify_operator_program.py
+python verification/verify_precision.py
+python verification/verify_decoding.py
 python verification/check_navigation.py
 ```
 
@@ -26,6 +30,10 @@ Each script exits unsuccessfully on a failed check. Last-place differences betwe
 | [Reuse](verify_reuse.py) | Selecting a late address with forward rotations only | 458 sign and address choices. Minimum success above 0.99999. Removing the intervening mask drops 456 cases below 0.8. |
 | [Reuse](verify_reuse.py) | Sine clocks, repeated sweeps, symmetric banks and compressed columns | First circular moment correct to 1e-12. Using an undersized grid gives an error of 0.5. Eight symmetric bank sizes and 54 compression cases. |
 | [Reuse](verify_reuse.py) | The same clock error across two or six calls with retained memory | 208 tests of both mean operator error and joint trace norm. Two aligned rotations give outcome probabilities 11/24 with one shared draw and 95/288 with independent draws. |
+| [Joint preparation](verify_joint.py) | All 4,096 sign sectors of a two-level signed tree, a nontrivial phase cutoff, single-excitation projection and occupation encoding | Product-state residual below 1e-12. The cutoff excludes 96 sectors. The eight-copy encoder keeps 145 of 165 occupations. |
+| [Operator program](verify_operator_program.py) | A noncommuting column, explicit amplified unitary and three uses of the same direct program | The clean block matches the polynomial within 2e-12. Reversing the Gram matrix order gives an error above 1e-5. Resetting the program changes the result. |
+| [Precision](verify_precision.py) | Filtered sign states in a symmetric basis with two active markers, including norm, mean, adjoint and tail checks | Six sizes from 4 through 32, with up to 1,024 replica qubits per marker represented by their occupation counts. |
+| [Decoding](verify_decoding.py) | Address selection, complex sweeps, Fourier readout, marker identity with hidden work, and cancellation of the balanced top | 160 signs and addresses, 625 phase settings, 257 grid angles, 12 subtree choices. The largest subtree error is below 0.00003. |
 | [Navigation](check_navigation.py) | Repository-local links, heading destinations, milestone sequence and math delimiters | A clean report with 30 ordered milestones. |
 
 ## Interpretation
@@ -33,5 +41,7 @@ Each script exits unsuccessfully on a failed check. Last-place differences betwe
 The [full-frame identity](../science/compiler.md) is exact for arbitrary step sizes. The efficient series construction is proved for small steps. The large degree-eight errors at step size 9 are an intentional stress case outside that range.
 
 The [one-use program](../science/programs.md) checks include a single reference input and finite clock measurements with supplied diagonal phases. The tests compare trace distance (half the trace norm) for particular states. The analytical comparison uses unhalved trace norm on the worst tester. The [reuse tests](../science/reuse.md) include repeated errors with the same clock value, which tests the effect of keeping one hidden record across calls.
+
+The [joint preparation](../science/joint.md) and [precision](../science/precision.md) checks evaluate the specified phases directly. The latter reports quantities multiplied by the program parameter to expose the sizes of the finite errors. Near unit column norm the cutoff can cause a substantial bias at small sizes. The assertions test finite inequalities. The [lower-bound checks](../science/precision-lower.md) test the ideal rotations and Fourier identities. The proof that a decoder can act on a general mixed program is analytical.
 
 None of these tests computes a general diamond norm, synthesizes the entire compiler at the gate level, measures hardware speed, proves asymptotic growth or certifies novelty.
