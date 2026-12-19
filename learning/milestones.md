@@ -218,7 +218,7 @@ in returning the quantum copies and the correlations from using the
 same classical angles in each call. Reconstruct the
 $`\Theta(k^2)`$ quantum and $`\Theta(nk)`$ classical query bounds for
 $`1\le k\le\sqrt{n}`$ at fixed small error and fixed step size.
-Setting $`k=1`$ recovers 18. The angles stay fixed throughout.
+Setting $`k=1`$ recovers the comparison in 18. For $`k\gt\sqrt n`$, sum the squared phase coefficients in [joint preparation](../science/joint.md). Why does a bank of order $`k^2`$ copies cost only order $`k\sqrt n`$ calls? For variable error compare [the two program constructions](../science/precision.md) with [reversible decoding](../science/precision-lower.md).
 For the retained qubits, follow the [program compression argument](../science/storage.md).
 
 ### 20. Solve the last layer exactly
@@ -338,3 +338,5 @@ fixed $`\beta`$, forcing $`\Omega_\beta(\sqrt{n})`$ calls at sufficiently
 small fixed error. Entrywise conjugate access restores the real-column
 construction. An adjoint call alone leaves a Hermitian reflection
 unchanged.
+
+For a [detached program](../science/precision-lower.md#complex-objectives), compare the root and marker components with the same private work registers attached. Count how many coordinates of a nonnegative Fourier mode can have positive exponents after $`q`$ calls. This gives the missing obstruction even with discarded work.

@@ -2,43 +2,150 @@
 
 [Science guide](README.md) · [Project](../README.md) · [Sources](../references/README.md)
 
-The [query bound](reuse.md) counts uses of the objective. The original program for $`k`$ later calls stores $`O(k^2)`$ copies of a column on $`O(n)`$ qubits each. Here we remove most of the address width. All constants in this section may depend on the fixed step and fixed joint error of the [reuse experiment](reuse.md). Count all objective-dependent storage, including classical bits, in qubit equivalents. No preshared resource bypasses the cutoff.
+In the [reuse experiment](reuse.md), a builder disconnects the objective before any input arrives. How many qubits must it leave behind for $`k`$ uses of the same updated frame? Write $`S(n,k)`$ for the smallest worst-case size of a quantum program over the known trees of depth $`n`$ and the allowed objectives. Count every saved classical bit as one qubit. No preshared resource bypasses the cutoff. The old circuit, its known control table and the processor's workspace are excluded.
+
+Take $`n\ge2`$, $`N=2^n`$ and $`k\ge1`$. Fix the step $`0\lt\beta\le1/8`$ and joint trace norm error $`0\lt\epsilon\le\beta^2/10^4`$. For either real or complex reflections the storage bound is
+
+```math
+S(n,k)=\Theta_{\beta,\epsilon}\!\begin{cases}
+k^2\log(1+n/k^2), & 1\le k\le\sqrt n,\\[3pt]
+k\sqrt{1+\log_2(N/k)}, & \sqrt n\le k\le N,\\[3pt]
+N\log(1+k/N), & k\ge N.
+\end{cases}
+```
+
+The constants depend only on the fixed step and error. Adjacent formulas agree in order at each transition. For $`k`$ of order $`\sqrt n`$ the size is linear in $`n`$. At $`k=N`$ it is linear in $`N`$. The construction simultaneously attains the [query bounds](joint.md) of order $`\min\{k^2,k\sqrt n\}`$ for real reflections and $`k\sqrt n`$ for complex reflections without a conjugate oracle. The lower bounds on storage hold even with unlimited builder queries.
 
 ## One use
 
-At fixed accuracy the optimal worst-case program size for one use is $`\Theta(\log(n+1))`$ qubits. The upper construction still uses a constant number of objective calls. The compression applies only to the response column. The old circuit and the map of its known parameters remain available on both sides.
+One use takes $`\Theta(\log(n+1))`$ qubits. To see why the address fits, recall that the incoming squared amplitudes $`a_j^2`$ sum to one at each depth. Only $`O(n)`$ markers can carry a weight above a fixed threshold. For many uses we can do better than storing a separate address in every copy. We encode the number of copies at each marker, charging more for markers with small incoming amplitude.
 
 ## Compressing the program
 
-Fix a threshold $`\tau=c/k`$ with a sufficiently small positive constant $`c`$. Retain markers with $`|a_j|\gt \tau`$. There are at most $`n/\tau^2`$ by the squared mass per depth. Write $`r_H`$ for the retained projection of the [response column](programs.md). Project each program copy onto the reference plus these markers. The success probability and conditional vector are
+The [weighted copies](joint.md) supply $`m=\lceil C k^2\rceil`$ identical successful states in the ideal preparation, with $`C`$ a sufficiently large fixed constant. Conditional on enough successes, the copies reserved for the processor have the form
 
 ```math
-p=(1+\|r_H\|^2)/2\ge1/2,\qquad
-\zeta=(|\perp\rangle-r_H)/\sqrt{2p}.
+\zeta_w^{\otimes m},\qquad
+\zeta_w=\frac{|\perp\rangle-\sum_j w_j|j\rangle}{\sqrt{1+\|w\|^2}},
+\qquad |w_j|\le |a_j v_j|.
 ```
 
-Each success can be relabeled into the retained list plus one reference symbol. The processor knows the inverse relabeling. Applying the reflection that negates $`\zeta`$ to $`|\perp\rangle`$ and projecting the output block onto the retained markers gives $`r_H/p`$. This projection is part of the block encoding. Attenuate this block by the empirical success fraction $`\hat p`$ using a single controlled rotation. The effective response is a contraction because $`\|r_H\|\le p`$. The associated half-gradient $`\tilde y`$ satisfies
+Here $`v_j=\langle e_j|O|\psi\rangle`$, so $`\sum_j |v_j|^2\le1`$. The direct real preparation takes $`w=y`$. The count used to estimate the attenuation takes $`O(\log(k+1))`$ classical bits, which fits all three bounds.
+
+### A weighted occupation basis
+
+The copies lie in the symmetric subspace. Its occupation basis has one normalized symmetric vector for each list of marker counts $`b_j\ge0`$ with $`\sum_j b_j\le m`$. The reference symbol fills the remaining slots. Drop markers with $`a_j=0`$. Charge each occurrence of marker $`j`$ a cost of $`1/a_j^2`$. Its expected count is $`m|w_j|^2/(1+\|w\|^2)`$, so the expected total cost in the product state is
 
 ```math
-\|\tilde y-y\|_2\le \tau+|\hat p-p|.
+\mathbb E\sum_j\frac{b_j}{a_j^2}
+=\frac{m}{1+\|w\|^2}\sum_j\frac{|w_j|^2}{a_j^2}\le m.
 ```
 
-The omitted part uses $`\|r\|_2=1`$. The retained error uses $`|a_j|\le1`$. Apply the [path bound](programs.md#converting-angle-accuracy-to-frame-accuracy) and telescope over $`k`$ uses. It suffices to have $`|\hat p-p|\le c/k`$. A fixed, sufficiently large multiple of $`k^2`$ independent trials supplies enough successes for the [symmetric banks](reuse.md) and the required frequency accuracy except with an arbitrarily small fixed probability by Hoeffding's bound. Conditional on the flags the successful copies are identical. On failure the processor may output any channel, charging twice the failure probability in trace norm. No run is discarded.
+Project onto the span of labels with total cost at most $`C_1m`$, preserving all coherences within that span. Encode it isometrically in $`\lceil\log_2 D\rceil`$ qubits, where $`D`$ is its dimension. Map the entire orthogonal complement to a fixed replacement, including any component outside the symmetric subspace. This gives a size bound on every outcome. The processor reverses the encoding on the retained span and can then use the copies as a [shared bank](reuse.md).
 
-With a small enough $`c`$ and separate error allowances for the compiler and bank simulation, the joint error stays within the target. The same compiler works for $`\tilde y`$ since it requires only a projected real column of norm at most one. The size is $`O(k^2\log(nk+2))`$ qubits plus $`O(\log(k+1))`$ bits for the count. Enumerating and accessing the retained labels is an additional old-model cost.
+By Markov's inequality the lost probability on the ideal product state is at most $`1/C_1`$. The trace norm error from the projection and replacement is at most $`2/\sqrt{C_1}+2/C_1`$. Choose $`C_1`$ large enough for a fixed share of the error budget. The encoding, decoding and full interaction with any tester form a channel, so the preparation error is paid only once by contractivity. If there are too few successes the builder uses a default program, charging at most twice that event's probability in trace norm. All basis changes and label lists depend only on known data. Their implementation costs are outside the storage bound.
+
+### Counting the labels
+
+Use natural logarithms in the count. For $`t\gt0`$ and $`0\lt z\le1`$, each retained tuple has weight
+
+```math
+z^{\sum_j b_j}\exp\left(-t\sum_j b_j/a_j^2\right)
+\ge z^m e^{-tC_1m}.
+```
+
+Summing over all nonnegative integer tuples gives a product of geometric series. Thus
+
+```math
+\log D\le C_1tm + m\log(1/z) - \sum_j\log(1-ze^{-t/a_j^2}).
+```
+
+**Up to $`\sqrt n`$ uses.** Take $`t=1`$ and $`z=k^2/(n+k^2)\le1/2`$. Since $`e^{-1/a_j^2}\le a_j^2`$, the last term is at most $`2z\sum_j a_j^2=2zn\le2k^2`$. The full bound is $`O(k^2\log(1+n/k^2))`$.
+
+For both larger ranges take $`z=1`$ and write $`G=1/t`$. Use $`-\log(1-e^{-x})\le\log(1+1/x)`$ for $`x\gt0`$. Concavity of $`\log(1+G a_j^2)`$ in the squared amplitude gives, depth by depth,
+
+```math
+\log D\le C_1m/G+\sum_{d=0}^{n-1}2^d\log(1+G/2^d).
+```
+
+**From $`\sqrt n`$ to $`N`$ uses.** Set $`H=1+\log_2(N/k)`$ and $`G=k/\sqrt H`$. Depths with $`2^d\le G`$ contribute $`O(G)`$ in total. Counting back $`i`$ levels from the last such depth bounds each term by $`O(G(i+1)2^{-i})`$. Each deeper level contributes at most $`G`$, and there are at most $`1+\log_2(N/G)=H+\tfrac12\log_2 H`$ of them. Hence $`\log D=O(m/G+GH)=O(k\sqrt H)`$.
+
+**At least $`N`$ uses.** Set $`G=k^2/N`$, so $`m/G=O(N)`$. Writing $`d=n-\ell`$ bounds the depth sum by
+
+```math
+N\sum_{\ell\ge1}2^{-\ell}
+\left[\ell\log 2+\log(1+(k/N)^2)\right]
+=O(N\log(1+k/N)).
+```
 
 ## A later choice forces information to survive
 
-For a single use choose one of the $`n`$ all-left markers uniformly as the only nonzero response. Applying the new frame to the root yields that marker with probability $`\sin^2\beta`$. Hence the late processor can guess its identity with probability at least $`\sin^2\beta-\epsilon`$ by measuring the output. Fano's inequality gives information at least $`(\sin^2\beta-\epsilon)\log_2 n-1`$ bits. Data processing and the entropy bound on a program of dimension $`D`$ limit this to $`\log_2 D`$. Together with the nonzero cost for two distinguishable objectives, this proves the single-use claim.
-
-For $`1\le k\le\sqrt{n}`$ a more general lower bound is
+All lower bounds use real reflections. Suppose independent uniform symbols $`X_i`$ from an alphabet of size $`q\ge2`$ determine the objective. After the cutoff the tester can choose any one symbol and read it with error at most $`1/4`$. The tester may use a different measurement for each choice. This is the random access setting of [Nayak](../references/README.md). By data processing and Fano's inequality, the saved program $`P`$ satisfies
 
 ```math
-\log_2 D=\Omega_{\beta,\epsilon}\!\left(k^2\log(1+n/k^2)\right).
+I(X_i:P)\ge\log_2 q-h_2(1/4)-\tfrac14\log_2(q-1)
+=\Omega(\log_2 q),
 ```
 
-For $`m=\lfloor10^{-4}\beta^2 k^2\rfloor\ge1`$, reserve $`m`$ disjoint groups of $`d=\lfloor n/m\rfloor`$ markers each. In each group choose one uniform active address independently. Use the [spine reflection](programs.md#lower-bound-even-when-the-classical-record-is-hidden) with positive amplitude $`\lambda/\sqrt{m}`$ on those addresses and the remaining norm in the inactive off-spine marker. Set $`\lambda=\pi\sqrt{m}/(2\beta k)`$. The late tester chooses a group, fixes the root and all its markers, and negates the other groups. Unused markers do not rotate. There is exactly one active address in the selected group.
+where $`h_2`$ is binary entropy. For $`X=(X_i)_i`$, independence, the chain rule and the Holevo bound give
 
-The [forward-only rotation argument](reuse.md#quantum-lower-bound-by-selecting-a-late-address) applies with $`kt=\pi/2`$. Its ideal vector error is at most $`(2+3\pi)\pi/200\lt 0.18`$. Thus the tester can guess the requested symbol with error below $`1/4`$, including the joint implementation error. By Fano, each independent symbol has mutual information at least $`\log_2 d-h_2(1/4)-\tfrac14\log_2(d-1)`$ with the stored program, where $`h_2`$ is binary entropy. The chain rule and independence bound the sum of these mutual informations by $`\log_2 D`$. This gives the stated bound. For bounded $`k`$ with $`m=0`$, the one-use argument suffices, since the tester may ignore the remaining calls.
+```math
+\sum_i I(X_i:P)\le I(X:P)\le\log_2\dim P.
+```
 
-The storage bounds agree in order for $`n\ge k^{2+\delta}`$ with fixed $`\delta\gt 0`$. A logarithmic gap can remain near $`k=\sqrt{n}`$. The program size excludes processing workspace and the known old control table. It gives no promise of sublinear physical hardware.
+The size is nondecreasing in $`k`$ because the tester can ignore extra calls. This will also cover the short intervals where integer rounding leaves too few symbols.
+
+### Up to the square root of the depth
+
+For one use, set all old angles to zero and choose one of the $`n`$ all-left markers uniformly as the only nonzero response. Applying the new frame to the root yields that marker with probability $`\sin^2\beta`$. Measuring the output guesses its identity with probability at least $`\sin^2\beta-\epsilon`$. Fano's inequality gives at least $`(\sin^2\beta-\epsilon)\log_2 n-1`$ bits. For bounded $`n`$, even two different markers require a nonzero program since their ideal output distributions differ by more than twice the allowed error.
+
+Keep the tree at zero. For $`1\le k\le\sqrt n`$, set $`m=\lfloor10^{-4}\beta^2 k^2\rfloor`$. When $`m\ge1`$, reserve $`m`$ disjoint groups of $`d=\lfloor n/m\rfloor`$ all-left markers each. In each group choose one uniform active address independently. Use the [spine reflection](programs.md#lower-bound-even-when-the-classical-record-is-hidden) with positive amplitude $`\lambda/\sqrt m`$ on those addresses and the remaining norm in an inactive off-spine marker. Set $`\lambda=\pi\sqrt m/(2\beta k)`$.
+
+The late tester chooses a group, fixes the root and all markers in that group, and negates the other groups before each forward call. Unused markers do not rotate. There is exactly one active address in the selected group. The [forward-only rotation argument](reuse.md#quantum-lower-bound-by-selecting-a-late-address) applies with $`t=\beta\lambda/\sqrt m`$ and $`kt=\pi/2`$. Its ideal vector error is at most $`(2+3\pi)\pi/200\lt0.18`$. Thus the tester can guess the requested symbol with error below $`1/4`$, including the joint implementation error.
+
+The program needs $`\Omega(m\log d)=\Omega_\beta(k^2\log(1+n/k^2))`$ qubits. When $`m=0`$, $`k`$ is bounded in terms of the step and the one-use argument suffices. In particular $`\lfloor\sqrt n\rfloor`$ uses already require $`\Omega_\beta(n)`$ qubits.
+
+### From the square root of the depth to the number of leaves
+
+Choose the largest power of two $`B\le N/2`$ satisfying
+
+```math
+B\sqrt d\le\beta k/100,\qquad d=n-\log_2 B.
+```
+
+If none exists then $`k\lt100\sqrt n/\beta`$, so $`k\sqrt{1+\log_2(N/k)}=O_\beta(n)`$. Monotonicity supplies the lower bound. Otherwise $`B\lt N/2`$ because $`k\le N`$. Doubling fails, which gives $`B\sqrt d\gt\beta k/200`$. Also $`B\le k/2`$, so $`d\ge1+\log_2(N/k)`$.
+
+Balance the top $`\log_2 B`$ levels with angles $`\pi/4`$ and set all lower angles to zero. Each of the $`B`$ subtrees has an all-left path of $`d`$ markers with incoming amplitude $`1/\sqrt B`$. Use independent uniform signs $`s_j`$ on these $`Bd`$ markers and set
+
+```math
+W^\dagger O W|0\rangle=\sqrt{1-\lambda^2}|0\rangle
++\frac{\lambda}{\sqrt{Bd}}\sum_j s_j|j\rangle,
+\qquad \lambda=\frac{\pi B\sqrt d}{4\beta k}\le\frac{\pi}{400}.
+```
+
+A real Householder reflection can send the root to this unit vector. Conjugating it by $`W`$ gives $`O`$. All top angles stay fixed. Before each forward call to the updated frame $`U`$, apply the known $`W^\dagger`$. The product $`UW^\dagger`$ cancels the top levels exactly. Each subtree now has only rotations pairing its local root with its path markers, with angles $`-s_j\pi/(4k)`$.
+
+To read any sign, start at that subtree's root and negate its other path markers before each application of $`UW^\dagger`$. The local vector of angles has norm $`\beta\lambda/B`$. With $`kt=\pi/4`$, the [forward estimate](reuse.md#quantum-lower-bound-by-selecting-a-late-address) bounds the distance to $`(|\mathrm{root}\rangle-s_j|j\rangle)/\sqrt2`$ by $`(2+3\pi/2)\beta\lambda/B\lt0.01`$. A measurement in the plus and minus basis reads the sign with error below $`1/4`$, including implementation error. Hence
+
+```math
+S(n,k)=\Omega(Bd)=\Omega_\beta\!\left(k\sqrt{1+\log_2(N/k)}\right).
+```
+
+### At least as many uses as leaves
+
+Take $`B=N/2`$ with the same balanced top and zero bottom angles. Choose independent uniform integer symbols $`h_j`$ for the bottom pairs and prescribe their updated angles by
+
+```math
+\theta_j=\frac{\pi h_j}{k+1},\qquad
+0\le h_j\le\left\lfloor\frac{\beta(k+1)}{\pi B}\right\rfloor.
+```
+
+Set $`v_j=-\sqrt B\,\theta_j/\beta`$ on the bottom markers. Since $`\theta_j\le\beta/B`$, each $`|v_j|^2\le1/B`$ and their sum is at most one. Put the remaining norm on the root and use a real reflection as above. If the response is the root itself, take a reflection fixing it.
+
+Cancel the top levels as before. On the selected pair the two known rotation eigenvectors have eigenvalues $`e^{\pm i\theta_j}`$. For each $`\ell=0,\ldots,k`$, choose one product string of $`\ell`$ positive and $`k-\ell`$ negative eigenvectors. Prepare the uniform superposition of these $`k+1`$ orthogonal strings and send each register through one forward call with the known cancellation. Up to a common phase the string amplitudes acquire the factors
+
+```math
+e^{2i\ell\theta_j}=\exp\left(\frac{2\pi i\ell h_j}{k+1}\right).
+```
+
+An inverse Fourier transform on the string labels reads $`h_j`$ exactly for the ideal calls, since the symbols lie in $`\{0,\ldots,k\}`$. The joint error keeps the failure probability below $`1/4`$. For $`k\ge\pi N/\beta`$ the alphabet has size $`1+\lfloor\beta(k+1)/(\pi B)\rfloor`$, giving $`\Omega_\beta(N\log(1+k/N))`$ qubits across the $`B`$ symbols. Between $`N`$ and this threshold the bound at $`N`$ suffices by monotonicity.

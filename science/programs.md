@@ -15,6 +15,8 @@ In the [real model](model.md) with fixed $`0\lt \beta\le1/8`$, $`n\ge2`$ and suf
 
 This compares the same channel on arbitrary inputs with the same diamond error. There is also a stricter task in which most individual descriptions have to be accurate. The two classical precision laws differ. For fixed $`\beta`$ and $`0\lt \epsilon\le\beta^2/10^4`$ the averaged-channel law is $`\Theta_\beta(n/\sqrt\epsilon)`$. For $`0\lt \epsilon\le\beta/50`$ a good description with probability $`2/3`$ costs $`\Theta(\beta n/\epsilon)`$.
 
+For a real reflection the sharp quantum order with variable error is $`\Theta_\beta(\min\{1/\epsilon,\sqrt{n/\epsilon}\})`$ in the same small-error range. This is the one-use case of [the full reuse theorem](reuse.md). The simpler copy construction below establishes the fixed-error claim.
+
 ## A quantum record for one run
 
 The only unknown input needed by the [live compiler](compiler.md) is a column preparation for $`r=W^\dagger OW|0\rangle`$ and its inverse. Its completion can be chosen freely since all products use projected blocks. Use a fresh basis state $`|\perp\rangle`$ and store independent copies of

@@ -164,6 +164,14 @@ and inverse calls. Traversing the old tree, storing the program, preparing
 known controls and synthesizing gates have separate costs. Even the
 constant-call construction stores a number of qubits growing with depth.
 
+## When many people use the saved update
+
+Imagine requesting one run for every level of the tree. That means $`k=n`$ uses of the **same** updated frame. The classical cost grows as $`n^2`$. Buying quantum copies one at a time also gives an upper bound of order $`n^2`$.
+
+The builder can do better. In the [joint preparation](../science/joint.md), each copy contributes signs to the phase that the objective must supply. Independent signs add in mean square. Doubling the number of copies doubles the mean squared length of the coefficient vector, so its typical length grows only by a factor $`\sqrt2`$. The builder limits the length and pays for the small omitted part in trace error. This brings the cost for these $`n`$ runs down to order $`n^{3/2}`$.
+
+For memory, imagine listing the markers in a product of identical copies. Exchanging two copies changes nothing. A [symmetric encoding](../science/storage.md) keeps the counts in superposition. Reading the counts out loud would destroy the coherence the processor needs.
+
 ## Why averaging matters at high precision
 
 Suppose the target is the identity and a classical program rotates by

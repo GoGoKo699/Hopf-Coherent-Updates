@@ -4,25 +4,29 @@
 
 A builder has temporary access to the objective. Later, someone else brings an input and asks the model to run. The builder can leave a quantum register or a classical file. In both cases a quantum computer may run the model. Only the information that survives disconnection changes.
 
-For a real Hopf tree, **one future run costs a constant number of objective calls with a quantum program and order $`n`$ with a classical one**. Here $`n`$ is the number of qubits, also the tree depth. There are $`2^n-1`$ angles. The result allows the quantum program to be consumed.
+For a real objective, **one future run costs a constant number of objective calls with a quantum program and order $`n`$ with a classical file**. Here $`n`$ is the number of qubits and the depth of the real Hopf tree. There are $`2^n-1`$ angles.
 
-## What happens on the second run?
+## How long does the advantage last?
 
-Take one ordinary gradient step. Keep that updated model fixed and ask for $`k`$ later uses. The inputs may depend on earlier outputs. Both programs face the same joint accuracy test, including inputs entangled with a reference.
+Take one ordinary gradient step. Keep the updated model fixed and ask for $`k`$ later runs. The next input may depend on earlier outputs. Both programs face the same joint error test, including inputs entangled with a reference.
 
 | Later uses | Quantum program | Classical program |
 |---|---:|---:|
 | One | $`\Theta(1)`$ | $`\Theta(n)`$ |
-| $`1\le k\le\sqrt{n}`$ | $`\Theta(k^2)`$ | $`\Theta(nk)`$ |
-| $`k\gt \sqrt{n}`$ | Between $`\Omega(k\sqrt{n})`$ and $`O(\min\{k^2,nk\})`$ | $`\Theta(nk)`$ |
+| $`1\le k\le\sqrt n`$ | $`\Theta(k^2)`$ | $`\Theta(nk)`$ |
+| $`k\gt\sqrt n`$ | $`\Theta(k\sqrt n)`$ | $`\Theta(nk)`$ |
 
-These are worst-case **calls to the controlled objective before disconnection**, at fixed small step and sufficiently small fixed error. The processor may spend additional gates and workspace. The classical file may describe an arbitrary quantum algorithm. The proof even allows hidden classical randomness and arbitrary processing between uses.
+These are worst-case **calls to the controlled objective before disconnection** at fixed small step and sufficiently small fixed error. At $`k=n`$, for example, the builder needs order $`n^{3/2}`$ calls with quantum memory and order $`n^2`$ with a classical file. The ratio stays of order $`\sqrt n`$ for every $`k\ge\sqrt n`$. The builder chooses the program size for the requested number of uses. The processor may consume the program.
 
-For one future use, the smallest program needs **$`\Theta(\log(n+1))`$ qubits** at fixed accuracy. This counts all information saved about the objective. The known old circuit and workspace for running the program are separate.
+The quantum builder can [prepare many copies together](science/joint.md) using a single phase that depends on the objective. The processor uses the copies to change rotations throughout the tree. A classical file may describe an arbitrary quantum algorithm, but the file can be inspected repeatedly. On a hard family this reveals many independent signs, forcing more objective calls.
 
-The quantum program stores a coherent response to the objective. A circuit uses it to change the rotations throughout the tree. If the response must instead fit in an ordinary file, the file can be inspected repeatedly. On a hard family this would reveal many independent signs. Preparing such a file takes more calls.
+[One use](science/programs.md) · [All reuse counts](science/reuse.md) · [Storage proof](science/storage.md)
 
-[Read the one-use comparison](science/programs.md) · [Follow the repeated-use proof](science/reuse.md) · [Check the memory cost](science/storage.md)
+## What changes with memory, precision or complex entries?
+
+- **Memory.** The smallest quantum program takes $`\Theta(\log(n+1))`$ qubits for one use, $`\Theta(n)`$ around $`\sqrt n`$ uses and $`\Theta(2^n)`$ at $`2^n`$ uses. The [full storage law](science/storage.md) holds at fixed error and is attainable together with the query bounds.
+- **Precision.** For joint trace error $`\epsilon`$, put $`K=k/\sqrt{\epsilon}`$. At fixed $`0\lt\beta\le1/8`$ and $`0\lt\epsilon\le\beta^2/10^4`$, the real costs are $`\Theta_\beta(\min\{K^2,K\sqrt n\})`$ quantum and $`\Theta_\beta(nK)`$ classical. See the [construction](science/precision.md) and [lower bounds](science/precision-lower.md).
+- **Complex objectives.** With the tree still real, an arbitrary complex Hermitian reflection without access to its entrywise conjugate costs $`\Theta_\beta(K\sqrt n)`$ quantum calls. The classical order stays the same. [Why conjugation matters](science/complex.md).
 
 ## Run again or learn again?
 
@@ -45,6 +49,10 @@ python -m pip install -r verification/requirements.txt
 python verification/verify_hopf_update.py
 python verification/verify_programs.py
 python verification/verify_reuse.py
+python verification/verify_joint.py
+python verification/verify_operator_program.py
+python verification/verify_precision.py
+python verification/verify_decoding.py
 python verification/check_navigation.py
 ```
 
@@ -52,7 +60,7 @@ python verification/check_navigation.py
 
 ## Scope
 
-The main comparison assumes a known real signed tree and black-box controlled access to a real reflection. It guarantees a specified update on the entire frame. The query count excludes the cost of traversing the old tree, preparing control tables, synthesizing gates and executing the saved program. No fast QRAM, hardware performance, general convergence or end-to-end training advantage is assumed.
+The main table assumes a known real signed tree of depth $`n\ge2`$ and black-box controlled access to a real reflection. It guarantees a specified update on the entire frame. The query count excludes the cost of traversing the old tree, preparing control tables, synthesizing gates and executing the saved program. No fast QRAM, hardware performance, general convergence or end-to-end training advantage is assumed.
 
 ## Purpose and contact
 

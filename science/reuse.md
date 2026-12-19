@@ -2,37 +2,41 @@
 
 [Science guide](README.md) · [Project](../README.md) · [Sources](../references/README.md)
 
-Fix the [real model](model.md) with $`n\ge2`$, $`0\lt \beta\le1/8`$ fixed and sufficiently small fixed joint error $`\epsilon`$ (for instance $`\epsilon\le\beta^2/10^4`$). First update the parameters **once**. Disconnect the objective. A tester now uses the same updated frame $`k`$ times, with arbitrary operations and references between forward calls. The builder can see neither those inputs nor the tester. Its program can change during the interaction.
+Use the [signed tree model](model.md) with $`n\ge2`$, fixed $`0\lt\beta\le1/8`$, $`k\ge1`$ and $`0\lt\epsilon\le\beta^2/10^4`$. Update the parameters **once** and disconnect the objective. The tester may choose later inputs based on earlier outputs and retain a reference. The builder cannot see the tester or its inputs. The program may change during the interaction.
 
 ## Query bounds
 
-Let $`Q_{\rm q}`$ and $`Q_{\rm c}`$ count the worst-case objective calls before disconnection, with a quantum program and a classical program respectively. Both are judged by the trace norm of the difference of final states. Average over hidden programming randomness **before** taking the norm.
+Count the worst-case controlled objective calls **before** disconnection. Average over hidden randomness before taking the trace norm of the difference of final states, with no factor of one half. The error budget $`\epsilon`$ covers the entire interaction. Write $`K=k/\sqrt{\epsilon}`$.
 
-```math
-Q_{\rm c}=\Theta_{\beta,\epsilon}(nk),\qquad
-\Omega_{\beta,\epsilon}(\min\{k^2,k\sqrt{n}\})
-\le Q_{\rm q}\le O_{\beta,\epsilon}(\min\{k^2,nk\}).
-```
+| Objective access | Quantum program | Classical program |
+|---|---|---|
+| Real reflection | $`\Theta_\beta(\min\{K^2,K\sqrt n\})`$ | $`\Theta_\beta(nK)`$ |
+| Arbitrary complex reflection without its conjugate | $`\Theta_\beta(K\sqrt n)`$ | $`\Theta_\beta(nK)`$ |
 
-Thus the quantum order is $`k^2`$ for $`1\le k\le\sqrt{n}`$. The large-$`k`$ bounds leave a gap. The classical rate can also be sharpened to $`\Theta_\beta(nk/\sqrt\epsilon)`$ when $`\epsilon`$ varies in the stated small-error range.
+For real objectives and fixed error the quantum cost grows quadratically until $`k`$ is of order $`\sqrt n`$ and linearly thereafter. The ratio of classical to quantum costs stays of order $`\sqrt n`$ for large $`k`$. A classical file may specify an arbitrary quantum processor.
+
+- **Fixed error.** The shared bank below needs order $`k^2`$ copies. [Joint preparation](joint.md) supplies them in order $`k\sqrt n`$ calls, or order $`k^2`$ by direct real preparation. The late-address argument below matches the better bound on real instances.
+- **Variable error.** The [operator construction](precision.md) and [matching lower bounds](precision-lower.md) prove both quantum rows uniformly in the stated error range. The complex lower bound also covers the fixed-error case. Supplying a separate calibrated conjugate oracle restores the real order by coherent averaging.
+- **Classical records.** The last two sections below give the uniform classical order. [Storage](storage.md) counts qubits instead of calls and fixes the error.
 
 ## Quantum upper bound from a program that nearly returns
 
-Use the column $`r=W^\dagger OW|0\rangle`$ and $`\xi=(|\perp\rangle-|r\rangle)/\sqrt{2}`$ from [the one-use construction](programs.md). Store $`m`$ copies of $`\xi`$. On the query register and the copies use $`I-2\Pi_{\rm sym}`$, with the projector onto the totally symmetric subspace. The ideal operation is the reflection about $`\xi`$ on the query alone and identity on all copies. The two coincide on the parallel component. For any orthogonal component the $`m+1`$ possible locations of that component are orthogonal. Its symmetric projection has norm $`1/\sqrt{m+1}`$, so the joint vector error is at most $`2/\sqrt{m+1}`$. The same operator bound holds with a reference or a query-enable flag. This is the symmetric-subspace simulation of [Ji, Liu and Song](../references/README.md).
+For any pure state $`\xi`$, let the bank contain $`m`$ identical copies. In the one-use construction $`\xi`$ encodes the response $`W^\dagger O|\psi\rangle`$. In [joint preparation](joint.md) it is $`\zeta_w`$, which supplies the weighted column directly after attenuation. Both require the same primitive, a controlled reflection $`I-2|\xi\rangle\langle\xi|`$.
+
+Use $`I-2\Pi_{\rm sym}`$ on a query and all copies, where the projector selects the totally symmetric subspace. The ideal operation acts on the query alone. The two coincide on its parallel component. For any orthogonal component, the $`m+1`$ possible locations of that component are mutually orthogonal. Its symmetric projection has norm $`1/\sqrt{m+1}`$, so the joint vector error is at most $`2/\sqrt{m+1}`$. This also holds with a reference or an enable flag. This is the simulation of [Ji, Liu and Song](../references/README.md).
 
 A uniform error allowance on every call would introduce a degree-dependent overhead. Instead use the distribution of branch lengths in the [live compiler](compiler.md).
 
 1. Truncate at total degree $`D=O(\log(k+1))`$, choosing constants so the clean error per run is at most $`\epsilon/(8k)`$. This suffices by the geometric majorant. Keep the fixed amplification normalization by padding with cancelling terms.
-2. A branch of degree $`d`$ has at most $`a(d+1)`$ column calls for a numerical $`a`$. In the prepared label state, let $`p_i`$ be the total probability of branches with an $`i`$th column call. Since the sum of absolute weights times $`(3/2)^d`$ is bounded, $`p_i\le C\rho^i`$ with $`0\lt \rho\lt 1`$, uniformly in the truncation. Include any padding in degree zero. Prepare a bank of $`m_i=\lceil C_1 k^2\sqrt{p_i}\rceil`$ copies for each nonempty slot. The total is $`O(k^2)`$ at fixed error.
+2. A branch of degree $`d`$ has at most $`a(d+1)`$ column calls for a numerical $`a`$. In the prepared label state, let $`p_i`$ be the total probability of branches with an $`i`$th column call. Since the sum of absolute weights times $`(3/2)^d`$ is bounded, $`p_i\le C\rho^i`$ with $`0\lt \rho\lt 1`$, uniformly in the truncation. Include any padding in degree zero. Use one shared bank for every nonempty slot.
 3. In the prepared branch basis, a controlled product or its inverse preserves every label sector. A clean reflection between traversals has its reflecting range in the prepared label state tensored with other registers. It can add at most $`2\sqrt{p_i}`$ to the norm on labels using slot $`i`$. The starting norm there is $`\sqrt{p_i}`$. Throughout the seven ideal traversals it is at most $`13\sqrt{p_i}`$. For the adjoint traversal label slots by their original positions and visit them in reverse.
-4. Telescope from an ideal prefix. At each replacement the bank is still ideal on that prefix. The error summed over the traversals is at most a numerical constant times
+4. Telescope from an ideal prefix. At every replacement the bank is still ideal on that prefix. In each traversal the error of slot $`i`$ is at most $`26\sqrt{p_i}/\sqrt{m+1}`$. Thus the total per run is bounded by
 
 ```math
-\sum_i \frac{\sqrt{p_i}}{\sqrt{m_i+1}}
-\le \frac{1}{k\sqrt{C_1}}\sum_i p_i^{1/4}.
+\frac{182}{\sqrt{m+1}}\sum_i\sqrt{p_i}.
 ```
 
-The sum is bounded independently of $`D`$. Increase $`C_1`$ to reach $`\epsilon/(8k)`$. The estimate compares the whole output **including the bank** with the ideal returned bank. Reuse the same banks for every invocation. Telescoping against the ideal updated frame with clean work and unchanged banks gives total vector error at most $`\epsilon/4`$. Purify any adaptive tester. Trace norm increases this error by at most a factor of two. No claim of exact catalytic return is needed. For sufficiently large $`k`$ the quantum processor can always keep the classical record instead.
+The sum is bounded independently of $`D`$. Choose $`m=\lceil C_1 k^2\rceil`$ for a large enough constant to reach $`\epsilon/(8k)`$. The estimate includes the bank. Telescoping against the ideal updated frame with clean work and unchanged bank gives total vector error at most $`\epsilon/4`$. Purify any adaptive tester. Trace norm increases this error by at most a factor of two. For a smaller allocation within a larger construction, run the argument with that allocation in place of $`\epsilon`$.
 
 ## Quantum lower bound by selecting a late address
 
@@ -55,7 +59,7 @@ Choose $`m=\min(n,\lfloor10^{-4}\beta^2 k^2\rfloor)`$ and $`\lambda=\pi\sqrt{m}/
 
 ## Classical upper bound with correlated uses
 
-Use the [sine clocks](programs.md#a-randomized-classical-program) once with $`m`$ a sufficiently large multiple of $`k\sqrt{n/\epsilon}`$. The same errors recur in every call. Treat each depth as one random block and replace depths one at a time. In the ideal clock construction the blocks at different depths are independent.
+Use the [sine clocks](programs.md#a-randomized-classical-program) once with $`m`$ a sufficiently large multiple of $`k\sqrt{n/\epsilon}`$. For complex reflections take the Hermitian part of the clock overlap block as in [joint preparation](joint.md). This supplies exactly the real parts used in the update. The same errors recur in every call. Treat each depth as one random block and replace depths one at a time. In the ideal clock construction the blocks at different depths are independent.
 
 Condition on the other depths and purify the tester. Let $`A`$ be its final isometry and $`A_0`$ the one with this depth corrected throughout. Write $`\Delta_i=V_i-I`$ for the error at occurrence $`i`$. With $`q_0=1-\gamma`$ the first and both second moments have norms bounded by $`q_0`$ and $`2q_0`$ respectively. Expand $`A-A_0`$ by the earliest and latest errors. The $`k`$ single-error terms each have a mean operator of norm at most $`q_0`$. Each pair of endpoints has a possibly random unitary product between them and deterministic outer factors. For deterministic unit vectors on the outside, Cauchy–Schwarz on the two endpoint errors bounds its mean matrix element by $`2q_0`$. Thus $`\|\mathbb{E}(A-A_0)\|\le k^2q_0`$. Isometry implies
 
@@ -71,4 +75,4 @@ Use all $`n`$ spine signs with $`\lambda=10\sqrt\epsilon/(\beta k)`$. For each c
 
 As in the one-use argument, the conditional output density matrix can be computed from a classical record alone. The averaged joint guarantee bounds its mean squared trace error by $`4\epsilon`$. The mean fraction of wrong signs is therefore at most $`4/81`$. The overlap bound requires $`\Omega(n/\lambda)`$ calls. This proof allows arbitrary internal memory created by the processor after the cutoff.
 
-**Open range.** Can the quantum program attain order $`k\sqrt{n}`$ throughout $`k\gt \sqrt{n}`$ at fixed accuracy? The current upper bounds are of order $`k^2`$ and $`nk`$. This question concerns repeatedly using a fixed model. See [program storage](storage.md) for compression and the corresponding qubit bounds. See [training trajectories](trajectories.md) for multiple parameter updates.
+For the cost of saving this one update see [program storage](storage.md). For changing the model at each iteration see [training trajectories](trajectories.md).

@@ -64,6 +64,28 @@ Three results clarify what copies of a state can supply.
   The same paper by Tang and colleagues also explains why access to an
   adjoint can differ from access to an entrywise conjugate.
 
+## Which parts of the reuse proofs come from earlier work?
+
+The [joint preparation](../science/joint.md) uses the Hermitian block
+simulation of [Low and Chuang, Theorem 1](https://arxiv.org/abs/1610.06546).
+It applies one phase to all replica signs before extracting the copies.
+The [variable-accuracy construction](../science/precision.md) changes the
+initial sign distribution and uses an operator on the program directly.
+The ordered product estimates are needed because the same state participates
+in many operations.
+
+The [decoder](../science/precision-lower.md) uses the unitary-target case
+of continuity of Stinespring dilations, proved directly in the text.
+See [Kretschmann, Schlingemann and Werner](https://arxiv.org/abs/quant-ph/0605009)
+for the general theorem. Here the decoder can reverse a known processing
+circuit acting on the saved state. It has no access to the builder's device.
+
+For the [storage converse](../science/storage.md), see
+[Nayak](https://arxiv.org/abs/quant-ph/9904093) on quantum random access
+codes. We use the entropy argument for independent symbols with different
+alphabet sizes. The balanced subtrees and bottom-pair Fourier readout
+specify how these symbols are embedded in a single updated frame.
+
 ## Tools used in the proofs
 
 | Question | Background |
