@@ -16,16 +16,16 @@
 - Is a classical file as good as a quantum register? [One-use programs](science/programs.md) compares average channels and separately prices a reliable printed description.
 - What if both builders receive only independent Hopf QBP states? [Records](science/records.md) proves the real copy advantage, its loss for complex responses and the equal-split exception.
 - When do fewer calls save total gates? [A sealed sign device](science/device.md) prices a full frame and distinguishes it from preparing the root or lowering a score. [One delayed bit](science/validation.md) studies a separate prediction task.
-- When does moving the probe help? [One reflection](science/score.md) compares a retained response with ordinary descent. [Gradient feedback](science/feedback.md) proves an adaptive advantage for two labeled losses and gives an alternative two-call solution.
-- Can a score force a particular update? The [local probe experiment](science/local.md) distinguishes exact necessity from near-optimality for fresh inputs under a movement budget and a nonincreasing loss condition. With unrestricted inputs, a [randomized search](science/score.md#matching-any-step-count-with-programmable-access) can match the expected score of any number of ordinary single-reflection steps.
 - Do the hidden random angles get drawn again each time? [Reuse](science/reuse.md) treats correlated mistakes across k forward calls and an arbitrary adaptive tester.
-- How can many copies be prepared at once? [Joint preparation](science/joint.md) achieves the large-k query bound at fixed error.
+- How can many copies of a weighted program state be prepared at once? [Joint preparation](science/joint.md) achieves the large-k query bound at fixed error.
 - What quantum memory survives? [Storage](science/storage.md) gives matching fixed-error bounds in three regimes, with transitions at the square root of the depth and the number of leaves.
 - What changes with accuracy? [Precision upper bounds](science/precision.md) and [precision lower bounds](science/precision-lower.md) cover real and complex reflections, even for a hidden program with discarded work.
 - What does it cost to request angles? [Lookup](science/lookup.md) covers a natural-gradient example, an ordinary-step variant and weighted responses to successive menus.
 - Is the objective real? [Complex access](science/complex.md) depends on whether the entrywise conjugate is supplied.
+- What if the verifier tests one score? For a [single real reflection](science/score.md#matching-any-step-count-with-programmable-access) at β = 1/8, matching T steps in expectation costs order (5/4)^T sequential calls versus (5/4)^(2T) parallel calls or initial records in the worst case over sizes.
+- Does a score identify a gradient step? [Two labeled losses](science/feedback.md) admit a perfect two-call shortcut. [Fresh local probes](science/local.md) can force the physical angles under a movement and loss constraint. [Coherent control](science/local.md#what-does-coherent-control-buy) and classical feedback both clear 94% in eleven extra path calls. Only coherent control clears 94.2% at that budget.
 - Can repeated training be sped up? [Trajectories](science/trajectories.md) proves worst-case instability for a prescribed orbit.
-- How do I test the algebra? [Finite verification](verification/README.md) lists commands, controls and limitations.
+- How do I test the algebra? [Finite verification](verification/README.md) gives the test command, controls and limitations.
 
 ## Interpretation
 
