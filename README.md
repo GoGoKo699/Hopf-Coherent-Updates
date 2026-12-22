@@ -4,11 +4,17 @@
 
 A builder has temporary access to the objective. Later, someone else brings an input and asks the model to run. The builder can leave a quantum register or a classical file. In both cases a quantum computer may run the model. Only the information that survives disconnection changes.
 
-For a real objective, **one future run costs a constant number of objective calls with a quantum program and order $`n`$ with a classical file**. Here $`n`$ is the number of qubits and the depth of the real Hopf tree. There are $`2^n-1`$ angles.
+For a real objective, fix a small step and sufficiently small error. In the worst case **one future run costs a constant number of objective calls with a quantum program and order $`n`$ with a classical file**. Here $`n`$ is the number of qubits and the depth of the real Hopf tree. There are $`2^n-1`$ angles.
+
+## What does quantum memory buy?
+
+A phase-calibrated controlled reflection lets the builder prepare the [Hopf QBP interference state](science/records.md). Consider two builders given only independent copies. One may keep a quantum program. The other can measure all copies jointly and save an unlimited classical file. For a real response, keeping coherence saves a factor of $`n`$ in worst-case copies at the same joint accuracy, even for repeated use. For arbitrary complex responses this copy advantage disappears. Programmable access also lets the builder choose inputs and reuse the device coherently during preparation.
+
+Can fewer calls also mean fewer gates? On [one sealed device](science/device.md), a controlled call costs $`\Theta(n)`$ gates and the old frame is the identity. At fixed accuracy for one future input, the entire construction costs $`\Theta(n)`$ logical gates with a quantum program and $`\Theta(n^2)`$ with a classical file. The device hides its settings. An exportable objective or an expensive old frame changes the comparison.
 
 ## How long does the advantage last?
 
-Take one ordinary gradient step. Keep the updated model fixed and ask for $`k`$ later runs. The next input may depend on earlier outputs. Both programs face the same joint error test, including inputs entangled with a reference.
+Give the builder programmable access. Take one ordinary gradient step. Keep the updated model fixed and ask for $`k`$ later runs. The next input may depend on earlier outputs. Both programs face the same joint error test, including inputs entangled with a reference.
 
 | Later uses | Quantum program | Classical program |
 |---|---:|---:|
@@ -24,7 +30,7 @@ The quantum builder can [prepare many copies together](science/joint.md) using a
 
 ## What changes with memory, precision or complex entries?
 
-- **Memory.** The smallest quantum program takes $`\Theta(\log(n+1))`$ qubits for one use, $`\Theta(n)`$ around $`\sqrt n`$ uses and $`\Theta(2^n)`$ at $`2^n`$ uses. The [full storage law](science/storage.md) holds at fixed error and is attainable together with the query bounds.
+- **Memory.** The smallest quantum program takes $`\Theta(\log(n+1))`$ qubits for one use compared with $`\Theta(n)`$ bits for a classical file. Quantum storage is $`\Theta(n)`$ around $`\sqrt n`$ uses and $`\Theta(2^n)`$ at $`2^n`$ uses. The [full storage law](science/storage.md) holds at fixed error and is attainable together with the query bounds.
 - **Precision.** For joint trace error $`\epsilon`$, put $`K=k/\sqrt{\epsilon}`$. At fixed $`0\lt\beta\le1/8`$ and $`0\lt\epsilon\le\beta^2/10^4`$, the real costs are $`\Theta_\beta(\min\{K^2,K\sqrt n\})`$ quantum and $`\Theta_\beta(nK)`$ classical. See the [construction](science/precision.md) and [lower bounds](science/precision-lower.md).
 - **Complex objectives.** With the tree still real, an arbitrary complex Hermitian reflection without access to its entrywise conjugate costs $`\Theta_\beta(K\sqrt n)`$ quantum calls. The classical order stays the same. [Why conjugation matters](science/complex.md).
 
@@ -53,6 +59,9 @@ python verification/verify_joint.py
 python verification/verify_operator_program.py
 python verification/verify_precision.py
 python verification/verify_decoding.py
+python verification/verify_records.py
+python verification/verify_device.py
+python verification/verify_signs.py
 python verification/check_navigation.py
 ```
 

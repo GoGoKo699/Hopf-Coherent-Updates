@@ -164,6 +164,14 @@ and inverse calls. Traversing the old tree, storing the program, preparing
 known controls and synthesizing gates have separate costs. Even the
 constant-call construction stores a number of qubits growing with depth.
 
+In the [hidden-sign example](../science/device.md#three-different-outputs),
+each nonzero derivative has magnitude $`2/\sqrt n`$. For any fixed
+coordinate tolerance a list of zeros eventually passes. That list would
+leave the score unchanged. The actual step at $`\beta=1/8`$ lowers it
+by at least $`0.225`$. The [record comparison](../science/records.md)
+starts both builders just before the same QBP measurement and asks
+what it costs to preserve this collective effect on every input.
+
 ## When many people use the saved update
 
 Imagine requesting one run for every level of the tree. That means $`k=n`$ uses of the **same** updated frame. The classical cost grows as $`n^2`$. Buying quantum copies one at a time also gives an upper bound of order $`n^2`$.
