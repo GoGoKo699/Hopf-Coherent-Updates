@@ -174,3 +174,28 @@ with the known version retaining learned signs and setting unseen signs to plus.
 on each unseen marker. Since $`\sin(2k_\ell\alpha)\ge\cos\alpha`$, a balanced branch measurement in the Hadamard basis and a label read reveal a new sign exactly with probability at least $`(1-\ell/n)\cos^2a\ge217/256`$ before completion.
 
 Repeat at each stage. The expected cost is at most $`(256/217)\sum_{\ell\lt b} k_\ell`$. Cap the total at three times the sum. This is $`O(n)`$ since $`k_0=O(\sqrt n)`$ and $`k_\ell=O(\sqrt{n/\ell})`$ thereafter. Markov's inequality gives completion probability above one half. Save the learned indices and signs and submit their normalized signed superposition on completion. Even assigning zero wins on failure, the mean is at least $`\cos^2 a/16\ge31/512\gt0.04`$.
+
+## Matching any step count with programmable access
+
+Allow arbitrary inputs and calibrated controlled calls. Set $`\beta=1/8`$ and $`L=5/4`$. A single procedure, given the old state preparation and $`T`$ but no initial records or minus probability, matches or beats the **expected score** of $`T`$ ordinary steps on every real reflection and starting tree. Its worst-case call count over all sizes is $`\Theta(L^T)`$. This is a uniform comparison, and particular families may be easier.
+
+Write $`p=p_0=\sin^2\theta`$, $`0\le\theta\le\pi/2`$ and $`z_t=\min(1,L^{2t}p)`$. The [one-step estimate](#fixed-step-count) gives $`p_t\le z_t`$ and
+
+```math
+1-p_T\ge (1-p)\prod_{t=0}^{T-1}(1-9z_t/16).
+```
+
+At each stage $`t=0,\ldots,T-1`$ try three independent searches from the known old state $`x`$. Put $`K=\lceil L^t\rceil`$ and choose $`k`$ uniformly in $`0,\ldots,K-1`$ for each trial. Apply $`[(2xx^\dagger-I)O]^k`$ to $`x`$, then measure the reflection using a controlled call. Keep the first minus state and stop. Submit $`x`$ if every trial in every stage fails.
+
+In the plane of the normalized plus and minus projections of $`x`$ the product rotates by $`2\theta`$. The [random iteration count](../references/README.md#tools-used-in-the-proofs) gives mean trial success
+
+```math
+\frac1K\sum_{k=0}^{K-1}\sin^2((2k+1)\theta)
+=\frac12-\frac{\sin(4K\theta)}{4K\sin(2\theta)} .
+```
+
+The endpoints are immediate from the sum. Put $`\phi=\min(\theta,\pi/2-\theta)`$. If $`K\phi\ge\pi/4`$, the mean is at least $`1/4`$ by $`\sin(2\theta)\ge4\phi/\pi`$. Otherwise for $`\theta\ge\pi/4`$ the numerator of the subtracted term is nonpositive. For $`\theta\lt\pi/4`$ in this remaining case all rotation angles are below $`\pi/2`$. The sine chord bound and the mean $`(4K^2-1)/3\ge K^2`$ of $`(2k+1)^2`$ give trial success at least $`4K^2p/\pi^2`$.
+
+Thus trial success is at least $`z_t/4`$. Triple failure is at most $`(1-z_t/4)^3\le1-9z_t/16`$ on $`[0,1]`$. Including the fallback, the final failure probability is at most the product bound above, hence at most $`1-p_T`$. Each trial costs at most $`K`$ calls including its measurement. The worst-case total is at most $`3\sum_{t\lt T}\lceil L^t\rceil\le12(L^T-1)+3T`$.
+
+For the matching lower bound choose $`n=\lfloor L^{2T}\rfloor`$ in the [growing family](#a-growing-number-of-steps). For sufficiently large $`T`$, $`L^{2(T-1)}\lt n\le L^{2T}`$, so this instance takes exactly $`T`$ steps and reaches minus probability above $`0.05`$. The [sequential lower bound](#query-lower-bounds) forces $`\Omega(\sqrt n)=\Omega(L^T)`$ charged calls to compete. This result does not cover the [local phase test](local.md), which changes both the loss and the permitted inputs.

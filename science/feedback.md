@@ -2,7 +2,7 @@
 
 [Science guide](README.md) · [Single reflection score](score.md) · [Trajectory checks](../verification/verify_feedback.py) · [Resource checks](../verification/verify_parallel.py)
 
-A first ordinary step can move the probe to a part of the device that **no number of initial responses** reveals. Here the initial responses identify an address. Only a later response carries the signs needed for a good decision. The gradient provides one way to choose that later probe. A different adaptive strategy can win perfectly.
+A first ordinary step can move the probe to a part of the device that **no number of initial responses** reveals. Here the initial responses identify an address. Only a later response carries the signs needed for a good decision. The gradient provides one way to choose that later probe. A different adaptive strategy can win perfectly. The [local probe experiment](local.md) asks what happens when only fresh model states within a movement budget can enter the device.
 
 ## The phase test
 
