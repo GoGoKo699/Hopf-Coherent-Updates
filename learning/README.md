@@ -262,6 +262,12 @@ the address, so the next response carries the signs. For the [original
 score](../science/score.md), keeping the initial interference record
 already suffices to compete with two small steps.
 
+Now give the learner a [limited range of model settings](../science/local.md)
+and ask it to choose its own probes. Take the balanced example with four
+addresses and 176 calls after initialization. Attaining the best score
+forces the ordinary update on the first fresh call. The test identifies
+which angles the learner needs. It cannot tell how the learner found them.
+
 The [milestones](milestones.md) separate the prerequisites from the
 project's proposed arguments. Each ends with a result that can be checked
 against a derivation.

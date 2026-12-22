@@ -42,6 +42,8 @@ Can a learner do just as well by keeping the first response? For the [score of o
 
 In a [phase test with two labeled losses](science/feedback.md), the first gradient step changes what a fresh query can reveal. Even unlimited initial responses cap worst-case success at about 85.36%. The 16-step state wins with probability at least 94.765%. Four adaptive calls prepare that state with ideal known rotations. A different two-call strategy wins perfectly, so the saving comes from choosing the next probe using earlier information.
 
+Can the score force the update itself? In a [local version of the phase test](science/local.md), each call uses a fresh model state within a fixed angle budget and cannot increase the training loss. On a vacuum path, eleven calls after initialization using one ordinary step exceed 94.24%. Ten cannot reach 94%. On a balanced tree, if the optimal win probability is below one, every optimal learner must use the exact ordinary step on its first call after initialization. A circuit may compute those angles by any method.
+
 ## Explore
 
 - **Start with one qubit.** [Work through a rotation](learning/README.md) and the [30 milestones](learning/milestones.md).
@@ -69,6 +71,8 @@ python verification/verify_signs.py
 python verification/verify_feedback.py
 python verification/verify_parallel.py
 python verification/verify_score.py
+python verification/verify_local_tree.py
+python verification/verify_local_access.py
 python verification/check_navigation.py
 ```
 

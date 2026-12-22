@@ -19,6 +19,8 @@ python verification/verify_signs.py
 python verification/verify_feedback.py
 python verification/verify_parallel.py
 python verification/verify_score.py
+python verification/verify_local_tree.py
+python verification/verify_local_access.py
 python verification/check_navigation.py
 ```
 
@@ -45,7 +47,9 @@ Each script exits unsuccessfully on a failed check. Last-place differences betwe
 | [Sign queries](verify_signs.py) | Exact dimension count and conditional matching laws | The eleven-call bound falls below the required success at 32 qubits. All 105 matchings and 256 sign strings at eight qubits pass the prediction check. |
 | [Gradient feedback](verify_feedback.py) | Exact rational lower bounds, full gradients, amplification and filters including failures | Bounds 0.86839 and 0.94765 at steps 8 and 16. All ten settings for one and two addresses pass. |
 | [Parallel probes and files](verify_parallel.py) | Entangled enables, rank-one query difference, posterior sign coefficients and rational bounds | 2,120 batch settings. At 4,096 addresses and 94% success the lower bounds are 44 parallel calls, 337 adaptive file calls and 1,818 file bits. |
-| [Single reflection](verify_score.py) | Coherent branch rotation, prescribed state, amplification and sign recovery | 360 full-tree scores. Nine path sizes through 16,384 markers give final minus probability above 0.05. |
+| [Single reflection](verify_score.py) | Coherent branch rotation, randomized search, prescribed state, amplification and sign recovery | 360 full-tree score comparisons. Uniform search lengths tested on a grid of 10,001 angles. Nine path sizes through 16,384 markers give final minus probability above 0.05. |
+| [Local trees](verify_local_tree.py) | Reverse derivatives, sign recovery, coherent routing and alternatives to the ordinary step | 4,583 probes over both geometries, including 3,096 nonincreasing moves. Full responses for all 30 choices of tree, size and Walsh row. |
+| [Local access](verify_local_access.py) | Rational score bounds, decoder inequalities and adaptive queries | Ten calls score below 0.93922, eleven using the step exceed 0.9424 on the path. Checks cover 1,001 decoder inputs and 201 coherent protocols. |
 | [Navigation](check_navigation.py) | Repository-local links, heading destinations, milestone sequence and math delimiters | A clean report with 30 ordered milestones. |
 
 ## Interpretation
@@ -59,5 +63,7 @@ The [joint preparation](../science/joint.md) and [precision](../science/precisio
 The [copy tests](../science/records.md) average over files before taking the trace norm. The [device tests](../science/device.md) trace out the saved register and block flags using a matrix dilation. The [one-bit tests](../science/validation.md) also check the Fourier estimate for one particular measurement file per size. The general bounds on all processors and files are analytical.
 
 The [phase test](../science/feedback.md) uses full trees at three and six qubits. The parallel checks use the invariant subspace and test one file outcome at each address. The [single-reflection checks](../science/score.md) use path coordinates at large sizes and compare the signed trajectory with coefficients computed independently using all positive signs.
+
+The [local examples](../science/local.md) count calls after one initialization. The tree checks include a better tangential move on the vacuum path, the opposite step excluded by the loss condition and the unrestricted one-call shortcut. The access checks use exact fractions for the rounded bounds and finite matrices for the adaptive identities. The [single-reflection search](../science/score.md#matching-any-step-count-with-programmable-access) averages all trial lengths and charges the fallback on total failure.
 
 None of these tests computes a general diamond norm, synthesizes the entire compiler at the gate level, measures hardware speed, proves asymptotic growth or certifies novelty.

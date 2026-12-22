@@ -10,6 +10,36 @@ def close(x, y):
     np.testing.assert_allclose(x, y, atol=2e-11, rtol=0)
 
 
+def single_score():
+    # Mean of a uniform number of Grover rotations, including endpoints.
+    theta = np.linspace(0,np.pi/2,10001)
+    p = np.sin(theta)**2
+    for k in (1,2,3,4,8,13,37,64,100):
+        success = sum(np.sin((2*i+1)*theta)**2 for i in range(k))/k
+        z = np.minimum(1,k*k*p)
+        assert min(success-z/4) >= -1e-14
+        assert max((1-success)**3-(1-9*z/16)) <= 1e-14
+
+
+def schedule(x, oracle, proj, steps):
+    """Average the random searches directly on the old state, counting all misses."""
+    rotation = (2*np.outer(x, x)-np.eye(len(x))) @ oracle
+    miss = max(0., 1-np.linalg.norm(proj @ x)**2)
+    cost = 0
+    yield miss
+    for stage in range(steps):
+        length = ceil(1.25**stage)
+        probe = x
+        hits = []
+        for _ in range(length):
+            hits.append(np.linalg.norm(proj @ probe)**2)
+            probe = rotation @ probe
+        miss *= max(0., 1-np.mean(hits))**3
+        cost += 3*length
+        assert cost <= 12*(1.25**(stage+1)-1)+3*(stage+1)
+        yield miss
+
+
 def full_trees(rng):
     tests = 0
     for n in range(2, 6):
@@ -27,6 +57,7 @@ def full_trees(rng):
                     p = np.linalg.norm(proj @ state)**2
                     if step == 0:
                         initial = min(1., p)
+                        failures = schedule(state, oracle, proj, 8)
                         minus = (state-response)/2
                         submitted = np.outer(minus, minus)+(1-initial)*np.outer(state, state)
                         close(np.trace(submitted), 1.)
@@ -39,12 +70,13 @@ def full_trees(rng):
                         r = 1-initial
                         two = np.linalg.norm(out @ proj)**2
                         close(two, initial*(r*r+(initial+sqrt(2)*r)**2))
+                    assert next(failures) <= 1-p+2e-11
                     if step <= 2:
                         assert p <= two+2e-11
                     assert 1-p >= (1-initial)**((1+2*beta)**(2*step))-2e-11
                     angles -= beta*incoming*(markers.T @ response)
                     tests += 1
-    print(f'{tests} full-tree scores, branch measurement and coherent branch rotation passed.')
+    print(f'{tests} full-tree scores, both branch strategies and randomized searches passed.')
 
 
 def path(t):
@@ -139,5 +171,6 @@ def growing(rng):
 
 if __name__ == '__main__':
     random = np.random.default_rng(174)
+    single_score()
     full_trees(random)
     growing(random)
