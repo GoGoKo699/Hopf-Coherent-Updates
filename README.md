@@ -38,6 +38,10 @@ The quantum builder can [prepare many copies together](science/joint.md) using a
 
 Running a saved update twice is different from taking a second gradient step. On one qubit, a sequence of prescribed steps can magnify tiny changes in the objective exponentially. [The trajectory proof](science/trajectories.md) explains why this can be expensive even with the objective still available. It leaves open what happens under useful stability promises.
 
+Can a learner do just as well by keeping the first response? For the [score of one real reflection](science/score.md), one calibrated interference record can match or beat two ordinary small steps. On a family with logarithmically many steps, sequential queries can reach a fixed score in order $`\sqrt n`$ calls while initial records require order $`n`$.
+
+In a [phase test with two labeled losses](science/feedback.md), the first gradient step changes what a fresh query can reveal. Even unlimited initial responses cap worst-case success at about 85.36%. The 16-step state wins with probability at least 94.765%. Four adaptive calls prepare that state with ideal known rotations. A different two-call strategy wins perfectly, so the saving comes from choosing the next probe using earlier information.
+
 ## Explore
 
 - **Start with one qubit.** [Work through a rotation](learning/README.md) and the [30 milestones](learning/milestones.md).
@@ -62,6 +66,9 @@ python verification/verify_decoding.py
 python verification/verify_records.py
 python verification/verify_device.py
 python verification/verify_signs.py
+python verification/verify_feedback.py
+python verification/verify_parallel.py
+python verification/verify_score.py
 python verification/check_navigation.py
 ```
 
