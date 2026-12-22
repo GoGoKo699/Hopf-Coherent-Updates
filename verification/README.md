@@ -16,6 +16,9 @@ python verification/verify_decoding.py
 python verification/verify_records.py
 python verification/verify_device.py
 python verification/verify_signs.py
+python verification/verify_feedback.py
+python verification/verify_parallel.py
+python verification/verify_score.py
 python verification/check_navigation.py
 ```
 
@@ -40,6 +43,9 @@ Each script exits unsuccessfully on a failed check. Last-place differences betwe
 | [QBP records](verify_records.py) | Derivatives, shared-file feedback and forbidden Fourier modes | 48 derivative and parity cases, 24 exact two-use mixtures, 40 repeated sweeps and one to four copies on a phase grid. |
 | [Sealed device](verify_device.py) | Full-frame routing, one-call score, three-call root and the amplified processor | 76 full matrices on four or eight qubits, compact checks through 32 qubits and 36 unitary dilations on entangled probes. Reversing the quadratic product breaks the same-copy test. |
 | [Sign queries](verify_signs.py) | Exact dimension count and conditional matching laws | The eleven-call bound falls below the required success at 32 qubits. All 105 matchings and 256 sign strings at eight qubits pass the prediction check. |
+| [Gradient feedback](verify_feedback.py) | Exact rational lower bounds, full gradients, amplification and filters including failures | Bounds 0.86839 and 0.94765 at steps 8 and 16. All ten settings for one and two addresses pass. |
+| [Parallel probes and files](verify_parallel.py) | Entangled enables, rank-one query difference, posterior sign coefficients and rational bounds | 2,120 batch settings. At 4,096 addresses and 94% success the lower bounds are 44 parallel calls, 337 adaptive file calls and 1,818 file bits. |
+| [Single reflection](verify_score.py) | Coherent branch rotation, prescribed state, amplification and sign recovery | 360 full-tree scores. Nine path sizes through 16,384 markers give final minus probability above 0.05. |
 | [Navigation](check_navigation.py) | Repository-local links, heading destinations, milestone sequence and math delimiters | A clean report with 30 ordered milestones. |
 
 ## Interpretation
@@ -51,5 +57,7 @@ The [one-use program](../science/programs.md) checks include a single reference 
 The [joint preparation](../science/joint.md) and [precision](../science/precision.md) checks evaluate the specified phases directly. The latter reports quantities multiplied by the program parameter to expose the sizes of the finite errors. Near unit column norm the cutoff can cause a substantial bias at small sizes. The assertions test finite inequalities. The [lower-bound checks](../science/precision-lower.md) test the ideal rotations and Fourier identities. The proof that a decoder can act on a general mixed program is analytical.
 
 The [copy tests](../science/records.md) average over files before taking the trace norm. The [device tests](../science/device.md) trace out the saved register and block flags using a matrix dilation. The [one-bit tests](../science/validation.md) also check the Fourier estimate for one particular measurement file per size. The general bounds on all processors and files are analytical.
+
+The [phase test](../science/feedback.md) uses full trees at three and six qubits. The parallel checks use the invariant subspace and test one file outcome at each address. The [single-reflection checks](../science/score.md) use path coordinates at large sizes and compare the signed trajectory with coefficients computed independently using all positive signs.
 
 None of these tests computes a general diamond norm, synthesizes the entire compiler at the gate level, measures hardware speed, proves asymptotic growth or certifies novelty.

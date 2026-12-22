@@ -255,6 +255,13 @@ trajectory costly. A [complex objective](../science/complex.md) changes
 another assumption. Its adjoint need not give access to its entrywise
 conjugate.
 
+Try holding the input fixed. In the [phase test](../science/feedback.md),
+every response tells you the address and none reveals the signs. Make
+one ordinary update and query again. The new state puts amplitude on
+the address, so the next response carries the signs. For the [original
+score](../science/score.md), keeping the initial interference record
+already suffices to compete with two small steps.
+
 The [milestones](milestones.md) separate the prerequisites from the
 project's proposed arguments. Each ends with a result that can be checked
 against a derivation.

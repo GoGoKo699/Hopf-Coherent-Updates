@@ -47,4 +47,4 @@ Indeed a unitary with zero-work block within $`\delta`$ of a unitary target has 
 
 The recursion counts every invocation afresh. It establishes neither an efficient controller synthesis nor a lower bound on finding a good minimum by other means.
 
-**Interpretation.** The hard pair starts near an unstable stationary point. For $`\beta=1/8`$ and $`c=1/4`$, at 128 steps the objective angles differ by about $`2\times10^{-13}`$ while the final state trace distance (half trace norm) is about 0.247. No optimality of this trajectory as a solver is assumed. Deciding which stability promises permit long, inexpensive trajectories remains open.
+**Interpretation.** The hard pair starts near an unstable stationary point. For $`\beta=1/8`$ and $`c=1/4`$, at 128 steps the objective angles differ by about $`2\times10^{-13}`$ while the final state trace distance (half trace norm) is about 0.247. No optimality of this trajectory as a solver is assumed. Deciding which stability promises permit long, inexpensive trajectories remains open. For the weaker goal of reaching a score, see the [growing single-reflection example](score.md#a-growing-number-of-steps).

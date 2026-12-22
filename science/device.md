@@ -65,7 +65,7 @@ For any real unit-ball vector $`b(f)`$, let $`B_j`$ multiply the file basis by $
 \end{aligned}
 ```
 
-**Score alone.** Let $`\rho_f`$ be the submitted state conditional on the file. Set $`b_j=-2\,\mathrm{Re}\langle j|\rho_f|0\rangle`$. Positivity gives $`\|b\|^2\le4\rho_{00}(1-\rho_{00})\le1`$. Since $`\rho_{00}+\langle v_s|\rho_f|v_s\rangle\le1`$, the negative expected score conditional on $`s,f`$ is at most $`s\cdot b/\sqrt n`$. Providing an expected decrease $`\gamma\gt0`$ for every objective requires $`q\ge\gamma^2 n/8`$. This proves the linear call lower bound even for a weaker task. The one-call optimum above shows why this example cannot establish an advantage intrinsic to gradient descent.
+**Score alone.** Let $`\rho_f`$ be the submitted state conditional on the file. Set $`b_j=-2\,\mathrm{Re}\langle j|\rho_f|0\rangle`$. Positivity gives $`\|b\|^2\le4\rho_{00}(1-\rho_{00})\le1`$. Since $`\rho_{00}+\langle v_s|\rho_f|v_s\rangle\le1`$, the negative expected score conditional on $`s,f`$ is at most $`s\cdot b/\sqrt n`$. Providing an expected decrease $`\gamma\gt0`$ for every objective requires $`q\ge\gamma^2 n/8`$. This proves the linear call lower bound even for a weaker task. The one-call optimum above illustrates a [general limitation for one reflection](score.md). The [phase test](feedback.md) changes the loss to isolate what a newly chosen probe can reveal.
 
 **Faithful root.** Every ideal root-to-marker coherence has magnitude $`a c^{n+j-1}\ge0.97\beta/\sqrt n`$. The [column decoding argument](records.md#a-file-must-reveal-many-signs) gives mean bit error $`p_e\le2\epsilon/(0.97\beta)^2`$. Using the decoded signs divided by $`\sqrt n`$ as $`b`$ gives $`q\ge(1-2p_e)^2 n/8`$.
 
