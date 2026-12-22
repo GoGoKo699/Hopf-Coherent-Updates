@@ -13,6 +13,9 @@ python verification/verify_joint.py
 python verification/verify_operator_program.py
 python verification/verify_precision.py
 python verification/verify_decoding.py
+python verification/verify_records.py
+python verification/verify_device.py
+python verification/verify_signs.py
 python verification/check_navigation.py
 ```
 
@@ -34,6 +37,9 @@ Each script exits unsuccessfully on a failed check. Last-place differences betwe
 | [Operator program](verify_operator_program.py) | A noncommuting column, explicit amplified unitary and three uses of the same direct program | The clean block matches the polynomial within 2e-12. Reversing the Gram matrix order gives an error above 1e-5. Resetting the program changes the result. |
 | [Precision](verify_precision.py) | Filtered sign states in a symmetric basis with two active markers, including norm, mean, adjoint and tail checks | Six sizes from 4 through 32, with up to 1,024 replica qubits per marker represented by their occupation counts. |
 | [Decoding](verify_decoding.py) | Address selection, complex sweeps, Fourier readout, marker identity with hidden work, and cancellation of the balanced top | 160 signs and addresses, 625 phase settings, 257 grid angles, 12 subtree choices. The largest subtree error is below 0.00003. |
+| [QBP records](verify_records.py) | Derivatives, shared-file feedback and forbidden Fourier modes | 48 derivative and parity cases, 24 exact two-use mixtures, 40 repeated sweeps and one to four copies on a phase grid. |
+| [Sealed device](verify_device.py) | Full-frame routing, one-call score, three-call root and the amplified processor | 76 full matrices on four or eight qubits, compact checks through 32 qubits and 36 unitary dilations on entangled probes. Reversing the quadratic product breaks the same-copy test. |
+| [Sign queries](verify_signs.py) | Exact dimension count and conditional matching laws | The eleven-call bound falls below the required success at 32 qubits. All 105 matchings and 256 sign strings at eight qubits pass the prediction check. |
 | [Navigation](check_navigation.py) | Repository-local links, heading destinations, milestone sequence and math delimiters | A clean report with 30 ordered milestones. |
 
 ## Interpretation
@@ -43,5 +49,7 @@ The [full-frame identity](../science/compiler.md) is exact for arbitrary step si
 The [one-use program](../science/programs.md) checks include a single reference input and finite clock measurements with supplied diagonal phases. The tests compare trace distance (half the trace norm) for particular states. The analytical comparison uses unhalved trace norm on the worst tester. The [reuse tests](../science/reuse.md) include repeated errors with the same clock value, which tests the effect of keeping one hidden record across calls.
 
 The [joint preparation](../science/joint.md) and [precision](../science/precision.md) checks evaluate the specified phases directly. The latter reports quantities multiplied by the program parameter to expose the sizes of the finite errors. Near unit column norm the cutoff can cause a substantial bias at small sizes. The assertions test finite inequalities. The [lower-bound checks](../science/precision-lower.md) test the ideal rotations and Fourier identities. The proof that a decoder can act on a general mixed program is analytical.
+
+The [copy tests](../science/records.md) average over files before taking the trace norm. The [device tests](../science/device.md) trace out the saved register and block flags using a matrix dilation. The [one-bit tests](../science/validation.md) also check the Fourier estimate for one particular measurement file per size. The general bounds on all processors and files are analytical.
 
 None of these tests computes a general diamond norm, synthesizes the entire compiler at the gate level, measures hardware speed, proves asymptotic growth or certifies novelty.

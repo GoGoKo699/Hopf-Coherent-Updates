@@ -20,6 +20,18 @@ The constants depend only on the fixed step and error. Adjacent formulas agree i
 
 One use takes $`\Theta(\log(n+1))`$ qubits. To see why the address fits, recall that the incoming squared amplitudes $`a_j^2`$ sum to one at each depth. Only $`O(n)`$ markers can carry a weight above a fixed threshold. For many uses we can do better than storing a separate address in every copy. We encode the number of copies at each marker, charging more for markers with small incoming amplitude.
 
+**Classical capacity.** For one use the minimum worst-case classical register has $`\Theta_{\beta,\epsilon}(n)`$ bits, even allowing randomized files and unlimited computation. Omit changes where $`|a_j|\lt\tau=\epsilon/(8\beta)`$. By the [frame derivative bound](records.md#from-angle-error-to-joint-error) this costs at most $`\epsilon/4`$ in diamond norm. At most $`d=n/\tau^2`$ coordinates remain. Use $`M`$ [parity records](records.md#a-classical-file-from-independent-measurements) and project the estimate on those coordinates onto the unit ball. Projection cannot increase its error. The expected Euclidean error is at most $`\sqrt{n/M}`$. Choose $`M=O_{\beta,\epsilon}(n)`$ large enough to make this at most $`\tau`$. Round to a known $`\tau`$-net of the ball. A maximal separated set has at most $`(1+2/\tau)^d`$ points by packing disjoint balls of radius $`\tau/2`$. Only its index crosses the cutoff. Estimation and rounding together add at most $`4\beta\tau`$ to the averaged error. The net need not admit efficient decoding.
+
+**Two short converses.** Take the [all-left sign family](programs.md#lower-bound-even-when-the-classical-record-is-hidden) with $`\lambda=1`$ and uniform signs. A classical file $`f`$ decodes the $`n`$ signs with mean bit error $`p_e\le 4\epsilon/(0.97\beta)^2`$ by the root-column argument there. Conditional subadditivity and concavity of binary entropy give $`H(s\mid f)\le n h_2(p_e)`$. A register of $`b`$ bits therefore needs $`b\ge n(1-h_2(p_e))`$, no matter how the writer learned the signs.
+
+For a quantum program $`\omega_s`$ of dimension $`D`$, let $`\Phi`$ be the processor on the fixed root input. Since $`\omega_s\le I_D`$ and $`\mathbb E_s v_s v_s^\dagger`$ is the projector onto the active markers divided by $`n`$,
+
+```math
+\mathbb E_s\langle v_s|\Phi(\omega_s)|v_s\rangle\le\frac{\mathrm{Tr}\,\Phi(I_D)}{n}=\frac Dn .
+```
+
+The ideal root has overlap magnitude at least $`0.97\beta`$ with $`v_s`$, since all signed marker contributions align. The left side must be at least $`(0.97\beta)^2-\epsilon`$, giving $`D=\Omega_\beta(n)`$. The [device example](device.md) realizes both one-use orders with explicit gate counts.
+
 ## Compressing the program
 
 The [weighted copies](joint.md) supply $`m=\lceil C k^2\rceil`$ identical successful states in the ideal preparation, with $`C`$ a sufficiently large fixed constant. Conditional on enough successes, the copies reserved for the processor have the form

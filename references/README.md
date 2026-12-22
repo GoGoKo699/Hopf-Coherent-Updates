@@ -37,6 +37,13 @@ calls to the reflection before access ends as the tree depth and the
 number of later uses vary. The classical comparison allows randomized
 programs, including first-order cancellation.
 
+The [independent-copy experiment](../science/records.md) gives both builders
+the state used in the Hopf QBP interference measurement. The [one-bit
+test](../science/validation.md) borrows its matching and parity question
+from [Kerenidis and Raz](https://arxiv.org/abs/quant-ph/0607173).
+Their lower bound counts classical communication. Our bound counts
+calls to a hidden reflection, even with unlimited classical storage.
+
 The [reuse experiment](../science/reuse.md) tests one fixed update in
 $`k`$ adaptive uses. A classical program is a hidden random string.
 For each objective and each tester, average the final state over that
@@ -90,6 +97,7 @@ specify how these symbols are embedded in a single updated frame.
 
 | Question | Background |
 | --- | --- |
+| What does fixed-set gate synthesis cost? | [Dawson and Nielsen](https://arxiv.org/abs/quant-ph/0505030) give the Solovay–Kitaev algorithm. The [sealed device](../science/device.md) uses only the polylogarithmic dependence on inverse tolerance. |
 | How can amplitudes control an operation? | [Gilyén et al.](https://arxiv.org/abs/1806.01838) on block encodings and singular value transformation, [Berry et al.](https://arxiv.org/abs/1412.4687) on Taylor series and oblivious amplification, [Rattew and Rebentrost](https://arxiv.org/abs/2309.09839) on nonlinear amplitude transformations. |
 | How can a clock estimate a phase? | [Bužek, Derka and Massar, Eq. (10)](https://arxiv.org/abs/quant-ph/9808042) give the asymptotic sine profile. [Berry and Wiseman, Eq. (10)](https://arxiv.org/abs/quant-ph/0009117) give the exact finite sine amplitudes. [Low and Chuang](https://arxiv.org/abs/1610.06546) provide qubitization for the weighted clock evolution. |
 | How can we recover entries? | [Brassard et al.](https://arxiv.org/abs/quant-ph/0005055) on amplitude amplification, [Arunachalam et al.](https://arxiv.org/abs/2002.07688) on quantum coupon collection, [Huggins et al.](https://arxiv.org/abs/2111.09283) on estimating many expectations and [van Apeldoorn et al.](https://arxiv.org/abs/2207.08800) on tomography with preparation unitaries. |
@@ -98,6 +106,7 @@ specify how these symbols are embedded in a single updated frame.
 For a tutorial, see [de Wolf's lecture notes, version 6](https://arxiv.org/abs/1907.09415v6)
 and the [reading guide](../learning/README.md). For circuit costs, see
 [Low, Kliuchnikov and Schaeffer](https://arxiv.org/abs/1812.00954) on the
-tradeoff between gates and workspace for data lookup. The bounds here
-count objective queries. Looking up old angles, synthesizing rotations,
+tradeoff between gates and workspace for data lookup. The general query bounds
+count objective calls. The [sealed example](../science/device.md) also
+counts logical gates. Looking up old angles, synthesizing rotations,
 preparing clocks and storing the program all require separate resources.
