@@ -23,7 +23,7 @@ Indeed $`c^{2n}\ge1-\beta^2`$ and $`na^2\ge\beta^2(1-\beta^2/3)`$. The nonvacuum
 \tfrac12+\tfrac12(1-e^{-32\beta^2})(1-\beta^2)(1-\beta^2/3)\gt0.69265 .
 ```
 
-All trials count. This small-margin example concerns ideal states. The direct one-call solution avoids the gradient step entirely.
+All trials count. A [detached program](reuse.md#query-bounds) can serve the same test on 32 fresh vacuum inputs. The whole measurement is one binary decision on the joint output, so unhalved joint trace error $`\epsilon`$ reduces success by at most $`\epsilon/2`$, even for correlated errors. Success still exceeds $`2/3`$ in the stated error range. The direct one-call solution avoids the gradient step entirely.
 
 ## A classical record
 

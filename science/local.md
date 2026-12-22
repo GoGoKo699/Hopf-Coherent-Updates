@@ -11,6 +11,8 @@ The vacuum path gives a constant call count. The balanced tree gives exact neces
 | [Vacuum path](#eleven-calls-on-the-vacuum-path) | Ten calls cannot reach 94%. Eleven using one ordinary step exceed 94.24%. Matching that strategy requires a setting within 0.57% of the step length from the ordinary step. |
 | [Balanced prefix](#a-balanced-tree-forces-the-exact-step) | At the optimum before perfect success, the first fresh probe must be the exact ordinary step. A fixed improvement above the initial ceiling costs order $`m^2`$ calls. |
 
+**What does feedback buy?** On the vacuum path, eleven parallel probes already clear 94%. Raising the target to **94.2%** separates two strategies. Eleven calls in two batches suffice with one coherent control between them. [Classically chosen fresh batches](#what-does-coherent-control-buy) need twelve. At the eleven-call budget, a [randomly selected probe](#how-often-must-the-learner-approach-the-step) is likely to be close to the ordinary step.
+
 The restriction matters. With arbitrary input states one further call wins perfectly in both examples. Even with local probes, a circuit can generate the winning angles directly. The score can force the **physical setting** without identifying how a learner computed it.
 
 ## The experiment
@@ -251,4 +253,77 @@ The price is $`t_*=\Theta(1/m)`$, so a fixed improvement above $`P_0`$ up to per
 \frac{11}{256}(1-1/768)^2\le Nf(\delta)\le\frac{11}{256}.
 ```
 
-Hence $`0.9424\lt S(\sqrt{1-\exp(-Nf(\delta))})\lt0.9426`$. For example, four addresses use six qubits and four changes of magnitude $`1/(32\sqrt2)`$. With 176 calls after initialization the optimal score forces that exact first probe. A lower target can admit other choices.
+Hence $`0.9424\lt S(\sqrt{1-\exp(-Nf(\delta))})\lt0.9426`$. For example, four addresses use six qubits and four changes of magnitude $`1/(32\sqrt2)`$. With 176 calls after initialization the optimal score forces that exact first probe. At 94.2% even starting with the old setting works here. Using the step with coherent routing for the remaining 175 calls gives more than 94.23%, just below the optimum of about 94.25%.
+
+## What does coherent control buy?
+
+Give the learner the word from initialization. Compare coherent control with **classically chosen fresh batches**. In the latter model the learner may keep quantum memory, process all previous outputs jointly and choose the next batch from measurement outcomes. A known procedure prepares each batch of controls, including enable flags and ancillas, from blanks using only the word and classical history. These controls share no quantum state with the retained memory. They may be entangled within the batch. Charge at most $`N`$ calls on every history.
+
+**Classical feedback is equivalent to one parallel batch here.** Write $`g=1-2u^2\gt0`$. At any setting the two possible responses have inner product $`1-2t(h)^2`$. For a fresh batch of $`b`$ calls, purify its controls. Since all labels survive, the two outputs have overlap $`c`$ equal to a weighted average of products of these factors, with factor one for a skip. Thus $`g^b\le c\le1`$.
+
+Prepare $`N`$ responses at a maximizing setting in parallel. Any requested batch can be simulated from $`b`$ unused responses. Their pair of possible states has overlap $`g^b`$. Append to each desired output a flag so that the two flags have overlap $`g^b/c`$. Equal Gram matrices give a single isometry independent of the hidden bit. Discard the flag. This reproduces the required batch beside the untouched memory, so the simulation continues on each history. The converse uses a single batch.
+
+The half-difference of the two parallel states has squared norm $`(1-g^N)/2`$, and their half-sum is orthogonal to it. The [decoder](#from-signal-to-score) therefore gives the exact score
+
+```math
+S\left(\min\left\{\tfrac12,\sqrt{(1-g^N)/2}\right\}\right).
+```
+
+If $`g^N\le1/2`$, use the same flag argument to reach the perfect pair of overlap $`1/2`$.
+
+**One coherent decision.** Use the ordinary step in a batch of $`b_1`$ probes. Enable the next $`b_2`$ probes at that step on the normalized common component and skip them on the normalized difference component. This is a known control in the orthogonal basis of the first pair. With $`g_*=1-2t_*^2`$, the common mass is multiplied by $`(1+g_*^{b_2})/2`$. Thus the final squared difference parameter is
+
+```math
+r=1-\frac{(1+g_*^{b_1})(1+g_*^{b_2})}4.
+```
+
+The two new components remain orthogonal since the enabled outputs have orthogonal even and odd parts and the skip flag survives. The decoder attains $`S(\sqrt r)`$ in the range below. The angles can be fixed in advance. Coherent control of the **enable** alone suffices.
+
+**Same comparison on both trees.** Put $`\ell=1`$ on the path and $`\ell=m`$ on the balanced tree. In both cases
+
+```math
+1-2(0.062501)^2\lt g^{\ell^2}
+\le g_*^{\ell^2}\lt 1-2(0.06237)^2 .
+```
+
+On the path use the signal bounds above. On the balanced tree $`g=g_*=\cos^2\delta`$. Bernoulli's inequality gives $`g^{m^2}\ge1-1/128`$. Integrating $`\tan z\ge z`$ gives $`g^{m^2}\le e^{-1/128}`$. Take $`b_1=5\ell^2`$ and $`b_2=6\ell^2`$. Substituting the overlap bounds in the monotone score formula gives these [certified bounds](../verification/verify_local_access.py) after initialization.
+
+| Calls | Strategy | Win probability |
+|---|---|---:|
+| $`11\ell^2`$ | Parallel at the ordinary step | above 94.17% |
+| $`11\ell^2`$ | Any classically chosen fresh batches | below 94.19% |
+| $`(5+6)\ell^2`$ | Two batches at the step with coherent enable | above 94.21% |
+| $`12\ell^2`$ | Parallel at the step | above 94.47% |
+
+On the path, the ten-call bound now gives exact costs for 94.2%. Coherent control saves one call, eleven versus twelve. These are query counts. They exclude the gates implementing the control and decoder.
+
+## How often must the learner approach the step?
+
+Take $`N=11\ell^2`$ and any strategy scoring at least **94.2%** for both bits. Pad shorter branches with skips, counted as $`h=0`$. In a separate run inspect the setting just before **one** uniformly random call, leaving every earlier control untouched. For either bit,
+
+```math
+\Pr\{\|h-h_*\|\lt R/2\}\gt 3/4 .
+```
+
+This test may disturb later calls. It makes no assertion about the score on the inspected run.
+
+To see this, write $`r_{\max}=1-(1-u^2)^N`$. The decoder gives $`r_N\gt0.04145`$ since $`S(\sqrt{0.04145})\lt0.942`$. On the path $`r_{\max}\lt1-(1-0.062501^2)^{11}`$, and on the balanced tree $`r_{\max}\le1-e^{-11/256}`$. Both are below $`0.04215`$. Subtracting the actual recurrence from the optimal one and dropping a nonnegative term gives
+
+```math
+0.00070\gt r_{\max}-r_N
+\ge\sum_{j,h}(1-u^2)^{N-j}
+  (u^2-t(h)^2)\|E_j(h)\|^2 .
+```
+
+Call a setting far if $`\Delta_h\ge R/2`$. Both quadratic bounds above give $`\ell\,t(h)\lt0.0572`$ there, whereas $`0.06237\lt\ell u\lt0.062501`$ by the step and signal bounds. Thus $`\ell^2(u^2-t(h)^2)\gt0.00061`$ on far labels. Each discount exceeds $`0.957`$. Consequently
+
+```math
+\begin{aligned}
+\frac1N\sum_j\sum_{h\ \mathrm{far}}\|E_j(h)\|^2
+&\lt\frac{0.00070}{11\cdot0.957\cdot0.00061}\lt0.11,\\
+\frac1N\sum_j\|D_j\|^2
+&\le (N-1)u^2/2\lt0.022 .
+\end{aligned}
+```
+
+The second line uses $`r_{j-1}\le(j-1)u^2`$. Apply the triangle inequality to the far components of $`E_j+\tau D_j`$ stacked over the call index. The probability of a far setting is at most $`(\sqrt{0.11}+\sqrt{0.022})^2\lt1/4`$. This concerns physical angles. A circuit can compute them directly from the word.

@@ -52,6 +52,96 @@ def finite():
         check_score('balanced exponential bound', val, lo, hi)
 
 
+def feedback_bounds():
+    """Bounds for both geometries. One group has 1 or m**2 calls."""
+    lo, hi = F('.06237'), F('.062501')
+    x = F(1, 128)
+    g0, g1 = 1-2*hi**2, 1-2*lo**2
+    assert g0 < 1-x < 1-x+x*x/2 < g1
+    check_score('11 groups, parallel at step', (1-g1**11)/2, '.94172', '.94173')
+    check_score('11 groups, classical ceiling', (1-g0**11)/2, '.94187', '.94188')
+    check_score('5+6 groups, coherent enable', 1-(1+g1**5)*(1+g1**6)/4, '.94210', '.94211')
+    check_score('12 groups, parallel at step', (1-g1**12)/2, '.94476', '.94477')
+
+    # Four balanced addresses. Enclose sin(delta)**2/2 from both sides.
+    y = x/16
+    for calls, lower, upper in [(175, '.94230', '.94231'), (176, '.94250', '.94251')]:
+        for u2 in (y*(1-y/6)**2/2, y*(1-y/6+y**2/120)**2/2):
+            check_score(f'balanced, {calls} active calls', 1-(1-u2)**calls, lower, upper)
+
+    # Any strategy clearing the target has a small cumulative deficit.
+    check_score('random inspection cutoff', F('.04145'), '.94197', '.94198')
+    z, cap = F(11, 256), F('.04215')
+    assert max(1-(1-hi**2)**11, z-z*z/2+z**3/6) < cap
+    assert 1-cap > F('.957')
+    assert (1-x/6)/16 > lo and (1-x/4)/16 > lo
+    radius = root(x)[1]
+    slope, curve = F('.001382'), F('2.76')
+    assert slope < curve*root(x)[0]
+    far = F('.0572')
+    assert F(1, 16)+slope*radius/2-curve*x/4 < far
+    assert F(1, 16)-F('2.77')*x/4 < far
+    assert lo**2-far**2 > F('.00061')
+    assert (cap-F('.04145'))/(11*F('.957')*F('.00061')) < F('.11')
+    assert 11*hi**2/2 < F('.022')
+    assert (root(F('.11'))[1]+root(F('.022'))[1])**2 < F(1, 4)
+
+
+def batches(rng):
+    """Check fresh entangled labels, the simulator flags and a coherent second batch."""
+    signals = np.array([0., .042, 1/16])
+    even = np.sqrt(1-signals**2)
+    g = 1-2*max(signals)**2
+    for size in range(1, 5):
+        labels = np.indices((len(signals),)*size).reshape(size, -1)
+        probe = rng.normal(size=(labels.shape[1], 2))+1j*rng.normal(size=(labels.shape[1], 2))
+        probe /= np.linalg.norm(probe)
+        # Retain labels and a spectator. Attach a fresh two-dimensional response per call.
+        pair = []
+        for tau in (1, -1):
+            out = probe
+            for row in labels:
+                response = np.stack((even[row], tau*signals[row]), axis=1)
+                out = (out[:, :, None]*response[:, None, :]).reshape(len(row), -1)
+            pair.append(out.ravel())
+        c = np.vdot(*pair)
+        forecast = np.sum(abs(probe)**2*np.prod(1-2*signals[labels]**2, axis=0)[:, None])
+        assert abs(c-forecast) < 1e-12 and g**size <= forecast <= 1
+        overlap = g**size/forecast
+        flagged = np.array([np.kron(pair[0], [1, 0]),
+                            np.kron(pair[1], [overlap, sqrt(1-overlap**2)])])
+        np.testing.assert_allclose(flagged.conj() @ flagged.T,
+                                   [[1, g**size], [g**size, 1]], atol=1e-12, rtol=0)
+
+    cases = [(1/16, 1)]
+    for m in (1, 2, 4, 8):
+        delta = 1/(8*sqrt(2)*m)
+        cases.append((np.sin(delta)/sqrt(2), m*m))
+    for signal, group in cases:
+        factor = 1-2*signal**2
+        assert 1-2*.062501**2 < factor**group < 1-2*.06237**2
+        # In the symmetric basis, odd occupations are precisely the difference.
+        first = parity_pair(signal, 5*group)
+        second = parity_pair(signal, 6*group)
+        common, diff = first.mean(axis=0), (first[0]-first[1])/2
+        routed = np.array([np.r_[np.kron(common, response), tau*diff]
+                           for tau, response in zip((1, -1), second)])
+        measured = np.linalg.norm(routed[0]-routed[1])**2/4
+        predicted = 1-(1+factor**(5*group))*(1+factor**(6*group))/4
+        assert abs(measured-predicted) < 1e-12
+        assert val(sqrt(measured))[0] > .9421
+
+
+def parity_pair(signal, count):
+    # Construct normalized symmetric occupation coefficients by the binomial recurrence.
+    coeff = [sqrt(1-signal**2)**count]
+    for j in range(count):
+        ratio = sqrt((count-j)/(j+1))*signal/sqrt(1-signal**2)
+        coeff.append(coeff[-1]*ratio)
+    coeff = np.array(coeff)
+    return np.stack((coeff, coeff*(-1.)**np.arange(count+1)))
+
+
 def val(t):
     b = (sqrt(8-7*t*t)-t)/4
     a = sqrt(1-b*b-t*t)
@@ -131,6 +221,8 @@ if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Run without -O to enable assertions.')
     finite()
+    feedback_bounds()
+    batches(np.random.default_rng(6212))
     generator = np.random.default_rng(6201)
     for point in np.linspace(1e-6,.5,1001):
         check_decoder(point)
