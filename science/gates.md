@@ -16,7 +16,7 @@ Take the signed real tree, a phase-calibrated controlled real reflection, fixed 
 | [Live, one or two helpers](grouped.md#explicit-call-budgets) at $`1/64`$ | $`q`$ | $`2q+1`$ |
 | [Live, no initialized helpers](initialization.md#no-initialized-helpers-at-error-164) at $`1/64`$ | $`q`$ | $`q+1`$ |
 
-The [two compact live budgets](#two-live-call-budgets) give upper bounds of 6 and 18 calls. At $`1/64`$, zero, one and two initialized helpers give respective caps of 71,540, 616 and 360 controlled calls. The [general tradeoff](grouped.md) gives the same gate bounds at fixed parameters. At $`\beta=1/8`$ and error $`1/64`$, [six calls require at least two initialized helpers](initialization.md#six-calls-and-one-clean-helper) in the worst case, or at least three if every call uses a separate control bit outside the port.
+See the [live tradeoff](grouped.md) for the dependence on initialized workspace and the [budget table](initialization.md#live-call-budgets) for explicit caps at $`1/64`$. The [compact circuit](#two-live-call-budgets) also gives an 18-call bound at $`\epsilon=\beta^2/10^4`$.
 
 The builder uses $`n+O(\log n)`$ initialized qubits. Only $`O(\log n)`$ program qubits need to survive and the processor uses $`O(\log n)`$ extra helpers. The compact live circuit uses $`\log_2 n+O(1)`$ initialized helpers. At $`\epsilon\le\beta^2/10^4`$ the [saved size](storage.md#one-use) and the [initialized workspace](initialization.md) are tight in order, including the logarithmic excess over $`n`$ in the builder.
 
@@ -29,7 +29,7 @@ The builder uses $`n+O(\log n)`$ initialized qubits. Only $`O(\log n)`$ program 
 | $`D_T`$ | $`O(d(r_0))`$ | $`O(d(n))`$ |
 | $`b`$ | $`O(n)`$ | $`O(\sqrt N)`$ |
 
-The zero-helper row counts the borrowed control and all internal work, with approximate joint return. Its final traversal uses the [real-frame reduction](#real-traversals-without-initialized-helpers) below. The correction includes all work outside full frame traversals and objective calls. The direct construction takes $`O(n^2)`$ gates before [Clifford resynthesis](#summing-the-costs). Add the physical gates and depth of every controlled objective call and account for its workspace. The [sealed device](device.md) gives a separate end-to-end gate separation. General query savings alone imply no such separation. Even $`O=I`$ leaves the full task of compiling $`W`$.
+The zero-helper row counts the borrowed control and all internal work, with approximate joint return. Every traversal uses the [zero-initialization corollary](#real-traversals-without-initialized-helpers), including both traversals inside each exponential. The correction includes all work outside full frame traversals and objective calls. The direct construction takes $`O(n^2)`$ gates before [Clifford resynthesis](#summing-the-costs). Add the physical gates and depth of every controlled objective call and account for its workspace. The [sealed device](device.md) gives a separate end-to-end gate separation. General query savings alone imply no such separation. Even $`O=I`$ leaves the full task of compiling $`W`$.
 
 Use measurement-free Clifford+T with arbitrary connectivity. Classical preprocessing of certified old data is unrestricted. No free memory lookup is assumed. Borrowed inputs are arbitrary, possibly entangled with a reference, and must be returned jointly within the error budget. Live error is operator norm on the clean inclusion, including literal phase. Detached error is the unhalved diamond norm after averaging private outcomes. Constants may be large. These gate bounds concern one use, with no claim of uniformity as precision or reuse increases.
 
@@ -136,7 +136,7 @@ Choose the cutoff and degree for the internal vector tolerance first, then $`m`$
 
 ## Paying for controls and lookups
 
-Use [Hopf Frame Compilation, Theorems 2 and 3](https://github.com/GoGoKo699/Hopf-Frame-Compilation/blob/f733acaaebdb1f8968840838a3d8835879bd0c33/manuscript/PUBLICATION_SCOPE.md) with its [fixed-precision transfer](https://github.com/GoGoKo699/Hopf-Frame-Compilation/blob/f733acaaebdb1f8968840838a3d8835879bd0c33/research/depth/QUERY_DEPTH_FRAME_TRANSFER.md). Each known frame is compiled to its allocated fixed error with one reusable helper. A zero-angle prefix selects suffix frames, including identity branches. The preparation of $`c_j`$ and the pairwise acceptance rotations each act on at most $`2r+O(1)`$ bits. Their T-count and borrowed width are $`O(n)`$ and depth is $`O(d(r))`$. Known operations on a constant number of flags cost a constant at fixed precision. Preserve conditional phases, for example by implementing a phase together with its conjugate on the unused level of a clean helper.
+Use [Hopf Frame Compilation, Theorems 2 and 3](https://github.com/GoGoKo699/Hopf-Frame-Compilation/blob/9fb3ae1c823209bbd30a1503298771cd3b260585/manuscript/PUBLICATION_SCOPE.md) with its [fixed-precision transfer](https://github.com/GoGoKo699/Hopf-Frame-Compilation/blob/9fb3ae1c823209bbd30a1503298771cd3b260585/research/depth/QUERY_DEPTH_FRAME_TRANSFER.md). In the compact circuit one reusable helper suffices for each known frame at its allocated fixed tolerance. A zero-angle prefix selects suffix frames, including identity branches. The preparation of $`c_j`$ and the pairwise acceptance rotations each act on at most $`2r+O(1)`$ bits. Their T-count and borrowed width are $`O(n)`$ and depth is $`O(d(r))`$. Known operations on a constant number of flags cost a constant at fixed precision. Preserve conditional phases, for example by implementing a phase together with its conjugate on the unused level of a clean helper.
 
 An exact XOR lookup with $`M`$ rows of $`s`$ bits and $`B=\Theta(n)`$ borrowed wires needs no initialized work. Its costs are
 
@@ -147,7 +147,7 @@ D_T&=O(d(\log_2 M)+Ms/B^2).
 \end{aligned}
 ```
 
-All tables here have $`Ms=O(n^2)`$. An enable adds an address bit. For a controlled linear change $`h\gets h\oplus Lz`$, borrow a word $`u`$ of the size of $`h`$. Toggle $`h`$ by the enabled $`u`$, XOR $`Lz`$ into $`u`$, repeat the toggle and undo the XOR. Only the toggles use T gates. Shared-control Toffolis on disjoint pairs have constant T-depth. Conjugate targets by Hadamards and use
+The correction tables outside frame traversals have $`Ms=O(n^2)`$. An enable adds an address bit. For a controlled linear change $`h\gets h\oplus Lz`$, borrow a word $`u`$ of the size of $`h`$. Toggle $`h`$ by the enabled $`u`$, XOR $`Lz`$ into $`u`$, repeat the toggle and undo the XOR. Only the toggles use T gates. Shared-control Toffolis on disjoint pairs have constant T-depth. Conjugate targets by Hadamards and use
 
 ```math
 \begin{aligned}
@@ -186,48 +186,16 @@ Expand each gate as identity plus a projector times a gate difference. Replacing
 
 ### Real traversals without initialized helpers
 
-A one-helper compiler at any fixed precision suffices to compile a **real frame without initialized helpers** with the same asymptotic budgets at square-root borrowed width. Here $`\|\widehat W-W\otimes I_b\|_{\rm op}\le\eta`$ permits approximate joint return. The [exact factorization requirement](https://github.com/GoGoKo699/Hopf-Frame-Compilation/blob/f733acaaebdb1f8968840838a3d8835879bd0c33/manuscript/PUBLICATION_SCOPE.md#complete-frames-without-initialized-helpers) is stronger.
-
-**Conjugating a supported operation.** Write $`J_0`$ for insertion of a zero on a designated bit. If $`\|U J_0-J_0 V\|\le\nu`$, a unitary $`S`$ acting only on that sector satisfies
+The [fixed-precision corollary](https://github.com/GoGoKo699/Hopf-Frame-Compilation/blob/9fb3ae1c823209bbd30a1503298771cd3b260585/docs/JOINT_RETURN_FRAMES.md) gives a circuit on the data and arbitrary borrowed work for every prescribed real frame. Choose a fixed $`\delta`$ small enough for the number of uses. On the full space,
 
 ```math
-\|U S U^\dagger-\overline V S\overline V^\dagger\|\le4\nu ,
-\qquad \overline V J_0=J_0 V .
+\|\widehat W-W\otimes I_b\|_{\rm op}\lt\delta .
 ```
 
-Indeed $`S-I=J_0(S_0-I)J_0^\dagger`$ and $`\|S_0-I\|\le2`$. This works for arbitrary inputs to the designated bit. Use the actual inverse each time. The same reasoning applies with the designated bit flipped.
+The same bound holds for the actual inverse, even with a reference. Each traversal pair around an objective operation costs at most $`2\delta`$ in error. In the zero-helper row, $`q/2`$ pairs and the final $`W`$ therefore contribute at most $`(q+1)\delta`$. This permits reuse of the same borrowed register. The guarantee allows joint return error.
 
-**Removing many layers at once.** With $`m`$ layers left after an unchanged prefix of length $`n-m`$, put $`c=\lceil\log_2(m+1)\rceil`$, $`t=m-c-1`$. If $`t\gt0`$, take the final $`c+1`$ data bits as a clock and a bit $`h`$. The next $`t`$ layers act only when all these bits are zero. On the remaining $`n-c-1`$ bits let their matrices be $`G_1,\ldots,G_t`$ in time order, including the prefix dependence.
-
-Cycle $`2^c-1`$ clock words starting at zero, leaving one fixed. Multiplication by a primitive element of $`\mathbb F_{2^c}`$ cycles the nonzero words. Translate by a nonzero word before and after to include zero. This affine permutation $`A`$ is Clifford. Borrow a word $`w`$ and let $`F`$ swap clock and word on $`h=0`$. Then $`S=F A_w F A_w^\dagger`$ acts there as $`A\otimes A^\dagger`$ and elsewhere as identity. The extra inverse on $`w`$ cancels below. The shared-control swaps have constant T-depth.
-
-Index the orbit from $`j=0`$. Form two known frames on **all but** $`h`$, ordering the clock first and setting all clock and inherited prefix angles to zero. Their conditional subtrees are
-
-```math
-\begin{aligned}
-V_j&=G_{\min(j,t)}\cdots G_1,\\
-R_j&=\begin{cases}G_j^{1/2}&1\le j\le t,\\I&\text{otherwise}.\end{cases}
-\end{aligned}
-```
-
-Use $`V_0=I`$, both identities at the fixed word, and half of each prescribed angle for the square root. Let $`D`$ negate states at $`h=0`$ and $`1\le j\le t`$ when data bit $`n-m+j`$ is one (one-based). This exact Boolean sign costs two lookup calls around Z on a borrowed bit, followed by Z again.
-
-On $`h=0`$ the blocks of $`C=VSV^\dagger S^\dagger`$ are $`V_j V_{j-1}^\dagger`$ with cyclic predecessor. They are $`V_t^\dagger`$ at zero, $`G_j`$ for $`1\le j\le t`$, identity otherwise. Meanwhile $`RDR^\dagger D`$ supplies precisely those $`G_j`$ away from zero, since the sign reverses each active rotation. Hence
-
-```math
-C^\dagger RDR^\dagger D
-```
-
-applies $`G_t\cdots G_1`$ only at the all-zero suffix, as required. Both conjugations use the one-helper compiler with $`h`$ itself, costing at most $`8\nu`$ full-space error together. No clock input is promised. The [finite checks](../verification/verify_clock.py) include arbitrary unitary completions on the other sector.
-
-**Finishing the tree.** Do this twice starting at $`m=n`$, replacing $`m`$ by $`c+1`$ each time and stopping early if $`t\le0`$. Only $`O(\log\log(n+4))`$ layers remain. Fix $`L\ge6`$ with $`2^{-L}\le\eta`$ and use $`\nu=2^{-L}/64`$. For a layer with $`j`$ trailing bits, approximate its angles within one grid spacing modulo $`2\pi`$ to $`k=L+j+6`$ binary digits of a turn. Implement each digit by a rotation selected on the prefix digit and zero suffix. For a selected flip, XOR the prefix digit into a borrowed bit, flip the target if that bit is one and the suffix zero, then repeat both operations. The unknown bit cancels. Both tests use exact lookup. Synthesize each unconditional half rotation to $`2^{-L-j}/(32k)`$ by [fixed-set synthesis](../references/README.md#tools-used-in-the-proofs). Total error is at most
-
-```math
-16\nu+\sum_{j\ge0}\left(2\pi\,2^{-L-j-6}+2^{-L-j}/16\right)\lt\eta .
-```
-
-Per digit, T-count and borrowed width are $`O(\sqrt{N/2^j}+2^{j/2}+\mathrm{poly}(k))`$. The counts sum to $`O_L(\sqrt N)`$ by geometric decay. The Clifford sum before resynthesis is $`O_L(N)`$. The extra polynomial in $`\log\log(n+4)`$ multiplying $`d(n)`$ is absorbed by increasing its absolute exponent constant. Apply the same construction on the short address at its own width. The reduction needs only the one-helper frame theorem, exact lookup and elementary gate synthesis.
+For a [short Householder reflection](grouped.md#cost-of-the-known-encoding), apply the corollary at the short address width. Conjugate the selected sign by the frame and its actual inverse. Even on a superposition of control tags the two frames contribute at most $`2\delta`$. Charge the [selected sign](#tests-with-no-clean-flag) separately, at most $`8\mu`$. Only the sign needs the controls. A [borrowed control](initialization.md#four-conjugates-per-group) for the objective is a separate part of the update construction.
 
 ### Summing the costs
 
-At fixed accuracy the number of traversals and correction primitives is bounded independently of $`n`$. For the compact circuits telescope on ideal prefixes with the designated clean scratch, excluding it from its own predicates. For the grouped circuits use the full-space bounds above. For each zero-helper traversal resynthesize its full word at width and T-count $`O(\sqrt N)`$. Within each segment between full frames and objective calls the active width $`w`$ and T-count $`t`$ are both $`O(n)`$. Apply [exact Clifford resynthesis](https://github.com/GoGoKo699/Hopf-Frame-Compilation/blob/f733acaaebdb1f8968840838a3d8835879bd0c33/research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md) separately to each segment. It gives $`O((w^2+wt)/\log_2(w+2))`$ Cliffords without increasing T-depth, T-count or width. Unused frame workspace stays idle. This proves the stated bounds without resynthesizing across a device call.
+At fixed accuracy the number of traversals and correction primitives is bounded independently of $`n`$. For the compact circuits telescope on ideal prefixes with the designated clean scratch, excluding it from its own predicates. For the grouped circuits use the full-space bounds above. Full frame traversals already include Clifford resynthesis. Within each segment between full frames and objective calls the active width $`w`$ and T-count $`t`$ are both $`O(n)`$. Apply [exact Clifford resynthesis](https://github.com/GoGoKo699/Hopf-Frame-Compilation/blob/9fb3ae1c823209bbd30a1503298771cd3b260585/research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md) separately to each segment. It gives $`O((w^2+wt)/\log_2(w+2))`$ Cliffords without increasing T-depth, T-count or width. Unused frame workspace stays idle. This proves the stated bounds without resynthesizing across a device call.
