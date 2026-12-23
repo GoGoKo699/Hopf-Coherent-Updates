@@ -10,11 +10,19 @@ For bounded $`q`$ let $`u=\log_2 n`$. The two small-error rows fix $`0\lt\epsilo
 
 | Task | Sufficient | Necessary |
 |---|---:|---:|
-| Live, $`1/64`$ | [One with up to 71,540 calls](#one-helper-at-error-164) | [At least two for six calls](#six-calls-and-one-clean-helper) at $`\beta=1/8`$ |
+| Live, $`1/64`$ | [Zero with 71,540 calls](#no-initialized-helpers-at-error-164), [one with 616 or two with 360](grouped.md#explicit-call-budgets) | [At least two for six calls](#six-calls-and-one-clean-helper) at $`\beta=1/8`$ |
 | Live, small error | $`u+O(1)`$ | $`u-O(1)`$ |
 | Build, small error | $`n+O(u)`$ | $`n+u-O(1)`$ |
 
 Only $`O(\log n)`$ program qubits survive disconnection in the [construction](gates.md#disconnecting-the-objective). The builder lower bound concerns all pure inputs supplied during the build. It makes no assertion about peak width with free resets. The two upper bounds for small error are proved in the [gate theorem](gates.md).
+
+**Live tradeoff.** Write $`a`$ for the initialized helpers. For $`\beta^2\le\epsilon\le\beta/4`$ and sufficiently large $`n`$ depending on the step and tolerance, the [worst-case number of calls](grouped.md) is
+
+```math
+\Theta\!\left(\max\left\{1,\frac{\beta^2}{2^a\epsilon^2}\right\}\right).
+```
+
+The implicit constants are absolute. The lower bound comes from many possible single-marker rotations. The upper bound groups their incoming vectors and uses the initialized space for batch labels. The [ordered signal](#an-ordered-signal-in-the-live-update) explains why the same law cannot persist at much smaller error.
 
 ## Six calls and one clean helper
 
@@ -32,7 +40,7 @@ This holds even with unrestricted gates and borrowed workspace. A bare call appl
 | Bare or controlled by one separate wire | At least 9 | At least 2 |
 | Every call controlled by one separate wire | At least 16 | At least 3 |
 
-These are lower bounds. Whether two helpers suffice for six calls when bare calls are allowed remains open here. So does the possibility of zero helpers with an unrestricted constant call budget.
+These are lower bounds. Whether two helpers suffice for six calls when bare calls are allowed remains open here.
 
 ### A tree with many possible updates
 
@@ -245,9 +253,11 @@ The ideal product has overlap magnitude at least $`(1-\beta^2/2)^4`$ with $`v_s^
 
 Comparison with the dimension estimate forces $`a\ge n+\log_2 n-\log_2 q-O(1)`$. Only the logarithmic order of the excess is claimed sharp.
 
-## One helper at error 1/64
+<a id="one-helper-at-error-164"></a>
 
-The ordered effect above is smaller than this tolerance. Here we construct a different approximation attaining the [same gate bounds](gates.md) with a single initialized helper. Its query constant is large.
+## No initialized helpers at error 1/64
+
+At this tolerance we can omit the ordered effect. Even the control used to read the objective can start in an arbitrary state. The [real-frame reduction](gates.md#real-traversals-without-initialized-helpers) removes the last initialized helper while preserving both counts and T-depth. All borrowed work returns within the joint operator error.
 
 Let $`x`$ be the root, $`H=W^\dagger OW`$, $`r_j=\langle m_j|Hx\rangle`$ and $`v_j=a_jc_j`$ with $`c_j=W^\dagger s_j`$ in the old frame. Set
 
@@ -261,13 +271,13 @@ Along $`V(t)=W(\theta-t\beta y)`$ the [generator](records.md#from-angle-error-to
 
 If $`\Pi_j`$ projects onto descendant leaves, $`v_j=W^\dagger\Pi_j Wx`$ since those leaves receive exactly $`a_j`$ times the propagated anchor. For ancestor $`k`$ of $`j`$, nesting gives $`\|v_j-v_k\|^2=p_k-p_j`$ with $`p_j=a_j^2`$.
 
-Choose $`w\in(1/257,1/256)`$ avoiding equality of $`p_j`$ to any positive multiple of $`w`$. Search rational candidates in parallel with interval certificates. Label by $`\lfloor p_j/w\rfloor`$, discard zero labels and join adjacent equal positive labels. Child labels sum to at most the parent label. Each component is a chain, and only its bottom can have children of smaller positive label. After contraction a subtree of label $`l`$ has at most $`2l-1`$ groups by induction, using strict decrease for a single child. The root label is 256, so $`m\le511`$ groups remain.
+Choose a width $`0\lt w\lt1`$ avoiding equality of $`p_j`$ to any positive multiple of $`w`$. For the explicit cap take $`w\in(1/257,1/256)`$. Search rational candidates in parallel with interval certificates. Label by $`\lfloor p_j/w\rfloor`$, discard zero labels and join adjacent equal positive labels. Child labels sum to at most the parent label. Each component is a chain, and only its bottom can have children of smaller positive label. After contraction a subtree of label $`l`$ has at most $`2l-1`$ groups by induction, using strict decrease for a single child. For the explicit cap the root label is 256, so $`m\le511`$ groups remain.
 
 Replace each $`v_j`$ by the vector at its group top $`k`$, and by zero for discarded rows. Write $`\widetilde A,\widetilde K_0`$ for the results. The row errors are at most $`|r_j|\sqrt w`$ and remain strictly lower triangular in marker order. By the skew norm bound,
 
 ```math
 \|\widetilde K_0-K_0\|\le\|\widetilde A-A\|_{\rm F}
-\le\sqrt w\lt1/16 .
+\le\sqrt w .
 ```
 
 ### Four conjugates per group
@@ -281,15 +291,24 @@ B&=PHX+XHP.
 \end{aligned}
 ```
 
-The unit vector $`u=v_k/\sqrt{p_k}`$ is orthogonal to the group and $`\langle x,u\rangle=\sqrt{p_k}`$. The Householder reflection $`Q`$ normal to $`x+u`$ sends $`x`$ to $`-u`$ and fixes the group. With $`F=I+(i-1)P`$ the group contribution satisfies
+The unit vector $`u=v_k/\sqrt{p_k}`$ is orthogonal to the group and $`\langle x,u\rangle=\sqrt{p_k}`$. The Householder reflection $`Q`$ normal to $`x+u`$ sends $`x`$ to $`-u`$ and fixes the group. Borrow a bit with Pauli $`Z_h`$. In its sector $`z=\pm1`$ replace $`H`$ throughout the four conjugates by $`zH`$ and use $`F_z=I+(iz-1)P`$. Both sectors give the **same** generator,
 
 ```math
-i\widetilde K_g=-\sqrt{p_k}\,QF B F^\dagger Q .
+\begin{aligned}
+F_z(zB)F_z^\dagger&=i(PHX-XHP),\\
+i\widetilde K_g&=-\sqrt{p_k}\, QF_z(zB)F_z^\dagger Q .
+\end{aligned}
 ```
 
-Use the [short addresses](gates.md#short-reversible-addresses) of the entire positive-label set and root. They include every ancestor needed for $`u`$. Implement $`Q`$ by conjugating a full root sign with a short real frame preparing the normalized $`x+u`$. This frame acts unconditionally on the address and cancels off the zero-remainder sector. The [phase tests](gates.md#testing-a-long-zero-register) implement the root sign, $`D`$ and $`F`$ with the same helper. Undo the address map for operations in the original basis.
+Implement $`F_z`$ simultaneously as the product $`X_hY_h=iZ_h`$ selected on $`P`$. A selected Y is a selected X conjugated by S. Use [flag-free tests](gates.md#tests-with-no-clean-flag) on the [short addresses](gates.md#short-reversible-addresses) of the root and positive-label markers. These include every ancestor needed for $`u`$. Conjugate a full root sign by a short zero-helper real frame preparing the normalized $`x+u`$ to implement $`Q`$. Undo the address map for original-basis operations.
 
-Each exponential of a conjugate uses $`W`$, $`e^{itO}`$ and $`W^\dagger`$ with the appropriate signed time. A Hadamard, controlled $`O`$ and Hadamard write the eigenvalue bit. Apply $`\mathrm{diag}(e^{it},e^{-it})`$ and undo the bit. This takes two calls and one pair of traversals. The single-qubit rotation has determinant one and admits literal fixed-accuracy synthesis.
+For each exponential use $`W`$, then $`e^{itO\otimes Z_h}`$, then $`W^\dagger`$, with the indicated conjugations and signed time. Between two Hadamards on $`h`$ a controlled $`O`$ gives $`T=O_+\otimes I+O_-\otimes X_h`$ for spectral projectors $`O_\pm`$. Thus
+
+```math
+T(I\otimes e^{itZ_h})T=e^{itO\otimes Z_h}.
+```
+
+There are two calls and one traversal pair. The single-qubit rotation has determinant one. The ideal group simulation is analyzed on both sectors in operator norm, so superpositions and reference entanglement are covered. Approximate primitives are charged separately.
 
 ### A conservative query cap
 

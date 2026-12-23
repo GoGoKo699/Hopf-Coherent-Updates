@@ -15,7 +15,7 @@ The live compiler can still call the device. For a real reflection and fixed ste
 | Does one later execution force a classical readout? | [Quantum and classical programs](programs.md) | Reflection from copies, sine clocks, sign recovery |
 | What if both builders start just before the QBP measurement? | [Independent records](records.md) | Frame curvature, binary discrimination and negative Fourier frequencies |
 | What does the update add to the old frame? | [Gate count and T-depth](gates.md) | Short addresses, one query port and a single final traversal after disconnection |
-| How much initialized work is necessary? | [Initialization bounds](initialization.md) | [Calls versus clean helpers](initialization.md#six-calls-and-one-clean-helper) at $`1/64`$, ordered marker probes at higher accuracy and a builder dimension bound |
+| How much initialized work is necessary? | [Initialization bounds](initialization.md) | [Calls versus initialized helpers](grouped.md), [zero-helper real frames](gates.md#real-traversals-without-initialized-helpers), ordered marker probes and a builder dimension bound |
 | Can the saving survive gate accounting? | [A sealed sign device](device.md) | Linear-cost reflection, compact processor and a finite root comparison |
 
 ## Reuse, precision and storage
