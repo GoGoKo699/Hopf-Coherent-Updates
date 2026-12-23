@@ -6,16 +6,6 @@ A live circuit can use the input register as its query port once it has moved th
 
 Take the [real one-step problem](model.md) at fixed $`0\lt\beta=2\eta\le1/8`$. Use a measurement-free circuit with $`q`$ calibrated objective calls, arbitrary intervening unitaries independent of the objective and any number of borrowed wires. Count all initialized wires supplied, with no free resets, fresh purity or correlated side channel. In a live circuit exclude the input. In a detached build include the initialized part of the query port.
 
-For bounded $`q`$ let $`u=\log_2 n`$. The two small-error rows fix $`0\lt\epsilon\le\beta^2/10^4`$, in live operator norm or detached diamond norm as appropriate.
-
-| Task | Sufficient | Necessary |
-|---|---:|---:|
-| Live, $`1/64`$ | [Zero with 71,540 calls](#no-initialized-helpers-at-error-164), [one with 616 or two with 360](grouped.md#explicit-call-budgets) | [At least two for six calls](#six-calls-and-one-clean-helper) at $`\beta=1/8`$ |
-| Live, small error | $`u+O(1)`$ | $`u-O(1)`$ |
-| Build, small error | $`n+O(u)`$ | $`n+u-O(1)`$ |
-
-Only $`O(\log n)`$ program qubits survive disconnection in the [construction](gates.md#disconnecting-the-objective). The builder lower bound concerns all pure inputs supplied during the build. It makes no assertion about peak width with free resets. The two upper bounds for small error are proved in the [gate theorem](gates.md).
-
 **Live tradeoff.** Write $`a`$ for the initialized helpers. For $`\beta^2\le\epsilon\le\beta/4`$ and sufficiently large $`n`$ depending on the step and tolerance, the [worst-case number of calls](grouped.md) is
 
 ```math
@@ -23,6 +13,28 @@ Only $`O(\log n)`$ program qubits survive disconnection in the [construction](ga
 ```
 
 The implicit constants are absolute. The lower bound comes from many possible single-marker rotations. The upper bound groups their incoming vectors and uses the initialized space for batch labels. The [ordered signal](#an-ordered-signal-in-the-live-update) explains why the same law cannot persist at much smaller error.
+
+## Live call budgets
+
+At live operator error $`1/64`$ and $`0\lt\beta\le1/8`$, the following are **sufficient** budgets. Each construction uses the same [asymptotic gate counts and T-depth](gates.md#one-use-at-fixed-accuracy) with borrowed workspace. The constants can be large.
+
+| Initialized helpers beyond the input | Upper bound on controlled calls |
+|---|---:|
+| [Zero](#no-initialized-helpers-at-error-164) | 71,540 |
+| [One](grouped.md#explicit-call-budgets) | 616 |
+| [Two](grouped.md#explicit-call-budgets) | 360 |
+| [A compact register](gates.md#two-live-call-budgets) of $`\log_2 n+O(1)`$ qubits | 6 |
+
+## Smaller errors and disconnection
+
+For bounded $`q`$ let $`u=\log_2 n`$. Fix $`0\lt\epsilon\le\beta^2/10^4`$, in live operator norm or detached diamond norm as appropriate.
+
+| Task | Sufficient | Necessary |
+|---|---:|---:|
+| Live, small error | $`u+O(1)`$ | $`u-O(1)`$ |
+| Build, small error | $`n+O(u)`$ | $`n+u-O(1)`$ |
+
+Only $`O(\log n)`$ program qubits survive disconnection in the [construction](gates.md#disconnecting-the-objective). The builder lower bound concerns all pure inputs supplied during the build. It makes no assertion about peak width with free resets. The two upper bounds for small error are proved in the [gate theorem](gates.md).
 
 ## Six calls and one clean helper
 
