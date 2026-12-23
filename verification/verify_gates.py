@@ -5,7 +5,7 @@ from math import factorial, isqrt, pi, sqrt
 import random
 
 import numpy as np
-from scipy.linalg import expm, norm
+from scipy.linalg import block_diag, expm, norm
 from verify_hopf_update import tree
 
 RNG = np.random.default_rng(72312)
@@ -134,7 +134,46 @@ def budgets():
     assert up(F(1, 2))/128+F(1, 128)+F(20, 512*25)+F(1, 2048) < F('0.015388') < F(1, 64)
     print('Live error at 6 calls bounded by', float(amp*b**3+b/16+F(1, 512)))
     print('Error/target at 18 calls bounded by', float(amp*10000*b**5+F(1, 3)))
-    print('One-helper query cap:', 5*m*2*7*2)
+    assert 5*m*2*7*2 == 71540
+    print('Zero-initialization query cap:', 5*m*2*7*2)
+
+
+def borrowed_signal():
+    """Full-space checks, ordered signal, data and a borrowed spectator."""
+    X, Z = np.eye(2)[::-1], np.diag([1., -1.])
+    W = np.kron(frame(2, np.array([.1, -.4, .7]))[0], np.eye(2))
+    v = np.array([1., -2., 0., 1.])/sqrt(6)
+    O = np.kron(np.eye(4)-2*np.outer(v, v), np.eye(2))
+    H = W.T @ O @ W
+    I = np.eye(len(W))
+    # The traversal is specified only at signal one. Mix the sectors slightly.
+    U = block_diag(1j*np.roll(I, 1, axis=0), W)
+    C = U.conj().T @ block_diag(I, O) @ U
+    np.testing.assert_allclose(C, block_diag(I, H), rtol=0, atol=1e-13)
+    noisy = expm(.003j*np.kron(X, I)) @ U
+    nu = norm((noisy-U)[:, len(W):], 2)
+    assert 0 < norm(noisy.conj().T @ block_diag(I, O) @ noisy-C, 2) <= 4*nu
+    # Writing the eigenvalue bit XORs it into an arbitrary signal input.
+    had = np.kron((X+Z)/sqrt(2), I)
+    T = had @ C @ had
+    xor = np.kron(np.eye(2), (I+H)/2)+np.kron(X, (I-H)/2)
+    np.testing.assert_allclose(T, xor, rtol=0, atol=1e-13)
+    pulse = T @ np.kron(expm(.37j*Z), I) @ T
+    np.testing.assert_allclose(pulse, expm(.37j*np.kron(Z, H)), rtol=0, atol=1e-13)
+
+    # Seed, borrowed bit, target. Equal predicates select exactly. Otherwise
+    # the overlap mu bounds the commutator on all three registers jointly.
+    P = np.diag([1., 0.])
+    A = np.eye(8)+np.kron(P, np.kron(X, np.eye(2))-np.eye(4))
+    for mu in (0., .0001, .05, 1.):
+        v = np.array([mu, sqrt(1-mu**2)])
+        Q = np.outer(v, v)
+        for gate, action in ((block_diag(np.eye(2), X), np.kron(np.eye(2), X)),
+                             (np.kron(Z, np.eye(2)), -np.eye(4))):
+            B = np.eye(8)+np.kron(Q, gate-np.eye(4))
+            exact = block_diag(action, np.eye(4)) if mu == 1 else np.eye(8)
+            assert norm(A @ B @ A @ B-exact, 2) <= (0 if mu == 1 else 8*mu)+1e-13
+    print('Live-flag traversal, borrowed eigenvalue bit and zero tests passed.')
 
 
 def compact_copy(y):
@@ -181,7 +220,7 @@ def bank(chi, m):
 
 
 def grouped(n, theta, beta=1/8):
-    """Construct each exponential of the palindromic one-helper product."""
+    """Construct every exponential in both sectors of the borrowed signal."""
     W, C, J, _ = frame(n, theta)
     dim = len(W)
     a = C[:, 0]
@@ -211,7 +250,9 @@ def grouped(n, theta, beta=1/8):
             top = (top-1)//2
         tops.setdefault(top, []).append(j)
     assert len(tops) <= 511
-    approx, twirl = np.zeros_like(W), np.zeros_like(H, dtype=complex)
+    approx = np.zeros_like(W)
+    signal = np.array([1., -1.])[:, None, None]
+    twirl = np.zeros((2, dim, dim), dtype=complex)
     Z = np.eye(dim)-2*X
     half_steps = []
     dt = beta/5
@@ -224,21 +265,23 @@ def grouped(n, theta, beta=1/8):
         P = np.zeros_like(W)
         P[selected, selected] = 1
         np.testing.assert_allclose(P @ u, 0, atol=1e-12)
-        z = np.eye(dim)-2*P
-        twirled = H*(1-np.outer(z.diagonal(), z.diagonal()))*(1-np.outer(Z.diagonal(), Z.diagonal()))/4
+        D = np.eye(dim)-2*P
+        twirled = H*(1-np.outer(D.diagonal(), D.diagonal()))*(1-np.outer(Z.diagonal(), Z.diagonal()))/4
         p = (u+x)/norm(u+x)
         R = np.eye(dim)-2*np.outer(p, p)
-        F = np.eye(dim)+(1j-1)*P
-        twirl -= abs(a[root])*R @ F @ twirled @ F.conj().T @ R
+        # F_z and zH must use the same signal. The twirled generator
+        # is signal-independent even though the split products need not be.
+        conjugator = R @ (np.eye(dim)+(1j*signal-1)*P)
+        adjoint = conjugator.conj().swapaxes(-1, -2)
+        twirl -= abs(a[root])*conjugator @ (signal*twirled) @ adjoint
         # One half step for the four signed reflection conjugates.
         # Each conjugate squares to identity, so its exponential is exact here.
-        reflected = (H, z @ H @ z, Z @ H @ Z, z @ Z @ H @ Z @ z)
-        conjugator = R @ F
+        reflected = (H, D @ H @ D, Z @ H @ Z, D @ Z @ H @ Z @ D)
         step = np.eye(dim, dtype=complex)
         for idx in (0, 1, 2, 3, 2, 1, 0):
             weight = -abs(a[root])*(1, -1, -1, 1)[idx]/4
             t = dt*weight/(2 if idx == 3 else 4)
-            involution = conjugator @ reflected[idx] @ conjugator.conj().T
+            involution = conjugator @ (signal*reflected[idx]) @ adjoint
             gate = np.cos(t)*np.eye(dim)+1j*np.sin(t)*involution
             step = gate @ step
         half_steps.append(step)
@@ -247,13 +290,16 @@ def grouped(n, theta, beta=1/8):
     for step in half_steps+half_steps[::-1]:
         outer = step @ outer
     split = np.linalg.matrix_power(outer, 5)
-    split_error = norm(split-expm(-beta*approx), 2)
+    ideal = expm(-beta*approx)
+    # Operator norm of the direct sum covers entangled signal inputs.
+    split_error = max(norm(s-ideal, 2) for s in split)
     m = len(tops)
     assert split_error <= beta**3/25*(1/6+np.sqrt(m)/3+17*m/768)+1e-11
-    assert norm(new-W @ split, 2) <= beta**2/np.sqrt(8)+beta/16+20*beta**3/25+1e-11
-    np.testing.assert_allclose(twirl, 1j*approx, atol=2e-12)
+    assert max(norm(new-W @ s, 2) for s in split) <= beta**2/np.sqrt(8)+beta/16+20*beta**3/25+1e-11
+    for generator in twirl:
+        np.testing.assert_allclose(generator, 1j*approx, rtol=0, atol=2e-12)
     assert norm(K-approx, 2) <= 1/16+1e-12
-    coarsened = norm(W @ expm(-beta*approx)-new, 2)
+    coarsened = norm(W @ ideal-new, 2)
     assert coarsened <= beta**2/np.sqrt(8)+beta/16+1e-12
     return frozen, coarsened, split_error
 
@@ -341,6 +387,7 @@ if __name__ == '__main__':
         raise RuntimeError('Enable assertions.')
     budgets()
     routing()
+    borrowed_signal()
     for y in (np.zeros(2), np.array([1., 0.]), np.array([.3, -.5])):
         chi = compact_copy(y)
         for m in (1, 3):
@@ -353,7 +400,7 @@ if __name__ == '__main__':
         tests += [RNG.normal(0, scale, m) for scale in (.01, .05, .25, 1., 3.) for _ in range(3)]
         for theta in tests:
             results.append(grouped(n, theta))
-    print(len(results), 'full-frame cases. Maximum observed frozen, clustered and splitting errors:',
+    print(len(results), 'full-frame cases in both signal sectors. Maximum frozen, clustered and splitting errors:',
           np.max(results, axis=0))
     RNG = np.random.default_rng(157)
     cases = []
