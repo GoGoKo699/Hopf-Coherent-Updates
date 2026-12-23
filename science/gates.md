@@ -15,7 +15,7 @@ Take the signed real tree, a phase-calibrated controlled real reflection, fixed 
 | Live, compact | $`q`$ | $`2q+1`$ |
 | [Live, one helper](initialization.md#one-helper-at-error-164) at $`1/64`$ | $`q`$ | $`q+1`$ |
 
-These are upper bounds. The [two compact live budgets](#two-live-call-budgets) give 6 and 18 calls. The one-helper proof has a much larger cap of 71,540.
+The [two compact live budgets](#two-live-call-budgets) give upper bounds of 6 and 18 calls. The one-helper proof has a cap of 71,540. At $`\beta=1/8`$ and error $`1/64`$, [six calls require at least two initialized helpers](initialization.md#six-calls-and-one-clean-helper) in the worst case, or at least three if every call uses a separate control bit outside the port.
 
 The builder uses $`n+O(\log n)`$ initialized qubits. Only $`O(\log n)`$ program qubits need to survive and the processor uses $`O(\log n)`$ extra helpers. The compact live circuit uses $`\log_2 n+O(1)`$ initialized helpers. At $`\epsilon\le\beta^2/10^4`$ the [saved size](storage.md#one-use) and the [initialized workspace](initialization.md) are tight in order, including the logarithmic excess over $`n`$ in the builder.
 

@@ -10,11 +10,146 @@ For bounded $`q`$ let $`u=\log_2 n`$. The two small-error rows fix $`0\lt\epsilo
 
 | Task | Sufficient | Necessary |
 |---|---:|---:|
-| Live, $`1/64`$ | One | Open here |
+| Live, $`1/64`$ | [One with up to 71,540 calls](#one-helper-at-error-164) | [At least two for six calls](#six-calls-and-one-clean-helper) at $`\beta=1/8`$ |
 | Live, small error | $`u+O(1)`$ | $`u-O(1)`$ |
 | Build, small error | $`n+O(u)`$ | $`n+u-O(1)`$ |
 
-Only $`O(\log n)`$ program qubits survive disconnection in the [construction](gates.md#disconnecting-the-objective). The builder lower bound concerns all pure inputs supplied during the build. It makes no assertion about peak width with free resets. The two upper bounds for small error are proved in the [gate theorem](gates.md). We prove both obstructions first, then show why one helper suffices at the coarser tolerance.
+Only $`O(\log n)`$ program qubits survive disconnection in the [construction](gates.md#disconnecting-the-objective). The builder lower bound concerns all pure inputs supplied during the build. It makes no assertion about peak width with free resets. The two upper bounds for small error are proved in the [gate theorem](gates.md).
+
+## Six calls and one clean helper
+
+At $`\beta=1/8`$ and live operator error $`1/64`$, **six calls and one initialized helper cannot be combined**. A family that works for all trees at arbitrarily large $`n`$ with fixed budgets of $`q`$ calls and $`a`$ initialized helpers must satisfy
+
+```math
+q\,2^a\ge16.
+```
+
+This holds even with unrestricted gates and borrowed workspace. A bare call applies the reflection unconditionally. More generally a call can apply $`O`$ on an $`n`$-qubit port when any known projector on the other wires is enabled, acting as identity otherwise. Known routing can change at each slot. The following necessary bounds distinguish how the device is controlled.
+
+| Calls allowed | Calls with one helper | Helpers with six calls |
+|---|---:|---:|
+| Arbitrary enabling projectors | At least 8 | At least 2 |
+| Bare or controlled by one separate wire | At least 9 | At least 2 |
+| Every call controlled by one separate wire | At least 16 | At least 3 |
+
+These are lower bounds. Whether two helpers suffice for six calls when bare calls are allowed remains open here. So does the possibility of zero helpers with an unrestricted constant call budget.
+
+### A tree with many possible updates
+
+Write $`B=2^b`$ for the dimension of the borrowed register. The inclusion $`J`$ appends $`a`$ initialized zeros to arbitrary joint data and borrowed inputs. For a given tree the circuit and its controls are fixed. Only the reflection supplied at the query slots varies. With $`W'_O`$ the [updated frame](model.md#the-update), require
+
+```math
+\sup_O\|U_OJ-J(W'_O\otimes I_B)\|_{\rm op}\le\epsilon .
+```
+
+Choose $`1\le h\lt n`$, $`m=2^h`$, $`L=n-h`$. Set the first $`h`$ levels to $`\pi/4`$ and all others to zero. For each $`h`$-bit prefix $`i`$ and $`1\le\ell\le L`$ put
+
+```math
+\begin{aligned}
+ y_i&=|i0^L\rangle,\qquad c_i=W^\dagger y_i,\\
+ z_{i\ell}&=|i0^{\ell-1}10^{L-\ell}\rangle .
+\end{aligned}
+```
+
+The old frame acts only among the $`y_i`$, with $`\psi=m^{-1/2}\sum_i y_i`$. Each $`z=z_{i\ell}`$ is a fresh right marker on a chain with left anchor $`y_i`$ and incoming amplitude $`1/\sqrt m`$. For $`s=\pm1`$ take
+
+```math
+O_{s,z}=I-(\psi-sz)(\psi-sz)^\dagger .
+```
+
+It sends $`\psi`$ to $`sz`$ and $`W^\dagger z=z`$. Exactly one split changes. Since all lower levels were identities, the full target is $`W'_{s,z}=R_{y_i,z}(-s\beta/\sqrt m)W`$, with the [usual rotation](model.md#the-old-model) on that ordered pair.
+
+### What the calls miss
+
+Run the circuit with identity queries for analysis. Denote the unitary before slot $`t`$ by $`V_t`$ and the final unitary by $`V`$. Let $`E_t`$ embed the enabled side space of rank $`r_t`$ into the $`2^aB`$ dimensions outside the port. Define isometries and a normalized rank sum by
+
+```math
+\begin{aligned}
+ X_t&=V_t^\dagger(\psi\otimes E_t),\\
+ Z_{t,z}&=V_t^\dagger(z\otimes E_t),\\
+ \rho&=\sum_t r_t/B\le q2^a .
+\end{aligned}
+```
+
+Assume $`\rho\lt m`$. Write $`C_i v=J(c_i\otimes v)`$. Within the direct sum of their ranges take the subspace $`K`$ orthogonal to every column of every $`X_t`$. Its projector $`P`$ has rank $`k\ge(m-\rho)B`$. Borrowing more wires multiplies both the input dimension and the per-call rank bound by $`B`$.
+
+Averaging the diagonal of $`P`$ gives a basis vector $`w=C_i e_j`$ with $`p=\langle w,Pw\rangle\ge k/(mB)`$. Then $`u=Pw/\sqrt p`$ has $`\|C_i^\dagger u\|\ge\sqrt p`$. For this $`i`$, orthogonality over $`\ell`$ at each slot gives some $`z=z_{i\ell}`$ with $`\sum_t\|Z_{t,z}^\dagger u\|^2\le q/L`$.
+
+Since $`X_t^\dagger u=0`$, restoring one query at the reference prefix costs $`\sqrt2\|Z_{t,z}^\dagger u\|`$ for either sign. Telescoping with actual suffixes bounds $`\|(U_{s,z}-V)u\|`$ by $`q\sqrt{2/L}`$. The two ideal outputs on $`u`$ have half-distance $`\sin(\beta/\sqrt m)\|C_i^\dagger u\|`$. Thus
+
+```math
+\epsilon\ge
+\sin(\beta/\sqrt m)\sqrt{1-\rho/m}
+-q\sqrt{2/L}.
+```
+
+Take $`m=32`$, $`\beta=1/8`$ and let $`L`$ grow. Any uniform upper bound on $`\rho`$ at error $`1/64`$ must be at least
+
+```math
+32\left(1-\frac{(1/64)^2}{\sin^2(\sqrt2/64)}\right)\gt15.
+```
+
+Indeed $`\sin x\ge x-x^3/6`$ reduces the strict inequality to $`17(1-1/12288)^2\gt16`$. The integer $`q2^a`$ must therefore be at least 16. The normalized rank itself need not be integral.
+
+### Counting physical controls
+
+On this same tree the full objective class also contains a reflection $`O`$ swapping $`\psi`$ and the old root tangent $`W|m_{\rm root}\rangle`$, and its negative $`-O`$. These change only the root split, in opposite directions. The relative ideal unitary contains a rotation by $`2\beta`$. Its skew-Hermitian part has norm $`\sin(2\beta)`$.
+
+A bare call contributes a global minus sign when the objective is negated. With at most one controlled slot, $`U_O^\dagger U_{-O}`$ is therefore a signed identity or a signed unitary conjugate of the control reflection $`I-2E_tE_t^\dagger`$ on the side wires. Its compression by $`J`$ is Hermitian. The two isometry guarantees put this compression within $`2\epsilon`$ of the relative target, impossible since $`\sin(1/4)\gt 2/64`$.
+
+Hence at least two slots need control. Each physical control bit outside the port halves the enabled rank. With $`c`$ such slots and the rest bare, $`\rho=(q-c/2)2^a\le(q-1)2^a`$. If all calls are controlled then $`\rho=q2^{a-1}`$. Applying the same cutoff proves the table.
+
+### A finite bound from the signed output
+
+One can replace the loss $`q\sqrt{2/L}`$ above by
+
+```math
+\frac{q+\sqrt2\,q^2}{L}\sqrt{\rho/m}.
+```
+
+For example, at $`m=32`$ this already excludes six calls with one helper for $`n\ge19{,}005`$ even with arbitrary enables. This [sufficient threshold](../verification/verify_live_calls.py) need not be sharp.
+
+Let $`R`$ project onto the combined column span of the $`X_t`$, with rank $`d\le\rho B`$. Put $`F=I-2R`$, $`H_i=PC_i`$ and $`Y_z v=V^\dagger J(z\otimes v)`$. Thus $`\sum_i\|H_i\|_{\rm F}^2=k`$. Fix $`z=z_{i\ell}`$ and abbreviate $`Z_t=Z_{t,z}`$. In reference coordinates the actual calls and suffixes are
+
+```math
+\begin{aligned}
+ Q_t^s&=I-(X_t-sZ_t)(X_t-sZ_t)^\dagger,\\
+ S_t^s&=Q_q^s\cdots Q_{t+1}^s,\\
+ A_s&=V^\dagger U_{s,z}=Q_q^s\cdots Q_1^s .
+\end{aligned}
+```
+
+Since $`X_t^\dagger H_i=0`$, telescoping each product from identity prefixes gives
+
+```math
+\begin{aligned}
+ Y_z^\dagger(A_+-A_-)H_i/2
+ &=\sum_t M_{t,z}Z_t^\dagger H_i,\\
+ 2M_{t,z}&=Y_z^\dagger\big[S_t^+(X_t-Z_t)\\
+ &\qquad+S_t^-(X_t+Z_t)\big].
+\end{aligned}
+```
+
+Conjugating by $`F`$ nearly flips the sign. The isometries $`D=(X_t+Z_t)/\sqrt2`$ and $`G=-F(X_t-Z_t)/\sqrt2`$ differ by $`\sqrt2 RZ_t`$. The Frobenius distance between their range projectors equals $`\sqrt2\|(I-GG^\dagger)D\|_{\rm F}\le\sqrt2\|D-G\|_{\rm F}`$. Thus $`\|Q_t^--FQ_t^+F\|_{\rm F}\le4\|RZ_t\|_{\rm F}`$. Telescope this estimate over the suffix. Substituting $`FS_t^+F`$ for $`S_t^-`$, use $`F(X_t+Z_t)=-(X_t-Z_t)-2RZ_t`$ and $`\|X_t\pm Z_t\|_{\rm op}=\sqrt2`$ to get
+
+```math
+\begin{aligned}
+ \|M_{t,z}\|_{\rm F}
+ &\le\sqrt2\|RY_z\|_{\rm F}+\|RZ_t\|_{\rm F}\\
+ &\quad+2\sqrt2\sum_{j\gt t}\|RZ_j\|_{\rm F}.
+\end{aligned}
+```
+
+Sum the traces of the signed blocks over all $`i,\ell`$. The ranges of $`Y_z`$ are orthogonal over $`z`$, as are those of $`Z_{j,z}`$ for fixed $`j`$. Each family therefore has total squared Frobenius norm at most $`d`$ after projection by $`R`$. Summing over $`\ell`$ first for each $`i`$ gives $`\sum_{i,\ell}\|Z_{t,z}^\dagger H_i\|_{\rm F}^2\le k`$. Cauchy–Schwarz and the triangle inequality in the square sum over $`z`$ bound the absolute summed trace by
+
+```math
+\begin{aligned}
+ &\sqrt{dk}\sum_{t=1}^q[1+\sqrt2+2\sqrt2(q-t)]\\
+ &\qquad=(q+\sqrt2\,q^2)\sqrt{dk}.
+\end{aligned}
+```
+
+The ideal signed block is $`-\sin(\beta/\sqrt m)C_i^\dagger PC_i`$ and its summed trace is $`-Lk\sin(\beta/\sqrt m)`$. The columns of $`H_i`$ lie in the initialized subspace. The trace error per marker is at most $`\epsilon\sqrt B\|H_i\|_{\rm F}`$ by trace Cauchy–Schwarz with the isometry $`Y_z`$, hence at most $`\epsilon L\sqrt{mBk}`$ in total. Divide by $`L\sqrt{mBk}`$ and use $`k\ge(m-\rho)B`$, $`d\le\rho B`$ to obtain the stated improvement.
 
 ## An ordered signal in the live update
 
