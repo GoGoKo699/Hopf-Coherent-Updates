@@ -4,21 +4,21 @@
 
 In the [reuse experiment](reuse.md), a builder disconnects the objective before any input arrives. How many qubits must it leave behind for $`k`$ uses of the same updated frame? Write $`S(n,k)`$ for the smallest worst-case size of a quantum program over the known trees of depth $`n`$ and the allowed objectives. Count every saved classical bit as one qubit. No preshared resource bypasses the cutoff. The old circuit, its known control table and the processor's workspace are excluded.
 
-Take $`n\ge2`$, $`N=2^n`$ and $`k\ge1`$. Fix the step $`0\lt\beta\le1/8`$ and joint trace norm error $`0\lt\epsilon\le\beta^2/10^4`$. For either real or complex reflections the storage bound is
+Take $`n\ge2`$, $`N=2^n`$ and $`k\ge1`$. Fix the step $`0\lt\beta\le1/8`$ and joint trace norm error $`0\lt\epsilon\le\beta^2/10^4`$. Real and complex reflections have the same worst-case storage orders.
 
-```math
-S(n,k)=\Theta_{\beta,\epsilon}\!\begin{cases}
-k^2\log(1+n/k^2), & 1\le k\le\sqrt n,\\[3pt]
-k\sqrt{1+\log_2(N/k)}, & \sqrt n\le k\le N,\\[3pt]
-N\log(1+k/N), & k\ge N.
-\end{cases}
-```
+| Future uses | Saved qubits $`S(n,k)`$ |
+|---|---|
+| $`1\le k\le\sqrt n`$ | $`\Theta(k^2\log(1+n/k^2))`$ |
+| $`\sqrt n\le k\le N`$ | $`\Theta(k\sqrt{1+\log_2(N/k)})`$ |
+| $`k\ge N`$ | $`\Theta(N\log(1+k/N))`$ |
 
 The constants depend only on the fixed step and error. Adjacent formulas agree in order at each transition. For $`k`$ of order $`\sqrt n`$ the size is linear in $`n`$. At $`k=N`$ it is linear in $`N`$. The construction simultaneously attains the [query bounds](joint.md) of order $`\min\{k^2,k\sqrt n\}`$ for real reflections and $`k\sqrt n`$ for complex reflections without a conjugate oracle. The lower bounds on storage hold even with unlimited builder queries.
 
 ## One use
 
-One use takes $`\Theta(\log(n+1))`$ qubits. To see why the address fits, recall that the incoming squared amplitudes $`a_j^2`$ sum to one at each depth. Only $`O(n)`$ markers can carry a weight above a fixed threshold. For many uses we can do better than storing a separate address in every copy. We encode the number of copies at each marker, charging more for markers with small incoming amplitude.
+One use takes $`\Theta(\log(n+1))`$ qubits. To see why the address fits, recall that the incoming squared amplitudes $`a_j^2`$ sum to one at each depth. Only $`O(n)`$ markers can carry a weight above a fixed threshold. For real reflections the [one-use circuit](gates.md#disconnecting-the-objective) achieves this with constant calls and $`n+O(\log n)`$ initialized builder qubits. The [builder lower bound](initialization.md#the-builder-before-disconnection) explains why that temporary allocation is larger.
+
+For many uses we can do better than storing a separate address in every copy. We encode the number of copies at each marker, charging more for markers with small incoming amplitude.
 
 **Classical capacity.** For one use the minimum worst-case classical register has $`\Theta_{\beta,\epsilon}(n)`$ bits, even allowing randomized files and unlimited computation. Omit changes where $`|a_j|\lt\tau=\epsilon/(8\beta)`$. By the [frame derivative bound](records.md#from-angle-error-to-joint-error) this costs at most $`\epsilon/4`$ in diamond norm. At most $`d=n/\tau^2`$ coordinates remain. Use $`M`$ [parity records](records.md#a-classical-file-from-independent-measurements) and project the estimate on those coordinates onto the unit ball. Projection cannot increase its error. The expected Euclidean error is at most $`\sqrt{n/M}`$. Choose $`M=O_{\beta,\epsilon}(n)`$ large enough to make this at most $`\tau`$. Round to a known $`\tau`$-net of the ball. A maximal separated set has at most $`(1+2/\tau)^d`$ points by packing disjoint balls of radius $`\tau/2`$. Only its index crosses the cutoff. Estimation and rounding together add at most $`4\beta\tau`$ to the averaged error. The net need not admit efficient decoding.
 
@@ -37,9 +37,10 @@ The ideal root has overlap magnitude at least $`0.97\beta`$ with $`v_s`$, since 
 The [weighted copies](joint.md) supply $`m=\lceil C k^2\rceil`$ identical successful states in the ideal preparation, with $`C`$ a sufficiently large fixed constant. Conditional on enough successes, the copies reserved for the processor have the form
 
 ```math
-\zeta_w^{\otimes m},\qquad
-\zeta_w=\frac{|\perp\rangle-\sum_j w_j|j\rangle}{\sqrt{1+\|w\|^2}},
-\qquad |w_j|\le |a_j v_j|.
+\begin{gathered}
+\zeta_w^{\otimes m},\qquad |w_j|\le|a_j v_j|,\\
+\zeta_w=\frac{|\perp\rangle-\sum_j w_j|j\rangle}{\sqrt{1+\|w\|^2}} .
+\end{gathered}
 ```
 
 Here $`v_j=\langle e_j|O|\psi\rangle`$, so $`\sum_j |v_j|^2\le1`$. The direct real preparation takes $`w=y`$. The count used to estimate the attenuation takes $`O(\log(k+1))`$ classical bits, which fits all three bounds.
@@ -69,7 +70,10 @@ z^{\sum_j b_j}\exp\left(-t\sum_j b_j/a_j^2\right)
 Summing over all nonnegative integer tuples gives a product of geometric series. Thus
 
 ```math
-\log D\le C_1tm + m\log(1/z) - \sum_j\log(1-ze^{-t/a_j^2}).
+\begin{aligned}
+\log D &\le C_1tm + m\log(1/z)\\
+&\quad -\sum_j\log(1-ze^{-t/a_j^2}).
+\end{aligned}
 ```
 
 **Up to $`\sqrt n`$ uses.** Take $`t=1`$ and $`z=k^2/(n+k^2)\le1/2`$. Since $`e^{-1/a_j^2}\le a_j^2`$, the last term is at most $`2z\sum_j a_j^2=2zn\le2k^2`$. The full bound is $`O(k^2\log(1+n/k^2))`$.
@@ -85,9 +89,10 @@ For both larger ranges take $`z=1`$ and write $`G=1/t`$. Use $`-\log(1-e^{-x})\l
 **At least $`N`$ uses.** Set $`G=k^2/N`$, so $`m/G=O(N)`$. Writing $`d=n-\ell`$ bounds the depth sum by
 
 ```math
-N\sum_{\ell\ge1}2^{-\ell}
-\left[\ell\log 2+\log(1+(k/N)^2)\right]
+\begin{gathered}
+N\sum_{\ell\ge1}2^{-\ell}[\ell\log 2+\log(1+(k/N)^2)]\\
 =O(N\log(1+k/N)).
+\end{gathered}
 ```
 
 ## A later choice forces information to survive
@@ -95,8 +100,11 @@ N\sum_{\ell\ge1}2^{-\ell}
 All lower bounds use real reflections. Suppose independent uniform symbols $`X_i`$ from an alphabet of size $`q\ge2`$ determine the objective. After the cutoff the tester can choose any one symbol and read it with error at most $`1/4`$. The tester may use a different measurement for each choice. This is the random access setting of [Nayak](../references/README.md). By data processing and Fano's inequality, the saved program $`P`$ satisfies
 
 ```math
-I(X_i:P)\ge\log_2 q-h_2(1/4)-\tfrac14\log_2(q-1)
-=\Omega(\log_2 q),
+\begin{aligned}
+I(X_i:P)&\ge\log_2 q-h_2(1/4)\\
+&\quad-\tfrac14\log_2(q-1)\\
+&=\Omega(\log_2 q),
+\end{aligned}
 ```
 
 where $`h_2`$ is binary entropy. For $`X=(X_i)_i`$, independence, the chain rule and the Holevo bound give
@@ -130,9 +138,11 @@ If none exists then $`k\lt100\sqrt n/\beta`$, so $`k\sqrt{1+\log_2(N/k)}=O_\beta
 Balance the top $`\log_2 B`$ levels with angles $`\pi/4`$ and set all lower angles to zero. Each of the $`B`$ subtrees has an all-left path of $`d`$ markers with incoming amplitude $`1/\sqrt B`$. Use independent uniform signs $`s_j`$ on these $`Bd`$ markers and set
 
 ```math
-W^\dagger O W|0\rangle=\sqrt{1-\lambda^2}|0\rangle
-+\frac{\lambda}{\sqrt{Bd}}\sum_j s_j|j\rangle,
-\qquad \lambda=\frac{\pi B\sqrt d}{4\beta k}\le\frac{\pi}{400}.
+\begin{aligned}
+W^\dagger O W|0\rangle&=\sqrt{1-\lambda^2}|0\rangle\\
+&\quad+\frac{\lambda}{\sqrt{Bd}}\sum_j s_j|j\rangle,\\
+\lambda&=\frac{\pi B\sqrt d}{4\beta k}\le\frac{\pi}{400}.
+\end{aligned}
 ```
 
 A real Householder reflection can send the root to this unit vector. Conjugating it by $`W`$ gives $`O`$. All top angles stay fixed. Before each forward call to the updated frame $`U`$, apply the known $`W^\dagger`$. The product $`UW^\dagger`$ cancels the top levels exactly. Each subtree now has only rotations pairing its local root with its path markers, with angles $`-s_j\pi/(4k)`$.
@@ -140,7 +150,10 @@ A real Householder reflection can send the root to this unit vector. Conjugating
 To read any sign, start at that subtree's root and negate its other path markers before each application of $`UW^\dagger`$. The local vector of angles has norm $`\beta\lambda/B`$. With $`kt=\pi/4`$, the [forward estimate](reuse.md#quantum-lower-bound-by-selecting-a-late-address) bounds the distance to $`(|\mathrm{root}\rangle-s_j|j\rangle)/\sqrt2`$ by $`(2+3\pi/2)\beta\lambda/B\lt0.01`$. A measurement in the plus and minus basis reads the sign with error below $`1/4`$, including implementation error. Hence
 
 ```math
-S(n,k)=\Omega(Bd)=\Omega_\beta\!\left(k\sqrt{1+\log_2(N/k)}\right).
+\begin{aligned}
+S(n,k)&=\Omega(Bd)\\
+&=\Omega_\beta\!\left(k\sqrt{1+\log_2(N/k)}\right).
+\end{aligned}
 ```
 
 ### At least as many uses as leaves

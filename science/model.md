@@ -23,9 +23,11 @@ For arbitrary depth the marker at depth $`d`$, offset $`r`$ from the left, is $`
 The unknown device is a calibrated controlled Hermitian reflection $`O`$, so $`O^2=I`$. Each call, controlled call or inverse counts. The scalar objective and ordinary gradient update are
 
 ```math
-F=\langle\psi|O|\psi\rangle,\qquad
-v=E^\dagger O\psi,\quad y_j=a_j\mathrm{Re}\,v_j,\qquad
+\begin{gathered}
+F=\langle\psi|O|\psi\rangle,\qquad v=E^\dagger O\psi,\\
+y_j=a_j\mathrm{Re}\,v_j,\qquad
 \theta'=\theta-\beta y,\quad \beta=2\eta.
+\end{gathered}
 ```
 
 Here $`\eta`$ is the learning rate and $`\nabla F=2y`$. The supplied controls are known. The goal is to implement $`W(\theta')`$ on every input, with clean-work isometry error at most $`\epsilon`$ in operator norm. The circuit can call $`O`$ while running. It need not write out $`\theta'`$.
@@ -36,7 +38,7 @@ This uses the [existing Hopf frame and decoder](https://arxiv.org/abs/2610.14177
 
 For real $`O`$, the state $`v`$ is obtained as a projected column of $`W^\dagger OW`$, using the nonzero markers. A controlled prefix preparation projected onto its designated anchor supplies the signed factor $`a_j`$. This yields a unitary with successful column $`y`$ of norm at most one, with no division by a small success probability. If the entrywise conjugate oracle $`O^*`$ is separately available, a coherent average of the two responses gives the same column.
 
-Each tree traversal can use $`O(n)`$ reads of a supplied angle table, plus reversible address logic, conditional rotations and uncomputation. With a compiled table of per-level read costs $`C_d`$, charge the sum of those costs on every traversal. An explicit tree circuit with controlled prefix or suffix selection works too. A simple implementation scans up to $`N-1`$ locations per traversal. Near-zero error in physical gates costs additional precision. Neither free QRAM nor a constant-cost implementation of the old model follows. In particular a circuit that calls the objective each time is a poor substitute for independent memory if that objective will go away.
+Each tree traversal can use $`O(n)`$ reads of a supplied angle table, plus reversible address logic, conditional rotations and uncomputation. With a compiled table of per-level read costs $`C_d`$, charge the sum of those costs on every traversal. An explicit tree circuit with controlled prefix or suffix selection works too. For one fixed-accuracy use the [native gate bound](gates.md) compiles the old frame and accounts separately for the correction. A simple implementation scans up to $`N-1`$ locations per traversal. Near-zero error in physical gates costs additional precision. Neither free QRAM nor a constant-cost implementation of the old model follows. In particular a circuit that calls the objective each time is a poor substitute for independent memory if that objective will go away.
 
 **What the builder is given.** The [copy experiment](records.md) supplies only independent copies of the interference state, each obtainable in one controlled call. The [device experiment](device.md) permits programmable calls and charges the internal gates of a particular sealed reflection. Both require hidden objective information to be unavailable at execution. If the receiver already knows a gate list that rebuilds the objective, the original-device query lower bounds no longer apply. Rebuilding still costs gates.
 

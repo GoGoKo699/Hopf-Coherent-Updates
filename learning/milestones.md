@@ -158,10 +158,11 @@ for leakage from the work registers.
 
 **Depends on 6 and 13.** [Amplification](../science/compiler.md)
 
-Pad the normalization to $`\csc(\pi/14)`$. Three amplification rounds
-send the ideal normalized singular value to one. Show by unitarity that
-a block within $`\delta`$ of the target unitary gives clean output error
-at most $`\sqrt{2\delta}`$. This completes the real one-step upper bound.
+Pad the normalization to two. One amplification round sends the ideal
+normalized singular value $`1/2`$ to one. Show by unitarity that a block
+within $`\delta`$ of the target unitary gives clean output error at most
+$`\sqrt{2\delta}`$. For explicit constants, [track leakage](../science/gates.md#two-live-call-budgets)
+through the cubic using the polar factor.
 
 ### 15. Match the precision lower bound
 
