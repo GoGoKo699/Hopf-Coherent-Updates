@@ -14,6 +14,8 @@ The live compiler can still call the device. For a real reflection and fixed ste
 | How can one update every split without a numerical gradient? | [One-step compiler](compiler.md) | Ordered local corrections, Taylor degree, oblivious amplification |
 | Does one later execution force a classical readout? | [Quantum and classical programs](programs.md) | Reflection from copies, sine clocks, sign recovery |
 | What if both builders start just before the QBP measurement? | [Independent records](records.md) | Frame curvature, binary discrimination and negative Fourier frequencies |
+| What does the update add to the old frame? | [Gate count and T-depth](gates.md) | Short addresses, one query port and a single final traversal after disconnection |
+| How much initialized work is necessary? | [Initialization bounds](initialization.md) | One helper at $`1/64`$, ordered marker probes at higher accuracy and a builder dimension bound |
 | Can the saving survive gate accounting? | [A sealed sign device](device.md) | Linear-cost reflection, compact processor and a finite root comparison |
 
 ## Reuse, precision and storage
@@ -57,6 +59,6 @@ The local experiment allows a coherent choice of whether to probe. Its [classica
 
 ## Boundaries and open problems
 
-The general query separation alone gives no gate bound. The [gate separation](device.md) uses a specified device and an identity starting frame. Neither result implies faster training, convergence, energy savings or a physical QRAM implementation. A small update need not give a large improvement. For a known objective gate list the complex-access obstruction can disappear. The optimal joint dependence of memory on accuracy and reuse, the gate cost of joint preparation and the complexity of long stable trajectories remain open here.
+The [general gate upper bound](gates.md) prices one use with oracle costs separate. The [gate separation](device.md) includes a specified device and uses an identity starting frame. Neither result implies faster training, convergence, energy savings or a physical QRAM implementation. A small update need not give a large improvement. For a known objective gate list the complex-access obstruction can disappear. The optimal joint dependence of memory on accuracy and reuse, the gate cost of joint preparation and the complexity of long stable trajectories remain open here.
 
 The proofs are research results offered for review. See [related work](../references/README.md) for inherited ingredients and [finite checks](../verification/README.md) for tested identities and limits.

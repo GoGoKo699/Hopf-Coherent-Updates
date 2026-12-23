@@ -29,7 +29,7 @@ Each costs one controlled objective call using a branch flag and the known frame
 
 A reflection channel to diamond error $`\delta`$ uses $`O(1/\delta)`$ copies by [Tang, Wright and Zhandry, Lemma 2.9](https://people.eecs.berkeley.edu/~jswright/papers/conjugate.pdf). For example, trace out a fresh program copy after a partial swap of angle $`\pi/m`$. The retained channel has first-order generator $`-i[|\xi\rangle\langle\xi|,\cdot]`$ with dimension-independent diamond remainder $`O(m^{-2})`$. Telescoping $`m`$ repetitions gives error $`O(1/m)`$. Apply the same construction to the controlled projector so relative phases are correct.
 
-For $`q`$ uses of the column primitive, split the error budget over the calls. This uses $`O(q^2/\epsilon)`$ program copies, each on $`O(n)`$ qubits. At fixed $`\epsilon,\beta`$ this simple construction uses a constant number of calls but stores the full response on order $`n`$ qubits. The [compressed construction](storage.md#one-use) instead encodes weighted markers. It keeps the constant call count and reaches the optimal $`\Theta(\log(n+1))`$ qubits. All old-model operations are charged separately.
+For $`q`$ uses of the column primitive, split the error budget over the calls. This uses $`O(q^2/\epsilon)`$ program copies, each on $`O(n)`$ qubits. At fixed $`\epsilon,\beta`$ this simple construction uses a constant number of calls but stores the full response on order $`n`$ qubits. The [compact processor](gates.md#disconnecting-the-objective) encodes weighted markers and runs the old frame once after disconnection. It keeps the constant call count and reaches the optimal $`\Theta(\log(n+1))`$ qubits. The [storage bound](storage.md#one-use) counts only what survives.
 
 Take the identity and a swap of the root and its first marker. They rotate the first split by zero and $`-\beta`$, respectively. Their root-column outputs are separated in trace norm by $`2\sin\beta`$, ruling out zero calls. This construction supplies no persistent quantum memory with unlimited reuse.
 
@@ -67,10 +67,12 @@ Expanding the averaged channel gives two linear terms with total diamond norm at
 Set every old angle to zero. The frame is identity, with $`n`$ markers along the all-left path having incoming weight one. All other incoming weights vanish. Fix an inactive marker $`d`$ and set
 
 ```math
-v_s=\lambda n^{-1/2}\sum_{j=1}^n s_j|j\rangle+
-\sqrt{1-\lambda^2}|d\rangle,\qquad
-w_s=(|0\rangle-v_s)/\sqrt{2},\qquad
-O_s=I-2|w_s\rangle\langle w_s|.
+\begin{aligned}
+v_s&=\frac{\lambda}{\sqrt n}\sum_{j=1}^n s_j|j\rangle+
+\sqrt{1-\lambda^2}|d\rangle,\\
+w_s&=(|0\rangle-v_s)/\sqrt{2},\\
+O_s&=I-2|w_s\rangle\langle w_s|.
+\end{aligned}
 ```
 
 Here $`|j\rangle`$ denotes the corresponding marker and $`s_j\in\{-1,1\}`$. The update rotates the root against each marker by $`-s_j t`$ where $`t=\beta\lambda/\sqrt{n}`$. The root output $`|\psi_s'\rangle`$ has amplitude $`\cos^n t`$ at zero and $`-s_j\sin t\cos^{j-1}t`$ at marker $`j`$. Each real root-to-marker density-matrix entry has sign $`-s_j`$ and magnitude at least $`0.97\beta\lambda/\sqrt{n}`$ by the elementary sine and cosine bounds.
@@ -78,8 +80,10 @@ Here $`|j\rangle`$ denotes the corresponding marker and $`s_j\in\{-1,1\}`$. The 
 Given an ordinary string $`z`$, let $`\rho_z`$ be the processor's output on the root input, averaging all remaining randomness. This density matrix can be evaluated to arbitrary accuracy at no objective charge. Crucially, the processor has no other information about $`s`$. With $`\sigma_s=|\psi_s'\rangle\langle\psi_s'|`$, the averaged-channel promise gives
 
 ```math
-\mathbb{E}_z(1-\mathrm{Tr}\,\rho_z\sigma_s)\le\epsilon,\qquad
-\mathbb{E}_z\|\rho_z-\sigma_s\|_1^2\le4\epsilon .
+\begin{aligned}
+\mathbb{E}_z(1-\mathrm{Tr}\,\rho_z\sigma_s)&\le\epsilon,\\
+\mathbb{E}_z\|\rho_z-\sigma_s\|_1^2&\le4\epsilon .
+\end{aligned}
 ```
 
 The second inequality uses pure-state trace distance. The squared Euclidean error in one column is bounded by the squared trace norm. Reading signs therefore gives mean bit error at most $`4\epsilon/(0.97\beta\lambda)^2`$. Setting $`\lambda=10\sqrt\epsilon/\beta`$ makes this error fraction at most $`4/(9.7)^2\lt 1/2`$. Flipping one sign changes $`w_s`$ by $`\sqrt{2/n}\lambda`$ in one orthogonal direction. The [overlap bound](lookup.md#progress-under-one-reflection) then forces $`\Omega(n/\lambda)`$ calls, proving the averaged lower bound. The decoding proof would fail for an unknown quantum program, since the builder cannot simply read its classical description.

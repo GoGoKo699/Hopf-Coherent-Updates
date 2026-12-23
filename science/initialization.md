@@ -1,0 +1,181 @@
+# How many qubits must start clean?
+
+[Gate counts](gates.md) · [Saved memory](storage.md) · [Model](model.md)
+
+A live circuit can use the input register as its query port once it has moved the active data into a short register. A builder that disconnects before the input arrives has to supply a port itself.
+
+Take the [real one-step problem](model.md) at fixed $`0\lt\beta=2\eta\le1/8`$. Use a measurement-free circuit with $`q`$ calibrated objective calls, arbitrary intervening unitaries independent of the objective and any number of borrowed wires. Count all initialized wires supplied, with no free resets, fresh purity or correlated side channel. In a live circuit exclude the input. In a detached build include the initialized part of the query port.
+
+For bounded $`q`$ let $`u=\log_2 n`$. The two small-error rows fix $`0\lt\epsilon\le\beta^2/10^4`$, in live operator norm or detached diamond norm as appropriate.
+
+| Task | Sufficient | Necessary |
+|---|---:|---:|
+| Live, $`1/64`$ | One | Open here |
+| Live, small error | $`u+O(1)`$ | $`u-O(1)`$ |
+| Build, small error | $`n+O(u)`$ | $`n+u-O(1)`$ |
+
+Only $`O(\log n)`$ program qubits survive disconnection in the [construction](gates.md#disconnecting-the-objective). The builder lower bound concerns all pure inputs supplied during the build. It makes no assertion about peak width with free resets. The two upper bounds for small error are proved in the [gate theorem](gates.md). We prove both obstructions first, then show why one helper suffices at the coarser tolerance.
+
+## An ordered signal in the live update
+
+Set every old angle to zero. The $`n`$ active markers are the single excitations on the root path in tree order. Let $`x=|0^n\rangle`$. Take an interval of $`M`$ consecutive markers, $`M`$ even. Choose independent uniform signs $`\sigma_j`$ and let $`\lambda_j`$ equal $`+1`$ on the first half and $`-1`$ on the second. Put
+
+```math
+\begin{aligned}
+v&=M^{-1/2}\sum_j\sigma_j|m_j\rangle,\\
+p&=M^{-1/2}\sum_j\lambda_j\sigma_j|m_j\rangle,\\
+O_v&=I-(x-v)(x-v)^\dagger .
+\end{aligned}
+```
+
+This reflection exchanges $`x`$ and $`v`$. Any rotation in their plane fixes $`p`$. The prescribed frame $`U`$ instead rotates $`x`$ against each marker in order by $`-\sigma_j t`$ with $`t=\beta/\sqrt M`$. Put $`c=\cos t`$. The selected marker block has diagonal $`c`$, zeros above it and entries $`-\sigma_j\sigma_k\sin^2 t\,c^{j-k-1}`$ for $`j\gt k`$. Contributions within the two halves cancel in $`\langle v,Up\rangle`$. Crossing from the earlier half to the later one gives
+
+```math
+\begin{aligned}
+|\langle v,Up\rangle|
+&=\frac{\sin^2 t}{M}\left(\sum_{j=0}^{M/2-1}c^j\right)^2\\
+&\ge\gamma_\beta=\frac{\beta^2}{4}(1-\beta^2/8)^2 .
+\end{aligned}
+```
+
+Use $`\sin t/t\ge1-t^2/6`$ and the mean of $`c^j\ge1-jt^2/2`$ over the displayed range. This second-order effect is the signal that forces more workspace.
+
+### Averaging the identity prefixes
+
+Let $`a`$ be the number of clean helpers and $`L=\lfloor\log_2 n\rfloor-a\gt0`$. We show
+
+```math
+\gamma_\beta-\epsilon
+\le \frac{\sqrt3+2\sqrt2\,q}{\sqrt L}.
+```
+
+Take $`b`$ borrowed qubits maximally mixed, purified against an untouched reference. Let $`\xi`$ include those registers and the initialized zeros. Replace all calls by identities. At any resulting pre-query prefix $`V`$, or at the output, identify the port with the data position by known routing. Define side vectors $`b_{ij}=(\langle i|V|j\rangle)\xi`$. Unitarity gives
+
+```math
+\sum_i\|b_{ij}\|^2=1,\qquad
+\sum_j\|b_{ij}\|^2\le2^a.
+```
+
+For the row bound trace against the side density, bounded by $`I/2^b`$ on $`2^{a+b}`$ dimensions.
+
+Partition the first $`2^{\lfloor\log_2 n\rfloor}`$ markers by repeated halving. Choose a level uniformly from $`0,\ldots,L-1`$, then an interval uniformly there, then its signs. Thus $`\mathbb E(1/M)\lt2^{-a}/L`$. Define $`z=(\langle x|V|p\rangle)\xi`$ and $`w=(\langle v|V|p\rangle)\xi`$.
+
+- The root term $`z`$ has conditional second moment at most $`2^a/M`$ by the row bound.
+- In $`w`$ the off-diagonal terms have mean zero and second moment at most $`2/M`$. Pair transposed indices, then use sign orthogonality and the column bound.
+- The diagonal part is half the difference between child averages of $`b_{ii}`$. Its squared norm equals the increase in mean squared norm from the parent to the two children. These increases telescope over levels to at most one, giving at most $`1/L`$ on average.
+
+Hence $`\mathbb E\|z\|^2\le1/L`$ and $`\mathbb E\|w\|^2\le3/L`$. Reversing every sign changes $`z`$ to $`-z`$ and fixes $`w`$, so $`\mathbb E\|z-w\|^2\le4/L`$. Restore the calls by telescoping with identity prefixes and actual suffixes. Each change costs at most $`\sqrt2\|z-w\|`$, even with an enable, since $`\|x-v\|=\sqrt2`$. The identity output contributes at most $`\sqrt{3/L}`$ in mean projected norm. Compare with the ideal amplitude minus the promised error. This proves the inequality. At any fixed $`\epsilon\lt\gamma_\beta`$, bounded $`q`$ forces $`a\ge\log_2 n-O(1)`$, and bounded $`a`$ forces $`q=\Omega(\sqrt{\log n})`$.
+
+## The builder before disconnection
+
+Use the same reflection on **all** $`n`$ markers with uniform signs $`s_i`$. Write $`v_s=n^{-1/2}\sum_i s_i|m_i\rangle`$ and $`U_s`$ for the updated frame. With $`a`$ initialized and $`b`$ maximally mixed borrowed qubits there is no data input. Keep discarded wires inert. Immediately before discard all output densities $`\rho_s`$ satisfy, for a common projector $`\Pi`$,
+
+```math
+\begin{aligned}
+\rho_s&\le2^{-b}\Pi,\\
+\mathrm{rank}\,\Pi&\le 2^b+q(n+1)2^{a+b-n}.
+\end{aligned}
+```
+
+Unitarity fixes the largest eigenvalue at $`2^{-b}`$. The identity circuit occupies dimension $`2^b`$. Telescope now with **identity suffixes**. Each changed query has range in the root and $`n`$ markers tensored with the other wires. Its image under the fixed suffix adds at most $`(n+1)2^{a+b-n}`$ dimensions. Controls only reduce the bound. The query port requires $`a+b\ge n`$ when used.
+
+Use the unnormalized test vector $`w_s=n^{-1}\sum_{i\ne j}s_i s_j|i,j\rangle`$. Its mean outer product has norm $`2/n^2`$ because the two orders of each unordered pair form a separate all-ones block divided by $`n^2`$. Removing the diagonal eliminates a larger eigenvalue. For any fixed decoding channel $`\Phi`$ including the builder's discard,
+
+```math
+\mathbb E_s\langle w_s,\Phi(\rho_s)w_s\rangle
+\le \frac{2}{n^2}\left[1+q(n+1)2^{a-n}\right].
+```
+
+Apply positivity to the common bound and take the trace. Independent public coins may be kept as a classical label and the domination applied block by block. The decoder below uses the averaged program. It never assumes success for each seed.
+
+### Extracting two signed outputs
+
+Purify the known processor to a unitary $`A`$ and the input program and fresh work to $`p_s`$. The [pure-target dilation bound](precision-lower.md#reversing-a-known-processor) gives an environment state $`e_s`$ independent of the data. On any input, $`A`$ with $`p_s`$ implements $`U_s`$ with $`e_s`$ to vector error $`\sqrt\epsilon`$, and $`A^\dagger`$ with $`e_s`$ implements $`U_s^\dagger`$ with $`p_s`$ to the same error. Purifying references remain untouched. This is a mathematical decoder acting on the program after disconnection.
+
+Let $`t=\beta/\sqrt n`$, $`c=\cos t`$, $`\alpha=\arccos(c^n)`$. Both $`U_s x`$ and $`U_s^\dagger x`$ have root amplitude $`c^n`$. Their marker entries are respectively $`-s_i\sin t\,c^{i-1}`$ and $`s_i\sin t\,c^{n-i}`$. Comparing smallest and largest weights gives absolute overlap at least $`c^n\ge1-\beta^2/2`$ of each normalized marker direction with $`v_s`$. Also $`\alpha\ge\beta/\sqrt2`$ since $`c^n\le e^{-\beta^2/2}\le1-\beta^2/4`$.
+
+Choose the odd integer $`l`$ nearest $`\pi/(2\alpha)`$. With $`Z=I-2xx^\dagger`$ on data apply
+
+```math
+B=(AZA^\dagger Z)^{(l-1)/2} A
+```
+
+to the root. Park this output. Apply $`B^\dagger`$ to a fresh root with the same environment. Ideally the two marker amplitudes have magnitude $`\sin(l\alpha)\ge\cos\alpha`$. Indeed $`U_s ZU_s^\dagger Z`$ rotates the root and forward marker plane by $`2\alpha`$, and the inverse construction gives the other direction. Alternating the dilation bounds gives total vector error $`2l\sqrt\epsilon\lt0.047`$ for $`\epsilon\le\beta^2/10^4`$.
+
+The ideal product has overlap magnitude at least $`(1-\beta^2/2)^4`$ with $`v_s^{\otimes2}`$. Dropping repeated indices costs $`1/\sqrt n`$. At $`n\ge16`$ the test probability is at least
+
+```math
+[(1-\beta^2/2)^4-1/\sqrt n-0.047]^2\gt0.4.
+```
+
+Comparison with the dimension estimate forces $`a\ge n+\log_2 n-\log_2 q-O(1)`$. Only the logarithmic order of the excess is claimed sharp.
+
+## One helper at error 1/64
+
+The ordered effect above is smaller than this tolerance. Here we construct a different approximation attaining the [same gate bounds](gates.md) with a single initialized helper. Its query constant is large.
+
+Let $`x`$ be the root, $`H=W^\dagger OW`$, $`r_j=\langle m_j|Hx\rangle`$ and $`v_j=a_jc_j`$ with $`c_j=W^\dagger s_j`$ in the old frame. Set
+
+```math
+A=\sum_j r_j|m_j\rangle v_j^\dagger,\qquad K_0=A-A^\dagger .
+```
+
+Along $`V(t)=W(\theta-t\beta y)`$ the [generator](records.md#from-angle-error-to-joint-error) $`K=V^\dagger V'`$ starts at $`-\beta K_0`$ and $`\|\dot K\|\le\beta^2/\sqrt2`$. Differentiate $`V(t)e^{(1-t)K(0)}`$ and integrate. Thus $`\|V(1)-We^{-\beta K_0}\|\le\beta^2/(2\sqrt2)`$.
+
+### Group markers with similar incoming vectors
+
+If $`\Pi_j`$ projects onto descendant leaves, $`v_j=W^\dagger\Pi_j Wx`$ since those leaves receive exactly $`a_j`$ times the propagated anchor. For ancestor $`k`$ of $`j`$, nesting gives $`\|v_j-v_k\|^2=p_k-p_j`$ with $`p_j=a_j^2`$.
+
+Choose $`w\in(1/257,1/256)`$ avoiding equality of $`p_j`$ to any positive multiple of $`w`$. Search rational candidates in parallel with interval certificates. Label by $`\lfloor p_j/w\rfloor`$, discard zero labels and join adjacent equal positive labels. Child labels sum to at most the parent label. Each component is a chain, and only its bottom can have children of smaller positive label. After contraction a subtree of label $`l`$ has at most $`2l-1`$ groups by induction, using strict decrease for a single child. The root label is 256, so $`m\le511`$ groups remain.
+
+Replace each $`v_j`$ by the vector at its group top $`k`$, and by zero for discarded rows. Write $`\widetilde A,\widetilde K_0`$ for the results. The row errors are at most $`|r_j|\sqrt w`$ and remain strictly lower triangular in marker order. By the skew norm bound,
+
+```math
+\|\widetilde K_0-K_0\|\le\|\widetilde A-A\|_{\rm F}
+\le\sqrt w\lt1/16 .
+```
+
+### Four conjugates per group
+
+For one group let $`P`$ project onto its markers, $`X=xx^\dagger`$, $`D=I-2P`$, $`Z=I-2X`$. Then
+
+```math
+\begin{aligned}
+4B&=H-DHD-ZHZ+DZHZD,\\
+B&=PHX+XHP.
+\end{aligned}
+```
+
+The unit vector $`u=v_k/\sqrt{p_k}`$ is orthogonal to the group and $`\langle x,u\rangle=\sqrt{p_k}`$. The Householder reflection $`Q`$ normal to $`x+u`$ sends $`x`$ to $`-u`$ and fixes the group. With $`F=I+(i-1)P`$ the group contribution satisfies
+
+```math
+i\widetilde K_g=-\sqrt{p_k}\,QF B F^\dagger Q .
+```
+
+Use the [short addresses](gates.md#short-reversible-addresses) of the entire positive-label set and root. They include every ancestor needed for $`u`$. Implement $`Q`$ by conjugating a full root sign with a short real frame preparing the normalized $`x+u`$. This frame acts unconditionally on the address and cancels off the zero-remainder sector. The [phase tests](gates.md#testing-a-long-zero-register) implement the root sign, $`D`$ and $`F`$ with the same helper. Undo the address map for operations in the original basis.
+
+Each exponential of a conjugate uses $`W`$, $`e^{itO}`$ and $`W^\dagger`$ with the appropriate signed time. A Hadamard, controlled $`O`$ and Hadamard write the eigenvalue bit. Apply $`\mathrm{diag}(e^{it},e^{-it})`$ and undo the bit. This takes two calls and one pair of traversals. The single-qubit rotation has determinant one and admits literal fixed-accuracy synthesis.
+
+### A conservative query cap
+
+Use five slices of length $`t=\beta/5`$ for $`e^{-\beta\widetilde K_0}`$. Apply group half steps in forward then reverse order. For skew generators $`A,B`$ with norms $`a,b`$, the symmetric split $`S=e^{tA/2}e^{tB}e^{tA/2}`$ has error at most $`t^3(a^2 b/6+ab^2/3)`$. To see this, conjugate $`S'S^\dagger-A-B`$ by $`e^{-tA/2}`$ to get
+
+```math
+B-e^{-tA/2}Be^{tA/2}+(e^{tB}Ae^{-tB}-A)/2 .
+```
+
+Linear terms cancel. Double commutators bound the remainders by $`t^2(a^2b/2+ab^2)`$. Integrate and telescope successive splits.
+
+The group norms have sum of squares at most one by restriction of $`r`$ to disjoint groups. Each tail sum has norm at most one by the disjoint lower rows. Splitting groups from their tails therefore costs at most $`t^3(1/6+\sqrt m/3)`$ per slice. Within each half step split the four conjugates symmetrically. At $`a=1/4`$ and successive $`b=3/4,2/4,1/4`$ the three cubic coefficients sum to $`17/192`$. Two half steps per group add $`t^3\,17m/768`$. The combined coefficient is below 20.
+
+Summing the frozen generator, grouping, splitting and total synthesis errors, including the final $`W`$, gives
+
+```math
+\begin{gathered}
+\frac{1}{128\sqrt2}+\frac1{128}
++\frac{20}{512\cdot25}+\frac1{2048}\\
+\lt 0.015388\lt 1/64 .
+\end{gathered}
+```
+
+Each half step uses seven exponentials after combining its middle pair. This gives at most $`5\cdot511\cdot2\cdot7\cdot2=71{,}540`$ calls. Finer grouping and more slices suffice for every fixed tolerance above $`\beta^2/(2\sqrt2)`$. The exact transition between that sufficient condition and the obstruction below $`\gamma_\beta`$ remains open here.

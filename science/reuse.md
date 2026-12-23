@@ -27,7 +27,7 @@ Use $`I-2\Pi_{\rm sym}`$ on a query and all copies, where the projector selects 
 
 A uniform error allowance on every call would introduce a degree-dependent overhead. Instead use the distribution of branch lengths in the [live compiler](compiler.md).
 
-1. Truncate at total degree $`D=O(\log(k+1))`$, choosing constants so the clean error per run is at most $`\epsilon/(8k)`$. This suffices by the geometric majorant. Keep the fixed amplification normalization by padding with cancelling terms.
+1. Truncate at total degree $`D=O(\log(k+1))`$, choosing constants so the clean error per run is at most $`\epsilon/(8k)`$. This suffices by the geometric majorant. Here use the [seven-traversal schedule](precision.md#summing-the-products-and-reusing-the-program) with weight $`\csc(\pi/14)`$, padding with cancelling terms.
 2. A branch of degree $`d`$ has at most $`a(d+1)`$ column calls for a numerical $`a`$. In the prepared label state, let $`p_i`$ be the total probability of branches with an $`i`$th column call. Since the sum of absolute weights times $`(3/2)^d`$ is bounded, $`p_i\le C\rho^i`$ with $`0\lt \rho\lt 1`$, uniformly in the truncation. Include any padding in degree zero. Use one shared bank for every nonempty slot.
 3. In the prepared branch basis, a controlled product or its inverse preserves every label sector. A clean reflection between traversals has its reflecting range in the prepared label state tensored with other registers. It can add at most $`2\sqrt{p_i}`$ to the norm on labels using slot $`i`$. The starting norm there is $`\sqrt{p_i}`$. Throughout the seven ideal traversals it is at most $`13\sqrt{p_i}`$. For the adjoint traversal label slots by their original positions and visit them in reverse.
 4. Telescope from an ideal prefix. At every replacement the bank is still ideal on that prefix. In each traversal the error of slot $`i`$ is at most $`26\sqrt{p_i}/\sqrt{m+1}`$. Thus the total per run is bounded by
@@ -51,8 +51,10 @@ q\ \propto\ |0\rangle+\sum_{i\ne j}\tan(t_i/2)|i\rangle .
 Indeed the flip negates those marker amplitudes. Each remaining rotation maps $`(1,-\tan(t_i/2))`$ to $`(1,\tan(t_i/2))`$, restoring the marker while preserving the root. Moreover $`UF=(A R_j(t_j)A^\dagger)(ABF)`$. The conjugated rotation pairs $`j`$ with $`A|0\rangle`$. Replace this axis by $`q`$ for the analysis. The root is within $`\beta\lambda`$ of $`q`$ and within $`2\beta\lambda`$ of $`A|0\rangle`$ by the [path bound](programs.md#converting-angle-accuracy-to-frame-accuracy). Changing the axis perturbs a rotation by at most $`2|t|`$ times the axis distance, by integrating the difference of the skew generators. Telescoping and replacing the initial and final axis gives
 
 ```math
-\|(UF)^k|0\rangle-\cos(kt)|0\rangle+s_j\sin(kt)|j\rangle\|
+\begin{gathered}
+\|(UF)^k|0\rangle-\cos(kt)|0\rangle+s_j\sin(kt)|j\rangle\|\\
 \le (2+6k|t|)\beta\lambda.
+\end{gathered}
 ```
 
 Choose $`m=\min(n,\lfloor10^{-4}\beta^2 k^2\rfloor)`$ and $`\lambda=\pi\sqrt{m}/(4\beta k)`$ when the floor is positive. Then $`kt=\pi/4`$, $`\beta\lambda\le\pi/400`$ and the right side is below $`0.06`$. Measuring in the root-marker plus/minus basis decodes the chosen sign with constant bias even with the allowed joint error. The [address progress bound](lookup.md#progress-under-one-reflection) requires $`\Omega(m/\lambda)=\Omega_\beta(\min\{k^2,k\sqrt{n}\})`$ builder calls. When the floor vanishes, $`k`$ is bounded in terms of fixed $`\beta`$ and the one-use lower bound suffices. The auxiliary inactive marker exists even for $`m=n`$ since $`n\ge2`$.

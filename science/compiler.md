@@ -26,18 +26,21 @@ where $`j\prec k`$ denotes strict ancestry. Differentiate the rotations once or 
 Use $`D_y=\mathrm{diag}(y)`$, $`B=D_y S^\dagger`$ and $`R_{jk}=\mathbf{1}_{d_k\lt d_j} y_jy_k\langle s_j,s_k\rangle`$, with $`d_j`$ the depth. Define
 
 ```math
-L=[B^\dagger\ \ E],\quad
+\begin{gathered}
+L=[B^\dagger\ \ E],\\
 G=\begin{bmatrix} BW\\P\end{bmatrix},\quad
 T=\begin{bmatrix}R&BE\\0&0\end{bmatrix}.
+\end{gathered}
 ```
 
 For an interpolation variable $`t`$, use diagonal matrices with entries
 $`f_j=\sin(-t\beta y_j)/y_j`$, $`h_j=(\cos(t\beta y_j)-1)/y_j^2`$, with the continuous values at zero. Put
 
 ```math
-H=\begin{bmatrix}h&-f\\f&hD_y^2\end{bmatrix}.
-\qquad
-\boxed{W(\theta-t\beta y)=W+LH(I-TH)^{-1}G.}
+\begin{gathered}
+H=\begin{bmatrix}h&-f\\f&hD_y^2\end{bmatrix},\\
+W(\theta-t\beta y)=W+LH(I-TH)^{-1}G.
+\end{gathered}
 ```
 
 For input $`x`$, the pair about to enter node $`j`$ is its new incoming amplitude $`b_j`$ and the untouched marker $`(Px)_j`$. Express the difference of the new and old local rotations in the old, propagated pair $`(s_j,e_j)`$. Its coefficients are $`(\cos\Delta_j-1)b_j-\sin\Delta_j(Px)_j`$ and $`\sin\Delta_j b_j+(\cos\Delta_j-1)(Px)_j`$, where $`\Delta_j=-t\beta y_j`$. These are exactly the local contribution of $`LH`$ acting on $`(y_j b_j,(Px)_j)`$. Earlier changes contribute to a later incoming amplitude by overlap with $`s_j`$. The $`s_k`$ term needs the depth test. The $`e_k`$ term already vanishes unless $`k`$ is a strict ancestor, by orthogonality and disjoint support. Hence the stacked pairs obey $`z=Gx+THz`$. The feedback is strictly ordered by depth, so the inverse is a finite sum. In particular, this identity remains regular when an entry of $`y`$ vanishes. The two limiting values are $`-t\beta`$ and $`-t^2\beta^2/2`$.
@@ -52,13 +55,29 @@ A block encoding uses the indicated matrix as a projected part of a unitary. Pro
 - For $`R`$, retain the input label $`k`$, prepare the output label $`j`$ with amplitude $`y_j`$, test the depth order and form the overlap by preparing $`s_k`$ and undoing $`s_j`$. Project the input label against $`y`$. This directly encodes the depth mask at unit scale, even when the unweighted subtree columns are far from orthogonal.
 - A diagonal entry $`y_j`$ is a projected amplitude, obtained by matching the prepared label to $`j`$. Each order-$`k`$ term of $`H`$ uses at most $`k`$ such factors. The sum of its two scalar coefficient magnitudes is $`2\beta^k/k!`$.
 
-The linear combination of unitaries for $`L,G,T`$ has weights at most $`2,2,2`$. At $`t=1`$ the total weight of all products is bounded by
+### One call per degree
+
+Read a nonzero term of $`LH(TH)^{m-1}G`$ by choosing one entry of each $`H`$. This fixes both endpoints and every intervening entry of $`T`$. Each such connector is a single contraction of scalar weight one. Summing over all choices, including incompatible ones as an upper bound, the absolute weight at $`t=1`$ is at most
 
 ```math
-1+\frac{4h_*}{1-2h_*}, \qquad h_*=2(e^\beta-1).
+\sum_{m\ge0}h_*^m\le 7/5,\qquad
+h_*=2(e^\beta-1)\le 2/7.
 ```
 
-This is less than $`3.3`$ at $`\beta=1/8`$. Truncate by **total Taylor degree**, taking all products of that degree. Degree $`D`$ uses $`O(D)`$ objective calls on the longest branch because each $`H`$ contributes at least one degree. Selection can be prepared recursively. With $`h_k=2\beta^k/k!`$, the remaining weight for the middle expression at budget $`d`$ is $`Z_d=\sum_{k=1}^d h_k(1+2Z_{d-k})`$, $`Z_0=0`$. Select $`k`$, the indicated block, and termination or another factor with these known weights. Shorter branches can be padded with idle controlled calls. This avoids explicitly enumerating all products.
+Indeed the two nonzero local entries at degree $`k`$ have total weight $`2\beta^k/k!`$ and $`e^\beta\le 1/(1-\beta)`$. The term with no local entry is $`W`$. Retain all products up to **total degree** $`D`$.
+
+Give the upper index weight one and the lower index weight zero. An order-$`k`$ entry of $`H`$ uses $`k`$ column factors minus the two incident weights. The upper cosine divides by $`y_j^2`$, the sine entries divide by $`y_j`$, and the lower cosine has no division. Each endpoint or connector uses exactly the missing weights, including two calls for $`R`$. Thus a degree-$`j`$ product uses $`j`$ calls. Align the next query on every branch at a common port with known operations before and after it. Shorter branches disable the remaining calls. This works for the adjoint as $`O^\dagger=O`$. The same scheduling by successive local entries and factors takes $`O(D)`$ old-tree traversals.
+
+Prepare branches with probabilities proportional to absolute coefficients, select the signed products and undo preparation. Add cancelling identity branches to total weight two. For the resulting unitary $`A`$, clean projection $`\Pi`$ and $`S_0=I-2\Pi`$, one oblivious amplification step gives
+
+```math
+\begin{aligned}
+A_*&=-A S_0 A^\dagger S_0 A,\\
+\Pi A_*\Pi&=(3M-MM^\dagger M)/2,
+\end{aligned}
+```
+
+where $`M/2`$ is the clean block of $`A`$. Expand the two signs to verify this. The cost is **at most $`3D`$ calls**, including the inverse. Control the minus sign as well if the step applies only on part of the input. For fixed degree the number of possible products is constant in $`n`$. The [gate proof](gates.md) gives the workspace schedule and two explicit budgets.
 
 ## Precision and its converse
 
@@ -71,13 +90,13 @@ c+s^2/c=\cosh(2u)(1+\tanh^2(2u))\le e^{6u^2}.
 Charge each fresh marker twice in the initial squared-norm budget and consume it once. This gives
 
 ```math
-\|W(\theta-t\beta y)\|\le\sqrt{2} e^{3\beta^2|\mathrm{Im}\,t|^2},\qquad
+\begin{gathered}
+\|W(\theta-t\beta y)\|\le\sqrt{2} e^{3\beta^2|\mathrm{Im}\,t|^2},\\
 \|[t^k]W(\theta-t\beta y)\|\le\sqrt{2}(6e\beta^2/k)^{k/2}.
+\end{gathered}
 ```
 
-The second estimate is Cauchy's bound on the circle of radius $`\sqrt{k/(6\beta^2)}`$. A degree $`D=O(\log(1/\epsilon)/\log\log(1/\epsilon))`$ makes the summed tail $`O(\epsilon^2)`$ with arbitrarily small prefactor. Pad the normalization to $`\alpha=\csc(\pi/14)`$ by adding cancelling terms. Three oblivious amplification iterations map each singular value $`s`$ of the normalized block to $`\sin(7\arcsin s)`$, which equals one at $`1/\alpha`$. The resulting top block differs from the desired unitary by $`O(\epsilon^2)`$, so leakage is $`O(\epsilon)`$ by unitarity. This is a clean implementation on all inputs.
-
-For clarity, let $`A`$ denote the prepared linear combination, $`\Pi`$ its projection onto clean work, and $`S_0=I-2\Pi`$. Use $`(-A S_0 A^\dagger S_0)^3 A`$. On singular subspaces of the projected block this gives the stated odd polynomial, whose operator Lipschitz constant is bounded by telescoping the fixed products of the block and its adjoint. For unitary target $`V`$, $`\|UJ-JV\|^2\le2\|J^\dagger UJ-V\|`$.
+The second estimate is Cauchy's bound on the circle of radius $`\sqrt{k/(6\beta^2)}`$. A degree $`D=O(\log(1/\epsilon)/\log\log(1/\epsilon))`$ makes the summed tail $`O(\epsilon^2)`$ with arbitrarily small prefactor. The cubic above fixes a unitary and changes by $`O(\epsilon^2)`$ by telescoping its products. For clean inclusion $`J`$ and ideal unitary $`V`$, $`\|A_*J-JV\|^2\le2\|J^\dagger A_*J-V\|`$. This includes leakage. The [program precision proof](precision.md#summing-the-products-and-reusing-the-program) uses a separate, more generously padded expansion.
 
 **Converse.** Take one split at zero and $`O_x=R(x)\mathrm{diag}(1,-1)`$. The updated state's Pauli $`X`$ mean is $`-\sin(2\beta\sin x)`$. A $`q`$-query output mean is a trigonometric polynomial of degree at most $`2q`$. Its missing odd Fourier coefficient at $`k=2q+1`$ has target magnitude $`J_k(2\beta)\sim\beta^k/k!`$. Uniform error must dominate this coefficient up to a constant. Stirling's bound gives the claimed lower order. Embedding at the root with inactive other directions gives the same obstruction for every depth.
 

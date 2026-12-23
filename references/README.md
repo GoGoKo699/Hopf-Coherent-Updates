@@ -97,6 +97,8 @@ specify how these symbols are embedded in a single updated frame.
 
 | Question | Background |
 | --- | --- |
+| What does the old frame cost? | [Hopf Frame Compilation, Theorems 2 and 3](https://github.com/GoGoKo699/Hopf-Frame-Compilation/blob/f733acaaebdb1f8968840838a3d8835879bd0c33/manuscript/PUBLICATION_SCOPE.md) supplies prescribed frames and exact word lookup. The [gate proof](../science/gates.md) uses both to implement an objective-dependent correction. |
+| How can a builder reuse the port? | [Grover](https://arxiv.org/abs/quant-ph/0503205) gives fixed-point search with selective phases. The [detached construction](../science/gates.md#disconnecting-the-objective) reverses an amplified preparation of the rejected part. |
 | What does fixed-set gate synthesis cost? | [Dawson and Nielsen](https://arxiv.org/abs/quant-ph/0505030) give the Solovay–Kitaev algorithm. The [sealed device](../science/device.md) uses only the polylogarithmic dependence on inverse tolerance. |
 | How can amplitudes control an operation? | [Gilyén et al.](https://arxiv.org/abs/1806.01838) on block encodings and singular value transformation, [Berry et al.](https://arxiv.org/abs/1412.4687) on Taylor series and oblivious amplification, [Rattew and Rebentrost](https://arxiv.org/abs/2309.09839) on nonlinear amplitude transformations. |
 | How can a clock estimate a phase? | [Bužek, Derka and Massar, Eq. (10)](https://arxiv.org/abs/quant-ph/9808042) give the asymptotic sine profile. [Berry and Wiseman, Eq. (10)](https://arxiv.org/abs/quant-ph/0009117) give the exact finite sine amplitudes. [Low and Chuang](https://arxiv.org/abs/1610.06546) provide qubitization for the weighted clock evolution. |
@@ -107,7 +109,4 @@ specify how these symbols are embedded in a single updated frame.
 For a tutorial, see [de Wolf's lecture notes, version 6](https://arxiv.org/abs/1907.09415v6)
 and the [reading guide](../learning/README.md). For circuit costs, see
 [Low, Kliuchnikov and Schaeffer](https://arxiv.org/abs/1812.00954) on the
-tradeoff between gates and workspace for data lookup. The general query bounds
-count objective calls. The [sealed example](../science/device.md) also
-counts logical gates. Looking up old angles, synthesizing rotations,
-preparing clocks and storing the program all require separate resources.
+tradeoff between gates and workspace for data lookup. The [one-use bound](../science/gates.md) covers general old frames with the device charged separately. The [sealed example](../science/device.md) counts logical gates inside a specified device as well.
