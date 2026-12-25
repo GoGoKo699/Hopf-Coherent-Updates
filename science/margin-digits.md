@@ -2,13 +2,13 @@
 
 [Earlier zero-helper bound](margin-zero.md) · [Starting estimates](margin-small.md#starting-estimates) · [Improvement upper bound](endpoint-margin.md#how-far-below-the-threshold-can-a-circuit-go) · [Finite checks](../verification/verify_endpoint_margin.py)
 
-**Research theorem.** Fix $`0\lt\beta\le1/8`$, $`L=\lceil\log_2(n+2)\rceil`$ and $`q=\lceil\ln L\rceil`$. With zero initialized helpers and $`O_\beta(q)`$ objective calls the worst-case joint error in the [ordinary real live model](threshold.md#the-sharp-infimum) is at most
+**Theorem.** Fix $`0\lt\beta\le1/8`$, $`L=\lceil\log_2(n+2)\rceil`$ and $`q=\lceil\ln L\rceil`$. With zero initialized helpers and $`O_\beta(q)`$ objective calls the worst-case joint error in the [ordinary real live model](threshold.md#the-sharp-infimum) is at most
 
 ```math
 \boxed{\epsilon_*(\beta)-c_\beta\,\frac{q^4}{L^3\ln q}}
 ```
 
-for sufficiently large depths. Known gates and finite borrowed dimensions are unrestricted. Every borrowed input, both critical signs, phase and leakage are included. This improves the previous general guarantee by a factor of order $`q/\ln q`$. The upper bound on improvement remains $`O_\beta(q/L^2)`$.
+for sufficiently large depths. Known gates and finite borrowed dimensions are unrestricted. Every borrowed input, both critical signs, phase and leakage are included. This improves the previous general guarantee by a factor of order $`q/\ln q`$. The [extension to initialized labels](endpoint-margin.md#group-several-depths-in-each-branch) also improves the bound for small helper budgets. The upper bound on improvement remains $`O_\beta(q/L^2)`$.
 
 A label can carry several widely separated depths. At each selected depth a truncated code for the current prefix is compared with the whole code of the exceptional marker. The code suppresses the contribution from prefixes that contain that marker. A second comparison on **the same label** pays for the residual. The cost of the large code coefficients limits how many depths fit in a group.
 
@@ -128,11 +128,11 @@ where off omits $`h_j'`$ at each depth. In the first estimate the other code sig
 For all markers together,
 
 ```math
-\sum_i\left|t_i-\alpha_0^{-2}\sin\alpha_i\sin\phi_i\right|
+\sum_i\left|t_i-1.06\,\alpha_0^{-2}\sin\alpha_i\sin\phi_i\right|
 \le C(K+|\phi_h|).
 ```
 
-Indeed off $`h`$ use $`\sin\alpha_i=\alpha_0^2 x_i+O(x_i^2)`$ and bound the shift by $`C x_i|\phi_h|`$. At $`h`$ all terms are $`O(|\phi_h|)`$. Hence $`\|(Sz)_{\rm on}\|\le C\theta(\sqrt{V_G}+K+|\phi_h|)`$. Choose $`\eta`$ sufficiently small and apply the squared triangle and product inequalities to $`\eta\|Sz\|\sqrt{P_G}`$. This proves the leading lower estimate in (2). In particular the exceptional marker can lie far from the phase midpoint.
+Indeed at zero shift the two sine terms add to $`1.06\sin\phi_i`$. Off $`h`$ use $`\sin\alpha_i=\alpha_0^2 x_i+O(x_i^2)`$ and bound the change from the shift by $`C x_i|\phi_h|`$. At $`h`$ all terms are $`O(|\phi_h|)`$. Hence $`\|(Sz)_{\rm on}\|\le C\theta(\sqrt{V_G}+K+|\phi_h|)`$. Choose $`\eta`$ sufficiently small and apply the squared triangle and product inequalities to $`\eta\|Sz\|\sqrt{P_G}`$. This proves the leading lower estimate in (2). In particular the exceptional marker can lie far from the phase midpoint.
 
 ### The two sides of the column
 
@@ -221,7 +221,7 @@ The sufficient bounds still lose a factor of order $`L\ln q/q^3`$ relative to th
 
 ## A family close to the limit of these estimates
 
-The following profiles evade the grid, the spread and interval conditions, the small-$`\sigma`$ condition and the [additional sibling condition](margin-zero.md#a-test-beyond-the-two-promises). They nearly exhaust the **positive lower estimate** (3), even with the other nonnegative terms added. The example can be chosen after all the comparisons have been fixed, as is allowed in a worst-case test.
+The following profiles evade the grid, the spread and interval conditions, the small-$`\sigma`$ condition and the [additional sibling condition](margin-zero.md#a-test-beyond-the-two-promises). They nearly exhaust the **positive lower estimate** (3), even with the other nonnegative terms added. The [address comparison](margin-predict.md) gives a different circuit that succeeds on these profiles. The example can be chosen after all the comparisons have been fixed, as is allowed in a worst-case test.
 
 Fix the constants in the circuits, and let $`f=f(q)`$ tend to infinity arbitrarily slowly with $`1\le f\le\sqrt q`$. Take $`n=2^L-2`$ and use the zero tree. Choose
 

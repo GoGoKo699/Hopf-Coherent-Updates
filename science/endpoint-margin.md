@@ -1,6 +1,6 @@
 # How much can the optimal call order improve on equality?
 
-[Full tradeoff at equality](endpoint-tradeoff.md) · [Necessary bounds](#how-far-below-the-threshold-can-a-circuit-go) · [Zero helpers](margin-zero.md) · [Few helpers](margin-small.md) · [Combined bound](#combining-the-two-constructions-below-logarithmic-dimension) · [Larger registers](margin-levels.md) · [Checks](../verification/verify_endpoint_margin.py)
+[Full tradeoff at equality](endpoint-tradeoff.md) · [Necessary bounds](#how-far-below-the-threshold-can-a-circuit-go) · [Zero helpers](margin-digits.md) · [Few helpers](margin-small.md) · [Combined bound](#group-several-depths-in-each-branch) · [Larger registers](margin-levels.md) · [Checks](../verification/verify_endpoint_margin.py)
 
 **Result.** The improvement is sharp when the initialized dimension is at least a fixed positive multiple of the logarithm of the depth. At smaller dimensions the bounds leave a gap, including at zero initialization.
 
@@ -16,9 +16,9 @@ The [optimal order at equality](endpoint-tradeoff.md) is $`Q`$. To specify the o
 
 | Initialized dimension | Achievable improvement | Upper bound on improvement |
 |---|---|---|
-| $`A=1`$ | $`(\ln L)^3/L^3`$ | $`(\ln L)/L^2`$ |
-| $`1\lt A\le\ln L`$ | $`(\ln L)^3/(A^2 L^3)`$ | $`(\ln L)/L^2`$ |
-| $`\ln L\le A\lt L`$ | $`\min\{1/L^2,A^2/L^3\}`$ | $`A/L^2`$ |
+| $`A=1`$ | $`(\ln L)^4/(L^3\ln\ln L)`$ | $`(\ln L)/L^2`$ |
+| $`1\lt A\le\ln L`$ | $`(\ln L)^4/(A L^3\ln\ln L)`$ | $`(\ln L)/L^2`$ |
+| $`\ln L\lt A\lt L`$ | $`\min\{1/L^2, (A^2/L^3)(\ln L/\ln A)\}`$ | $`A/L^2`$ |
 | $`L\le A\le n/L`$ | $`1/L`$ | $`1/L`$ |
 | $`n/L\le A\le n`$ | $`A/n`$ | $`A/n`$ |
 | $`A\ge n`$ | $`1`$ | $`1`$ |
@@ -29,10 +29,10 @@ The sharp $`1/L`$ rate extends to $`A\ge cL`$ for any fixed $`c\gt0`$, up to $`n
 
 - [The obstruction](#use-the-circuit-displacement-as-a-test) applies already on the zero tree. Testing the adjoint expansion against the circuit's own displacement controls its squared size directly. A second estimate separates the part of the input that can reach the root.
 - [With few helpers](margin-small.md), a phase on the root keeps the substitution error under control through repeated corrections. A second comparison uses the first bit at which a marker differs from the exceptional one.
-- [With zero helpers](margin-zero.md), mixing a borrowed label over known bases adds another factor of order $`\ln L`$ to the margin. A separate circuit matches the upper bound when a fixed amount of mass remains after dropping the $`\lceil L/\lceil\ln L\rceil\rceil`$ largest first-difference levels. This includes the entire upper-bound family.
+- [With zero helpers](margin-digits.md), a borrowed label carries several scattered depths. Using a weighted code for their bits and mixing the labels in different bases improves the [one-depth bound](margin-zero.md) by a factor of order $`\ln L/\ln\ln L`$. A separate circuit matches the upper bound when a fixed amount of mass remains after dropping the $`\lceil L/\lceil\ln L\rceil\rceil`$ largest first-difference levels. This includes the entire upper-bound family. [Interval](margin-blocks.md), [center](margin-centers.md) and [address](margin-predict.md) tests treat other families. The [transfer test](margin-tilt.md) gives a necessary condition at equality. The [hidden signs example](margin-hidden.md) limits specific lower estimates.
 - [With a label for the level](margin-levels.md), the circuit cancels the prefix containing the exceptional marker separately at each depth. The gain includes a term linear in all other marker masses. [Short addresses](margin-levels.md#a-short-address-for-a-larger-improvement) give the final regime.
 
-**Remaining question.** Can the upper bounds on improvement be attained when $`A=o(L)`$? At zero initialization the remaining ratio is $`L/(\ln L)^2`$. At bounded calls and $`A`$ of order $`\ln L`$ the ratio is $`L/\ln L`$. Neither a matching construction nor a stronger obstruction is proved here. These are query results. No efficient native implementation or leading constant is claimed.
+**Remaining question.** Can the upper bounds on improvement be attained when $`A=o(L)`$? At zero initialization the remaining ratio is $`L\ln\ln L/(\ln L)^3`$. At bounded calls and $`A`$ of order $`\ln L`$ the ratio is $`L\ln\ln L/(\ln L)^2`$. Neither a matching construction nor a stronger obstruction is proved here. These are query results. No efficient native implementation or leading constant is claimed.
 
 ## Combining the two constructions below logarithmic dimension
 
@@ -42,7 +42,7 @@ For $`1\le A\le L`$ put $`R=QA`$. Using the [borrowed level comparison](margin-z
 \boxed{c_\beta\min\{L^{-2},\,Q R^2/L^3\}.}
 ```
 
-At $`A=1`$ this recovers the zero-helper result. At $`A`$ of order $`\ln L`$ it gives order at least $`(\ln L)^2/L^3`$ with bounded calls. It is important to average squared errors on the same input before taking a worst case.
+At $`A=1`$ this recovers the one-depth result. The [grouped version](#group-several-depths-in-each-branch) gives the table above. At $`A`$ of order $`\ln L`$ it gives order at least $`(\ln L)^2/L^3`$ with bounded calls. It is important to average squared errors on the same input before taking a worst case.
 
 ### Share the calls
 
@@ -100,6 +100,28 @@ Let $`J`$ insert the initialized zeros. Write the implemented product as $`P_+ M
 We may replace each outside product on the right by its ideal action on clean inputs, since $`\|P_+^\dagger J-JV_+^\dagger\|=\|P_+J-JV_+\|`$. After reserving the uniform mass-word substitution error, the squared error on **each input** is the arithmetic mean of the ideal branch squared errors. Indeed undo the final basis change on both vectors and use orthogonality of the labels. This counts all leakage. The right coordinate change in the signed tests is common to all branches.
 
 Consequently the averaged squared gap contains a positive multiple of $`\kappa A^{-1}\sum_l H_l`$. If the mass left after removing the $`k`$ largest $`w_d`$ is at least $`1/4`$, then (2) gives a uniform gain $`c/L^2`$ since $`D_d\ge w_d^2`$ and the remaining squares sum to at least $`1/(16L)`$. Otherwise $`\sum_d w_d^2\ge1/(4k)`$, hence $`D_b\ge cR/L^2`$ and $`Y\ge cQR^2/L^3`$. Here $`k\le2L/R`$ since $`R\le L`$ for large $`L`$. The same superposition handles both cases. Passing from squared error to error costs only a fixed factor at fixed $`\beta`$. Allow for these fixed factors when reserving the [earlier implementation errors](margin-small.md#keep-both-margins), and take $`\kappa`$ small enough for the mass substitutions of order $`\kappa K`$. Outside concentration the added cost is $`O(\kappa)`$ against fixed slack.
+
+### Group several depths in each branch
+
+The grouped proof strengthens the last result. In the notation of this page define
+
+```math
+k=\max\left\{1,\left\lfloor\frac{\ln L}{100\ln R}\right\rfloor\right\},\qquad R=QA .
+```
+
+The achievable improvement is at least
+
+```math
+\boxed{c_\beta\min\{L^{-2},\, k Q R^2/L^3\}} .
+```
+
+When $`1\le A\le\ln L`$, we have $`R\asymp\ln L`$, $`Q R^2\asymp(\ln L)^3/A`$ and $`k\asymp(\ln L)/\ln\ln L`$. For $`k=1`$ the preceding proof suffices.
+
+For $`k\ge2`$ replace the single-depth mass rows by the [two comparisons in each group](margin-digits.md#two-comparisons-in-a-group). Use group size $`k`$, code parameter $`R^{-4}`$ and coefficient bound $`B_{\rm code}=2R^{4k}`$. The local prefix and digit times before the common strength are $`1/L`$ and $`T=R^6/L`$. The code bound replaces the symbol $`R`$ of the grouped proof. Indeed $`R\le L^{1/200}`$ in this case, so $`TB_{\rm code}^2\le4 L^{-.89}`$ and $`T R^{-8}=1/(LR^2)`$. Consequently the two per-group estimates apply. The center loss times $`T`$ is $`O(\sigma^2/(LR^2))`$ by the padded singleton bound and is paid by the earlier $`Q\sigma^2/L`$ term. Use the same list as in each of the two starting circuits above. Where the known attenuations $`\sqrt{p_i}`$ occur, include them in each marker column and hence in its internal sums, as in the one-level argument. The rotation throughout still uses the unattenuated high path.
+
+In each initialized branch run $`r_0=\lceil C_0 Q\rceil`$ grouped rows, each at strength $`\kappa/r_0`$. The total number of distinct rows is $`r=A r_0`$. All partitions and basis changes may vary across these rows through known gates. The [quadratic form estimate](margin-digits.md#keep-both-comparisons-on-the-same-input) applies to each branch before any use of coverage. In the signed operator comparison above use $`H_l`$ equal to the average of its conjugated group weights $`[W]`$ in that branch. These weights are uniformly bounded, so the same complementary-gap reservation, conversion to squared error and averaging on a common input apply. This step needs no extra initialized register.
+
+Use $`p`$ the least power of two at least $`L/k`$ and $`s_0=\lceil p/R\rceil`$. The [coverage proof](margin-digits.md#cover-arbitrary-sets-of-depths) works over all $`r`$ rows with $`R`$ replacing the row scale $`q`$. Indeed $`r\ge C_0 R`$, $`L/s_0\le kR`$, $`k\le R`$ and $`p/R`$ tends uniformly to infinity in this range. If the top $`s_0`$ masses sum to at least $`1/2`$, then $`D_b\ge c/(L s_0)`$, giving $`Y\ge c k Q R^2/L^3`$. Otherwise each hit group contributes at least $`T/(64k L^2)`$ in its weight. The averaged gain is at least $`cR^5/(k L^3)`$, sufficient because $`k^2 Q\le R^3`$. This proves the claim including all branch leakage.
 
 ## How far below the threshold can a circuit go?
 

@@ -352,6 +352,11 @@ def budget_split():
     print(count, "helper budgets and mass splits passed.")
 
 
+def shifted_test(u, y, x, a0, middle):
+    return (u*y.real/a0+.06*x)*(-np.sin(middle)) + (
+        u*y.imag/a0)*(np.cos(middle)+.06)
+
+
 def grouped_digits():
     """Test nonconsecutive digits, arbitrary code signs and the shifted phase."""
     bits, theta, padded = 13, .125, 5
@@ -368,8 +373,7 @@ def grouped_digits():
         alpha = np.arctan(r*r)
         phi = phases(alpha)
         y = r*np.cos(alpha)*np.exp(1j*phi)
-        tr = (u*y.real/a0+.06*x)*(-np.sin(phi[h])) + (
-            u*y.imag/a0)*(np.cos(phi[h])+.06)
+        tr = shifted_test(u, y, x, a0, phi[h])
         for count in range(1, padded+1):
             ds = sorted(rng.choice(np.arange(1, bits+1), count, replace=False))
             code = np.zeros(len(labels))
@@ -543,6 +547,101 @@ def selector_phase():
     print("Selector identities and 164 phase repetitions passed.")
 
 
+def phase_coefficient():
+    width = 4096
+    x = np.full(2*width+1, (1-STAR)/(2*width))
+    x[width] = STAR
+    u = np.sqrt(x)*rng.choice([-1., 1.], x.size)
+    a0 = BETA/(2*sqrt(Z))
+    r = np.tan(BETA*u/2)/sqrt(Z)
+    alpha = np.arctan(r*r)
+    phi = phases(alpha)
+    close(phi[width], 0.)
+    y = r*np.cos(alpha)*np.exp(1j*phi)
+    tr = shifted_test(u, y, x, a0, phi[width])
+    sine = np.sin(alpha)*np.sin(phi)/a0**2
+    assert np.abs(tr-1.06*sine).sum() < (1-STAR)**2/(2*width)
+    assert np.abs(tr-sine).sum() > .03
+    print("Shifted test at zero middle phase passed.")
+
+
+def long_profiles():
+    trials = 0
+    for q in (31, 32, 63, 64):
+        b = q*2**((q*q).bit_length()-1)
+        length = 2*(b//8)
+        for g in (int(np.ceil(sqrt(q))), int(np.ceil(q**.75))):
+            for sign in (-1, 1):
+                for first in (-1, 1):
+                    bits = np.full(length, sign)
+                    bits[-g:] = -sign
+                    bits[g:-g] = np.tile([first, -first], length//2-g)
+                    center = np.cumsum(bits)
+                    same = np.r_[False, bits[1:] == bits[:-1]]
+                    last = np.maximum.accumulate(np.where(same, np.arange(length), -1))
+                    pred = np.where(last < 0, 0, bits[last])
+                    assert center[-1] == 0
+                    assert pred@center >= .8*g*length
+                    assert np.count_nonzero(bits[2:] != bits[:-2]) <= 4
+                    padded = np.pad(bits, (0, b-length))
+                    for j in range((b//q).bit_length()):
+                        step = q*2**j
+                        changes = np.abs(padded.reshape(-1, step).sum(axis=1)).sum()
+                        assert changes <= 2*g+1+b//step
+                        if q % 2 and j == 0:
+                            assert changes >= length//step
+                    trials += 1
+    print(trials, "cluster profiles, orientations and odd/even intervals passed.")
+
+
+def transferred_pairs():
+    """Reverse the center with the same address and unchanged pair totals."""
+    bits = rng.choice([-1, 1], (512, 2))
+    active = bits[:, 0] != bits[:, 1]
+    base = np.repeat(active[:, None], 2, axis=1).astype(float)
+    r, g = 16, 9
+    idx = np.flatnonzero(active)
+    assert idx[r-1] < 128 and idx[-r] >= 384
+    a = np.zeros(len(bits))
+    a[idx[:r]], a[idx[-r:]] = 1, -1
+    center = np.cumsum(bits*base)
+    for sign in (-1, 1):
+        delta = sign*a[:, None]*bits*g/(2*r)
+        mass = base+delta
+        assert np.min(mass) >= 0
+        close(mass.sum(axis=1), base.sum(axis=1))
+        shift = np.cumsum(bits*mass)-center
+        close(shift[256:768], sign*g)
+        close(shift[-1], 0)
+        path = -np.cumsum(delta)
+        close(path[1::2], 0.)
+        # Sum the prefix norm over all descendant generations.
+        tail = 2*(1.-np.exp2(-np.arange(delta.size, 0, -1)))
+        norm2 = path@path+tail@(delta.ravel()**2)
+        assert norm2 <= 3*np.square(delta).sum()
+    print("Paired transfers and the change in the prefix norm passed.")
+
+
+def grouped_budgets():
+    from math import ceil, log
+    regimes = set()
+    for log_l in (64, 1024, 4096, 100000):
+        for a in (0, 1, 4, 8, 11, 16, 32, 64, 512, 2048):
+            if a*log(2) > log_l:
+                continue
+            calls = (log_l+2**a-1)//2**a
+            log_r = log(calls)+a*log(2)
+            k = max(1, int(log_l/(100*log_r)))
+            regimes.add((calls == 1, k == 1))
+            if k >= 2:
+                assert log_r <= .005*log_l
+                log_cost = (6+8*k)*log_r-log_l
+                assert log_cost <= -.89*log_l
+                assert 2*log(k)+log(calls) <= 3*log_r
+            assert 1 <= calls <= ceil(log_l)
+    assert len(regimes) == 4
+    print("Grouped budgets in all four call and group regimes passed.")
+
 
 if __name__ == "__main__":
     geometry()
@@ -561,3 +660,7 @@ if __name__ == "__main__":
     inverse_transfer()
     local_centers()
     selector_phase()
+    phase_coefficient()
+    long_profiles()
+    transferred_pairs()
+    grouped_budgets()

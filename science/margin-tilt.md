@@ -44,7 +44,7 @@ Write $`v(t)`$ for the response with the same signs and middle entry, replacing 
 p_d(1\pm t a_d)\quad\text{at }k\pm d,\qquad \sum_d p_d a_d=0 .
 ```
 
-We choose $`a`$ bounded with bounded variation on each dyadic annulus, with constants depending only on $`\beta`$. Work at sufficiently small $`|t|`$ so each multiplier is between $`1/2`$ and $`3/2`$. A subscript $`t`$ on $`P,F,U`$ or a phase quantity indicates the corresponding test. Unsubscripted quantities refer to $`t=0`$. The middle phase stays zero by symmetry of the total mass on each side, up to negligible errors from the weak fourth moments.
+We choose $`a`$ bounded with bounded variation on each dyadic annulus, with constants depending only on $`\beta`$. Work at sufficiently small $`|t|`$ so each multiplier is between $`1/2`$ and $`3/2`$. A subscript $`t`$ on $`P,F,U`$ or a phase quantity indicates the corresponding test. Unsubscripted quantities refer to $`t=0`$. The opposite transfers keep the total mass on both sides equal by centering of $`a`$. Thus the middle phase remains zero up to negligible errors from the weak fourth moments.
 
 Here and below negligible means $`o(H^{-M})`$ for every fixed $`M`$. For the [phase equation](live-law.md#the-phase-root), the root stays at $`z_* = z(\beta)`$ up to negligible error since $`\max p_d`$ is negligible. The same accuracy holds for the changes to $`D_y,\rho,c,s_z`$ by $`2D_y^2=\|y\|^2+z\sin^2 F(z)`$ and the weak Taylor estimates. In this identity $`F(z)`$ denotes the scalar phase function of the base proof. In particular the real test formulas still apply when the two lists differ, by the [critical plane identities](endpoint.md#two-anchor-coordinates-with-the-same-sign).
 
@@ -95,7 +95,7 @@ All coefficients are bounded in operator norm, and negligible errors are suppres
 
 ## Control the nonlinear circuit
 
-Write $`\|D\|_2^2=\mathbb E\operatorname{tr}_B D^\dagger D`$ also for rectangular or stacked matrices, and $`\|D\|_1=\mathbb E\operatorname{tr}_B|D|`$. The expectation includes all random variables still present. In particular $`\|D^\dagger E\|_1\le\|D\|_2\|E\|_2`$.
+Write $`\|D\|_2^2=\mathbb E\operatorname{tr}_B D^\dagger D`$ also for rectangular or stacked matrices, and $`\|D\|_1=\mathbb E\operatorname{tr}_B|D|`$. The trace in both definitions is the ordinary trace divided by $`B`$ even on a stack with $`qB`$ columns. The expectation includes all random variables still present. In particular $`\|D^\dagger E\|_1\le\|D\|_2\|E\|_2`$.
 
 For the identity-query prefix $`V_j`$ at call $`j`$ and its enabling projector $`E_j`$ on the side space put
 

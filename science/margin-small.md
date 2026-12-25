@@ -17,7 +17,7 @@ For $`1\le A\le L`$, the ordinary real live update admits joint error
 
 with $`O_\beta(q)`$ objective calls, uniformly for sufficiently large $`n`$. In particular zero initialization gives a margin of order at least $`(\ln L)^2/L^3`$. For $`A\ge\ln L`$ this gives $`c_\beta A/L^3`$ with bounded calls. The threshold angle is $`A_*=2\arctan z`$.
 
-This is the contribution of two comparisons. [Adding a mass comparison](endpoint-margin.md#combining-the-two-constructions-below-logarithmic-dimension) improves the guarantee to $`c_\beta\min\{L^{-2},q R^2/L^3\}`$, including [zero initialization](margin-zero.md).
+This is the contribution of two comparisons. [Adding a mass comparison](endpoint-margin.md#combining-the-two-constructions-below-logarithmic-dimension) improves the guarantee to $`c_\beta\min\{L^{-2},q R^2/L^3\}`$, including [zero initialization](margin-zero.md). [Grouping more than one depth per label](endpoint-margin.md#group-several-depths-in-each-branch) strengthens this further for small helper budgets.
 
 Two comparisons act on the same high path. The first repeats the [prefix correction](endpoint-prefix.md) $`q`$ times. The second uses the siblings of the exceptional marker's prefixes. Its average over $`R`$ choices of known orthogonals has a possible loss proportional to $`1/R`$ times the first comparison's signal. We show how to pay for that loss and keep both comparisons within budget. The circuit never learns the exceptional index.
 
