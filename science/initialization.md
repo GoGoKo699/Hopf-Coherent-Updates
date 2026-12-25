@@ -12,7 +12,9 @@ Take the [real one-step problem](model.md) at fixed $`0\lt\beta=2\eta\le1/8`$. U
 \Theta\!\left(\max\left\{1,\frac{\beta^2}{2^a\epsilon^2}\right\}\right).
 ```
 
-The implicit constants are absolute. The lower bound comes from many possible single-marker rotations. The upper bound groups their incoming vectors and uses the initialized space for batch labels. The [ordered signal](#an-ordered-signal-in-the-live-update) explains why the same law cannot persist at much smaller error.
+The implicit constants are absolute. The lower bound comes from many possible single-marker rotations. The upper bound groups their incoming vectors and uses the initialized space for batch labels. The [ordered signal](#an-ordered-signal-in-the-live-update) gives a finite obstruction at smaller errors.
+
+**Sharp live threshold.** With the call cap allowed to depend on the fixed step and error, the [infimum error without initialized helpers](threshold.md) is $`\epsilon_*(\beta)`$. It is approximately $`0.004965727624`$ at $`\beta=1/8`$. A stronger middle marker sharpens the ordered signal. [Comparing selected pairs](order.md) attains every strictly larger tolerance with zero initialization. Below the threshold, bounded calls require $`\log_2 n-O(1)`$ helpers. Attainment at equality is open.
 
 ## Live call budgets
 
@@ -221,6 +223,8 @@ Partition the first $`2^{\lfloor\log_2 n\rfloor}`$ markers by repeated halving. 
 
 Hence $`\mathbb E\|z\|^2\le1/L`$ and $`\mathbb E\|w\|^2\le3/L`$. Reversing every sign changes $`z`$ to $`-z`$ and fixes $`w`$, so $`\mathbb E\|z-w\|^2\le4/L`$. Restore the calls by telescoping with identity prefixes and actual suffixes. Each change costs at most $`\sqrt2\|z-w\|`$, even with an enable, since $`\|x-v\|=\sqrt2`$. The identity output contributes at most $`\sqrt{3/L}`$ in mean projected norm. Compare with the ideal amplitude minus the promised error. This proves the inequality. At any fixed $`\epsilon\lt\gamma_\beta`$, bounded $`q`$ forces $`a\ge\log_2 n-O(1)`$, and bounded $`a`$ forces $`q=\Omega(\sqrt{\log n})`$.
 
+The [middle-marker input](threshold.md#a-hard-input-with-a-middle-marker) extends the asymptotic obstruction to every fixed $`\epsilon\lt\epsilon_*`$. The inequality above retains explicit finite constants.
+
 ## The builder before disconnection
 
 Use the same reflection on **all** $`n`$ markers with uniform signs $`s_i`$. Write $`v_s=n^{-1/2}\sum_i s_i|m_i\rangle`$ and $`U_s`$ for the updated frame. With $`a`$ initialized and $`b`$ maximally mixed borrowed qubits there is no data input. Keep discarded wires inert. Immediately before discard all output densities $`\rho_s`$ satisfy, for a common projector $`\Pi`$,
@@ -344,4 +348,4 @@ Summing the frozen generator, grouping, splitting and total synthesis errors, in
 \end{gathered}
 ```
 
-Each half step uses seven exponentials after combining its middle pair. This gives at most $`5\cdot511\cdot2\cdot7\cdot2=71{,}540`$ calls. Finer grouping and more slices suffice for every fixed tolerance above $`\beta^2/(2\sqrt2)`$. The exact transition between that sufficient condition and the obstruction below $`\gamma_\beta`$ remains open here.
+Each half step uses seven exponentials after combining its middle pair. This gives at most $`5\cdot511\cdot2\cdot7\cdot2=71{,}540`$ calls. Finer grouping and more slices suffice for every fixed tolerance above $`\beta^2/(2\sqrt2)`$. The [sharp construction](threshold.md#from-one-chain-to-the-full-tree) keeps the order during grouping and corrects selected pairs. It lowers the sufficient error to every $`\epsilon\gt\epsilon_*`$ in the query model without giving a comparable explicit call cap or gate estimate.
