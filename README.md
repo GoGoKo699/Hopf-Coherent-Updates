@@ -43,7 +43,9 @@ q_a=\Theta\!\left(\max\{1,(\beta/\epsilon)^2/2^a\}\right).
 
 This holds for $`\beta^2\le\epsilon\le\beta/4`$ and sufficiently large $`n`$ depending on the step and tolerance. For $`a\ge3`$, each additional helper doubles the batch capacity until a single batch suffices. At $`\beta=1/8`$ and error $`1/64`$, even [zero initialized helpers](science/initialization.md#live-call-budgets) suffice at a higher call budget. The circuit still borrows workspace.
 
-**How far can zero initialization go?** The [sharp error threshold](science/threshold.md) for bounded calls is $`\epsilon_*(\beta)=\beta^2/\pi-\beta^4/\pi^3+O(\beta^6)`$, about **0.004965727624** at $`\beta=1/8`$. Above it, no helper needs initialization. Below it, the worst case needs $`\log_2 n+O(1)`$ initialized helpers. At the [threshold itself](science/endpoint.md), zero initialization requires $`\Omega_\beta(\log\log n)`$ calls. Even a fixed positive number of initialized helpers cannot keep the call count bounded.
+**How far can zero initialization go?** The [sharp error threshold](science/threshold.md) for bounded calls is $`\epsilon_*(\beta)=\beta^2/\pi-\beta^4/\pi^3+O(\beta^6)`$, about **0.004965727624** at $`\beta=1/8`$. Above it, no helper needs initialization. Below it by any fixed amount, bounded calls require $`\log_2 n-O(1)`$ initialized helpers in the worst case.
+
+**At the threshold itself**, the number of initialized helpers must [grow](science/endpoint.md) for bounded calls, yet [order $`\log\log n`$ helpers suffice](science/endpoint-upper.md). With zero initialized helpers the call count lies between $`\Omega_\beta(\log\log n)`$ and $`O_\beta(\log^2 n)`$. The [borrowed circuit](science/borrowed-scaling.md) even reaches error $`\beta^2/4`$. These bounds allow arbitrary known gates. The optimal growth rates remain open.
 
 ## Does a good score require a gradient step?
 
