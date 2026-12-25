@@ -67,7 +67,9 @@ The [lower bound](science/endpoint.md) uses changing incoming directions. The ci
 | Zero initialized helpers | [$`\Theta_\beta(\log\log n)`$ calls](science/endpoint-rate.md) |
 | Any sufficiently large fixed call cap $`q`$ | [$`\log_2\log_2\log_2 n+O_{\beta,q}(1)`$ initialized helpers](science/endpoint-helpers.md) |
 
-The same order holds down to $`\epsilon_*(\beta)-c_\beta/L^3`$ using a [comparison of binary prefixes](science/endpoint-prefix.md). This improvement shrinks with depth. The bounds allow arbitrary known gates and finite borrowed space.
+**How far below the threshold can those calls go?** With [zero initialized helpers](science/margin-zero.md) the guaranteed improvement is at least $`c_\beta(\ln L)^3/L^3`$. The upper bound is $`O_\beta((\ln L)/L^2)`$. Separate circuits reach the upper rate under [additional conditions](science/margin-zero.md#which-levels-carry-the-mass). The unrestricted optimum remains open.
+
+The [bounds for all helper budgets](science/endpoint-margin.md) give a sharp improvement of order $`\min\{1,1/L+2^a/n\}`$ for $`2^a\ge L`$. These results allow a sufficiently large fixed multiplier in the call budget, arbitrary known gates and finite borrowed space.
 
 For [small slack $`\nu\gt0`$ above threshold](science/endpoint-tradeoff.md#positive-slack), replace $`\ln L`$ in the numerator by $`\min\{\ln L,\ln(1/\nu)\}`$ at depth $`n`$, or by $`\ln(1/\nu)`$ for a cap working at every depth.
 

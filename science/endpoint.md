@@ -455,7 +455,7 @@ Use the lower bound on $`\delta`$ again. Now $`d_0r+O(\ln r)\ge\ln H`$. Since $`
 
 ## A consequence just below the threshold
 
-On the zero tree, if the achieved error is $`\epsilon_n\le\epsilon_*`$, then for large $`n`$
+The following direct consequence is useful for comparison. [Testing the displacement](endpoint-margin.md#use-the-circuit-displacement-as-a-test) removes the $`q^2`$ term. On the zero tree, if the achieved error is $`\epsilon_n\le\epsilon_*`$, then for large $`n`$
 
 ```math
 \epsilon_*^2-\epsilon_n^2\ \le\ C_\beta\,\frac{q^2+qA}{\ln^2 n}.
@@ -465,6 +465,6 @@ Indeed for $`qA\le10(\log_2 n)^2`$ set $`\delta=0`$ and $`N=n`$ in the [first-in
 
 ## What remains open
 
-For zero initialization the worst-case call order at equality is [exactly $`\Theta_\beta(\log\log n)`$](endpoint-rate.md). The [all-zero old tree alone](endpoint-chain.md#the-all-zero-tree) admits bounded calls. At the general call order the construction improves on the threshold by $`c_\beta/L^3`$ for $`L=\lceil\log_2(n+2)\rceil`$. The deficit bound above permits at most $`O_\beta((\ln L)^2/L^2)`$ improvement, since $`\epsilon_*+\epsilon_n\ge\epsilon_*`$. The best shrinking improvement is unknown.
+For zero initialization the worst-case call order at equality is [exactly $`\Theta_\beta(\log\log n)`$](endpoint-rate.md). The [all-zero old tree alone](endpoint-chain.md#the-all-zero-tree) admits bounded calls. For $`L=\lceil\log_2(n+2)\rceil`$, the [stronger deficit estimate](endpoint-margin.md#how-far-below-the-threshold-can-a-circuit-go) gives $`O_\beta((\ln L)/L^2)`$ improvement at the general call order. [Comparisons in multiple borrowed bases](margin-zero.md) give $`\Omega_\beta((\ln L)^3/L^3)`$. The optimum with zero initialization remains open.
 
 For a fixed positive call cap, at least $`\log_2\log_2\log_2 n-O_{\beta,q}(1)`$ initialized helpers are necessary. The [matching construction](endpoint-helpers.md) reaches this count up to an additive constant for each sufficiently large fixed cap. The smallest such cap and the optimal additive term remain open. See also the [finite checks](../verification/verify_live_law.py).

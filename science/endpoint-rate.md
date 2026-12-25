@@ -8,7 +8,7 @@
 q_0(n)=\Theta_\beta(\ln L)=\Theta_\beta(\log\log n).
 ```
 
-**A shrinking improvement.** For some $`c_\beta\gt0`$, the same call order achieves joint error at most $`\epsilon_*-c_\beta/L^3`$. Thus the matching order holds throughout the interval from this tolerance up to $`\epsilon_*`$. For every fixed number $`a`$ of initialized helpers it still holds, since the [lower bound](endpoint.md) on $`q2^a`$ loses only a factor $`2^a`$ and the upper bound uses no initialized helpers.
+**A shrinking improvement.** [Mixing a borrowed level register](margin-zero.md) strengthens the margin to $`c_\beta(\ln L)^3/L^3`$. The proof here gives the initial prefix construction. For some $`c_\beta\gt0`$, the same call order achieves joint error at most $`\epsilon_*-c_\beta/L^3`$. Thus the matching order holds throughout the interval from this tolerance up to $`\epsilon_*`$. For every fixed number $`a`$ of initialized helpers it still holds, since the [lower bound](endpoint.md) on $`q2^a`$ loses only a factor $`2^a`$ and the upper bound uses no initialized helpers.
 
 The lower bound uses changing incoming directions. On the [all-zero old tree](endpoint-chain.md#the-all-zero-tree) bounded calls suffice at equality, even though a fixed positive error strictly below it costs [order $`L^2`$ calls](live-law.md) on that same tree. With a [positive slack](#uniform-slack-above-the-threshold) $`\nu`$ uniform in depth, the optimal cap on general trees has order $`\ln(1/\nu)`$ as $`\nu`$ tends to zero.
 
@@ -408,4 +408,4 @@ The geometric groups and sine quadrature take $`O_\beta(1+\ln(1/\lambda))=O_\bet
 
 All labels, tags, words and times are fixed before the reflection is supplied. At the finitely many smaller depths without room for copies, use the [four conjugates](initialization.md#four-conjugates-per-group) to simulate each individual update exponential to error $`\epsilon_*/(2(2^n-1))`$. A fixed product formula suffices on this finite set. This also covers the small depths of the zero-tree result.
 
-**Open questions.** The best leading constant and the largest improvement below threshold at this call order are unknown. The [deficit bound](endpoint.md#a-consequence-just-below-the-threshold) limits that improvement to $`O_\beta((\ln L)^2/L^2)`$ with zero initialization and $`O_\beta(\ln L)`$ calls. With a [sufficiently large fixed call cap](endpoint-helpers.md), the minimum initialization at equality is known up to an additive constant.
+**Open questions.** The best leading constant and the largest improvement at zero initialization with this call order are unknown. The [improvement bounds](endpoint-margin.md) narrow the margin to between $`\Omega_\beta((\ln L)^3/L^3)`$ and $`O_\beta((\ln L)/L^2)`$. With a [sufficiently large fixed call cap](endpoint-helpers.md), the minimum initialization at equality is known up to an additive constant.
