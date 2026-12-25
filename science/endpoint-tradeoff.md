@@ -298,4 +298,4 @@ Taking logarithms contradicts $`r'=o(T)`$. For the all-depth lower bound choose 
 
 ## Scope and checks
 
-The leading constants, smallest sufficient constant call cap, best shrinking improvement below equality and efficient native implementation remain open. The [integer checks](../verification/verify_endpoint_coefficients.py) test ordered coefficients, cancellation and capacity. The [matrix checks](../verification/verify_endpoint_batches.py) test both sweeps, comparison and coherent reuse with synthetic unitary completions. The uniform estimates above are analytical.
+The [improvement below equality](endpoint-margin.md) at this call order is sharp for $`2^a\ge L`$. For $`2^a=o(L)`$ a gap remains. The leading constants, smallest sufficient constant call cap and efficient native implementation are open. The [integer checks](../verification/verify_endpoint_coefficients.py) test ordered coefficients, cancellation and capacity. The [matrix checks](../verification/verify_endpoint_batches.py) test both sweeps, comparison and coherent reuse with synthetic unitary completions. The uniform estimates above are analytical.
