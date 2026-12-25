@@ -20,7 +20,10 @@ The live compiler can still call the device. For a real reflection and fixed ste
 | How many calls are optimal below the threshold? | [Four ranges of initialized space](live-law.md) | An odd kernel and a rank bound match [short addresses and batched comparisons](live-construction.md) |
 | Can bounded calls reach the threshold with bounded initialization? | [No, every fixed pair of budgets leaves a gap](endpoint.md) | [Testing two inputs](endpoint.md#a-family-of-closely-spaced-directions) forces $`q2^a=\Omega_\beta(\log\log n)`$ at equality |
 | How much initialization suffices at equality? | [Bounded calls with $`O_\beta(\log\log n)`$ initialized helpers](endpoint-upper.md) | A [chain margin](chain-margin.md), transport across resolutions and control of leakage |
-| Can calls replace all initialization at equality? | [Borrowed circuit](borrowed-scaling.md) reaching even $`\beta^2/4`$ | $`O_\beta(\log^2 n)`$ calls and uniform estimates for ordered products |
+| Does the all-zero tree attain the threshold? | [Bounded calls with no initialization](endpoint-chain.md) | [Exact interpolation](endpoint-words.md) protects both critical directions |
+| How many calls suffice at equality with zero initialization? | [General signed trees](endpoint-rate.md) | $`O_\beta((\ln L)^2/\ln\ln L)`$ for $`L=\lceil\log_2(n+2)\rceil`$, using a [centered comparison](endpoint-comparison.md) |
+| How does the call cap depend on slack above threshold? | [Uniform in depth](endpoint-rate.md#uniform-slack-above-the-threshold) | $`\Theta_\beta(\log(1/\nu))`$ calls with no initialized helpers as the slack $`\nu`$ tends to zero |
+| Can a small borrowed register achieve $`\beta^2/4`$? | [Borrowed circuit](borrowed-scaling.md) | $`O_\beta(\log^2 n)`$ calls and $`\log_2\log_2(n+1)+O_\beta(1)`$ borrowed qubits |
 | How does disconnection change initialization? | [Initialization bounds](initialization.md#smaller-errors-and-disconnection) | Live helpers versus the builder’s query port |
 | Can the saving survive gate accounting? | [A sealed sign device](device.md) | Linear-cost reflection, compact processor and a finite root comparison |
 

@@ -23,9 +23,9 @@ At [equality](endpoint.md) the budgets obey $`q2^a=\Omega_\beta(\log\log n)`$. T
 | Constraint | Necessary at equality | Sufficient at equality |
 |---|---|---|
 | Bounded calls | $`\log_2\log_2\log_2 n-O_{\beta,q}(1)`$ initialized helpers | [Multiscale construction](endpoint-upper.md) with $`O_\beta(\log\log(n+2))`$ initialized helpers |
-| Zero initialized helpers | $`\Omega_\beta(\log\log n)`$ calls | [Borrowed comparisons](borrowed-scaling.md) with $`O_\beta(\log^2(n+1))`$ calls |
+| Zero initialized helpers | $`\Omega_\beta(\log\log n)`$ calls | [Geometric grouping and a centered comparison](endpoint-rate.md) with $`O_\beta((\ln L)^2/\ln\ln L)`$ calls for $`L=\lceil\log_2(n+2)\rceil`$ |
 
-The optimal rates at equality are open. The second construction uses only $`\log_2\log_2(n+1)+O_\beta(1)`$ borrowed qubits and achieves the smaller error $`\beta^2/4`$. Both are query results with unrestricted known gates.
+The optimal rates at equality are open for general signed trees. On the [all-zero old tree](endpoint-chain.md), zero initialization and bounded calls suffice. The [separate construction below threshold](borrowed-scaling.md) reaches $`\beta^2/4`$ with $`O_\beta(\log^2(n+1))`$ calls and only $`\log_2\log_2(n+1)+O_\beta(1)`$ borrowed qubits. All these query bounds allow unrestricted known gates.
 
 ## Live call budgets
 

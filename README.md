@@ -54,7 +54,13 @@ This holds for $`\beta^2\le\epsilon\le\beta/4`$ and sufficiently large $`n`$ dep
 | $`n/L\le A\le n`$ | $`\Theta_{\beta,\epsilon}(n/A)`$ |
 | $`A\ge n`$ | $`\Theta_{\beta,\epsilon}(1)`$ |
 
-**At the threshold itself**, the number of initialized helpers must [grow](science/endpoint.md) for bounded calls, yet [order $`\log\log n`$ helpers suffice](science/endpoint-upper.md). With zero initialized helpers the call count lies between $`\Omega_\beta(\log\log n)`$ and $`O_\beta(\log^2 n)`$. The [borrowed circuit](science/borrowed-scaling.md) even reaches error $`\beta^2/4`$. The optimal rates at equality remain open. These threshold results allow arbitrary known gates.
+**At the threshold itself**, the [all-zero old tree](science/endpoint-chain.md) needs only a bounded number of calls with zero initialized helpers. Changing incoming directions makes the worst case harder. With the same $`L`$ as above, the [lower bound](science/endpoint.md) and [construction](science/endpoint-rate.md) give
+
+```math
+c_\beta\ln L\le q_0(n)\le C_\beta\frac{(\ln L)^2}{\ln\ln L}.
+```
+
+If the call cap is fixed, initialization must [grow](science/endpoint.md), and [order $`\log\log n`$ helpers suffice](science/endpoint-upper.md). Both optimal rates at equality remain open. With [slack $`\nu`$ above threshold](science/endpoint-rate.md#uniform-slack-above-the-threshold) and no initialized helpers, the optimal call cap uniform over all depths is $`\Theta_\beta(\log(1/\nu))`$ as $`\nu`$ tends to zero. These results allow unrestricted known gates.
 
 ## Does a good score require a gradient step?
 

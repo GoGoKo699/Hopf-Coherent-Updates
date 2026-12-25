@@ -11,7 +11,7 @@ With zero initialized helpers, bounded calls can attain every fixed tolerance ab
 \frac{q(n)\,2^{a(n)}}{\log_2\log_2 n}\ge\frac{\ln 2}{\theta_\beta}.
 ```
 
-Every fixed pair of budgets leaves a [positive asymptotic gap](#consequences-for-resource-budgets), even with unlimited borrowed space. At step $`1/8`$ the coefficient is about **35.96**. For [uniform slack](#a-uniform-tolerance-above-the-threshold) the corresponding coefficient is half as large. The [bounded-call](endpoint-upper.md) and [zero-initialization](borrowed-scaling.md) constructions leave both optimal growth rates open.
+Every fixed pair of budgets leaves a [positive asymptotic gap](#consequences-for-resource-budgets), even with unlimited borrowed space. At step $`1/8`$ the coefficient is about **35.96**. For [uniform slack](#a-uniform-tolerance-above-the-threshold) the corresponding coefficient is half as large. With no initialized helpers the [uniform-slack construction](endpoint-rate.md#uniform-slack-above-the-threshold) matches the order. At equality the [bounded-call](endpoint-upper.md) and [zero-initialization](endpoint-rate.md) constructions leave both optimal growth rates open.
 
 **Idea.** The [middle-marker input](threshold.md#a-hard-input-with-a-middle-marker) on an all-zero tree reaches the threshold in the limit. We insert small known rotations. Each tilts the incoming direction for a long block of splits. We first space the tilts geometrically for a gap at every fixed budget, then [sample them more densely](#a-family-of-closely-spaced-directions) for the asymptotic constants. In the latter argument the circuit must gain enough overlap to compensate for the tilt. A [rank estimate](live-law.md#slide-a-window-over-rows-and-columns) bounds this gain. The loss in the first input's squared error bound is quadratic in the tilt. A second input, almost invisible to the same queries, produces an interference term large enough to cover that loss.
 
@@ -465,4 +465,4 @@ Indeed for $`qA\le10(\log_2 n)^2`$ set $`\delta=0`$ and $`N=n`$ in the [first-in
 
 ## What remains open
 
-At equality, zero initialization requires $`\Omega_\beta(\log\log n)`$ calls. A fixed positive call cap requires at least $`\log_2\log_2\log_2 n-O_{\beta,q}(1)`$ initialized helpers. See the [upper bounds](threshold.md#the-sharp-infimum) and [finite checks](../verification/verify_live_law.py). Attainment with fixed budgets on the [all-zero old tree alone](threshold.md#what-equality-would-force) remains a separate question.
+At equality, zero initialization requires $`\Omega_\beta(\log\log n)`$ calls. A fixed positive call cap requires at least $`\log_2\log_2\log_2 n-O_{\beta,q}(1)`$ initialized helpers. See the [upper bounds](threshold.md#the-sharp-infimum) and [finite checks](../verification/verify_live_law.py). On the [all-zero old tree alone](endpoint-chain.md#the-all-zero-tree), bounded calls attain equality without initialized helpers.

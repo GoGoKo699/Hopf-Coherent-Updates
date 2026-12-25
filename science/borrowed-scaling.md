@@ -4,7 +4,7 @@
 
 **A circuit with no initialized helpers.** For $`0\lt \beta\le1/8`$, live error $`\beta^2/4\lt \epsilon_*`$ is achievable on every old tree with $`O_\beta(\log^2(n+1))`$ controlled calls. Only $`\log_2\log_2(n+1)+O_\beta(1)`$ borrowed qubits are needed. All estimates use joint operator norm. Known gates are unrestricted.
 
-The [live model](threshold.md#the-sharp-infimum) allows controlled calls to the unknown real reflection, with a circuit fixed before the objective is chosen. The bound holds for the whole frame, including literal phase and return of arbitrary entangled work. The [matching lower bound](live-law.md) proves this call order optimal at $`\beta^2/4`$, even with unlimited borrowing. The [general construction](live-construction.md) handles every fixed positive error strictly below the threshold. At equality the lower bound is $`\Omega_\beta(\log\log n)`$.
+The [live model](threshold.md#the-sharp-infimum) allows controlled calls to the unknown real reflection, with a circuit fixed before the objective is chosen. The bound holds for the whole frame, including literal phase and return of arbitrary entangled work. The [matching lower bound](live-law.md) proves this call order optimal at $`\beta^2/4`$, even with unlimited borrowing. The [general construction](live-construction.md) handles every fixed positive error strictly below the threshold. At equality a [different construction](endpoint-rate.md) uses fewer calls. The lower bound there is $`\Omega_\beta(\log\log n)`$.
 
 The idea is to retain the first effect of order, the commutator. A borrowed register lets us compare marker positions in a sum. We also have to control what happens when the comparisons run one after another.
 
