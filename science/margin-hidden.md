@@ -6,6 +6,8 @@ A long alternating string can [reveal where to put a prefix mask](margin-predict
 
 Here is a different example with no prescribed bit pattern. Short transfers between adjacent depths make the centers large, with an independent choice of sign in each cluster. Their effect on the full array of prefix masses is much smaller. We give a limitation on a class of scalar gain estimates. It applies even if the best estimate in a prescribed list is chosen **after** seeing the response.
 
+**Resolution for these responses.** A [comparison using later bits of the marker](margin-lookahead.md) gives improvement at least $`c_\beta kJ`$ throughout the family below, even with four-wise independent suffixes. The masks in this note can read only the current prefix. A [different construction](margin-cosine.md) uses a rough prediction of the accumulated masses. The [test on distance bands](margin-radial.md) concerns arbitrary circuits.
+
 ## Which estimates are tested?
 
 Use the notation of [accumulating centers](margin-centers.md), with $`q=\lceil\ln L\rceil`$, $`J=q/L^2`$ and $`k=\lfloor q/(100\ln q)\rfloor`$. A mask assigns a fixed number $`a(d,c)\in[0,1]`$ to each prefix $`c`$ of length $`d`$. It can depend on every bit of that prefix. Define

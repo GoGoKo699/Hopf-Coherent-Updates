@@ -68,4 +68,4 @@ A sufficient condition for improvement at least $`cD_M`$ is $`D_M\ge c_0 J`$ and
 
 For instance predict the bit from two positions earlier, taking zero mask on the first two levels. The rule predicts correctly on constant or alternating strings except within two positions of a transition. When it is correct at $`h`$, the sibling is retained. Thus $`D_M\asymp D`$ on the displayed clusters, and $`U_M/D_M=O(g^2/a)`$ up to exponentially small terms since the centers outside the clusters are negligible. This handles even the shortest clusters and is independent of their orientation. Both constructions exploit properties of these examples. A general mass profile need have no such relation between its address and its phase motion.
 
-See [hidden signs](margin-hidden.md) for an explicit family that limits both kinds of estimates.
+See [hidden signs](margin-hidden.md) for a family limiting both kinds of estimates and [reading past the current prefix](margin-lookahead.md) for a circuit that succeeds there.
