@@ -2,7 +2,7 @@
 
 [Science guide](README.md) · [Initialization and call budgets](initialization.md) · [Chain estimate](chain.md) · [Borrowed comparisons](order.md)
 
-How accurately can a live circuit update the whole frame with a bounded number of objective calls and no initialized helpers? A long sequence of weak rotations makes order hard to detect. One stronger rotation in the middle increases the unavoidable error. Above that error, comparing selected pairs of markers suffices.
+How accurately can a live circuit update the whole frame with a bounded number of objective calls and no initialized helpers? A long sequence of weak rotations makes order hard to detect. One stronger rotation in the middle increases the unavoidable error. Above that error, comparing selected pairs of markers suffices. At equality, small rotations in the known tree let a second input expose a further error.
 
 ## The sharp infimum
 
@@ -24,11 +24,11 @@ For $`0\lt g\le\beta`$ set $`h=g^2/4`$ and $`F(z)=\pi/2+\arctan z`$. Define $`z(
 
 Write $`A(g)=2\arctan z(g)`$, $`d(z)=2z/\sqrt{1+z^2}`$ and $`A(0)=z(0)=0`$.
 
-**Theorem.** The infimum worst-case error over families with zero initialized helpers and a call cap independent of $`n`$ is $`\epsilon_*=d(z(\beta))`$.
+**Theorem.** The infimum worst-case error over families with zero initialized helpers and a call cap independent of $`n`$ is $`\epsilon_*=d(z(\beta))`$. No such family attains it.
 
 - For fixed $`0\lt\epsilon\lt\epsilon_*`$ and cap $`q`$, even arbitrary enabling projectors on the wires outside the port require $`a\ge\log_2 n-O_{\beta,\epsilon,q}(1)`$ in the worst case. The [compact circuit](gates.md) achieves $`a=\log_2 n+O_{\beta,\epsilon}(1)`$ with bounded calls.
 - For fixed $`\epsilon\gt\epsilon_*`$, zero initialized helpers suffice with $`O_{\beta,\epsilon}(1)`$ controlled calls. The cap can depend on the slack. This is a query result. The [explicit gate and call budgets](initialization.md#live-call-budgets) at $`1/64`$ use simpler circuits.
-- Whether a fixed cap suffices at **equality** with zero initialized helpers remains open. The [necessary conditions](#what-equality-would-force) below apply even along a sequence with $`\log_2 n-a\to\infty`$.
+- At [equality](endpoint.md), $`q2^a=\Omega_\beta(\log\log n)`$. Every fixed pair of budgets leaves a [positive asymptotic error gap](endpoint.md#consequences-for-resource-budgets). For a tolerance $`\epsilon_*+\nu`$ uniform in depth, $`q2^a=\Omega_\beta(\log(1/\nu))`$ as $`\nu\downarrow0`$.
 
 At $`\beta=1/8`$, the [scalar check](../verification/verify_threshold.py) gives $`\epsilon_*\approx0.004965727623836702`$. The maximizing $`b`$ is about $`0.00286696732235`$. The middle marker carries just $`b^2/h\approx0.00210419`$ of the squared response. The threshold concerns the live circuit. The [detached builder](initialization.md#the-builder-before-disconnection) has a different input and error test.
 
@@ -180,7 +180,9 @@ Choose $`w_0`$ first, then $`\delta`$, then the simulation errors within the fix
 
 ## What equality would force
 
-In the hard family above suppose a fixed-cap circuit $`C`$ has error at most $`\epsilon_n=\epsilon_*+o(1)`$ with $`L\to\infty`$. Let $`o_2(1)`$ denote a vector tending to zero in mean square over blocks and signs. Suppress reference identities and tensor the maximally entangled borrowed input onto all data vectors before applying $`J`$. Write $`V`$ for the final identity-query circuit and $`b_j=\operatorname{Re}\langle Jm_j,VJm_j\rangle`$.
+This section concerns the [all-zero old tree](#a-hard-input-with-a-middle-marker) alone. It applies even along sequences with $`\log_2 n-a\to\infty`$. The [worst-case nonattainment proof](endpoint.md) varies the known tree and uses two inputs together.
+
+For the all-zero tree suppose a fixed-cap circuit $`C`$ has error at most $`\epsilon_n=\epsilon_*+o(1)`$ with $`L\to\infty`$. Let $`o_2(1)`$ denote a vector tending to zero in mean square over blocks and signs. Suppress reference identities and tensor the maximally entangled borrowed input onto all data vectors before applying $`J`$. Write $`V`$ for the final identity-query circuit and $`b_j=\operatorname{Re}\langle Jm_j,VJm_j\rangle`$.
 
 The overlap calculation gave
 
@@ -217,4 +219,4 @@ CJq_-&=Jq_++o_2(1).
 
 By the [critical plane](chain.md#phase-and-critical-plane), $`q_\pm=(\pm t^T\operatorname{Re}u,\operatorname{Re}u)/\|\operatorname{Im}u\|`$. Apply $`H`$ and $`H^T`$ to the normalized real part of $`D^{-1}u`$. Its real and imaginary parts have equal norm and are orthogonal, as for any eigenvector of a real skew matrix at nonzero frequency.
 
-Subtract the common centered weak profile of $`q_\pm`$, which meets the dyadic bounds by the cosine formula. This leaves one prescribed input-output relation in the span of the root, the signed middle marker and the uniform signed weak vector. Only the root coefficient changes sign. The relation leaves the rest of this span unconstrained by this argument. Attainment remains open.
+Subtract the common centered weak profile of $`q_\pm`$, which meets the dyadic bounds by the cosine formula. This leaves one prescribed input-output relation in the span of the root, the signed middle marker and the uniform signed weak vector. Only the root coefficient changes sign. This relation leaves the rest of the span unconstrained. Whether bounded calls suffice at equality with zero initialization on this restricted tree remains open.

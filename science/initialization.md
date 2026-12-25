@@ -14,7 +14,9 @@ Take the [real one-step problem](model.md) at fixed $`0\lt\beta=2\eta\le1/8`$. U
 
 The implicit constants are absolute. The lower bound comes from many possible single-marker rotations. The upper bound groups their incoming vectors and uses the initialized space for batch labels. The [ordered signal](#an-ordered-signal-in-the-live-update) gives a finite obstruction at smaller errors.
 
-**Sharp live threshold.** With the call cap allowed to depend on the fixed step and error, the [infimum error without initialized helpers](threshold.md) is $`\epsilon_*(\beta)`$. It is approximately $`0.004965727624`$ at $`\beta=1/8`$. A stronger middle marker sharpens the ordered signal. [Comparing selected pairs](order.md) attains every strictly larger tolerance with zero initialization. Below the threshold, bounded calls require $`\log_2 n-O(1)`$ helpers. Attainment at equality is open.
+**Sharp live threshold.** With the call cap allowed to depend on the fixed step and error, the [infimum error without initialized helpers](threshold.md) is $`\epsilon_*(\beta)`$. It is approximately $`0.004965727624`$ at $`\beta=1/8`$. A stronger middle marker sharpens the ordered signal. [Comparing selected pairs](order.md) attains every strictly larger tolerance with zero initialization. Below the threshold, bounded calls require $`\log_2 n-O(1)`$ helpers.
+
+At [equality](endpoint.md) the budgets obey $`q2^a=\Omega_\beta(\log\log n)`$. Thus a fixed positive call cap requires at least $`\log_2\log_2\log_2 n-O_{\beta,q}(1)`$ helpers. The compact circuit gives $`\log_2 n+O_\beta(1)`$ helpers with bounded calls. The optimal growth at equality is open.
 
 ## Live call budgets
 
