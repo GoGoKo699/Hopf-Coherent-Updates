@@ -28,7 +28,9 @@ Write $`A(g)=2\arctan z(g)`$, $`d(z)=2z/\sqrt{1+z^2}`$ and $`A(0)=z(0)=0`$.
 
 - For fixed $`0\lt\epsilon\lt\epsilon_*`$ and cap $`q`$, even arbitrary enabling projectors on the wires outside the port require $`a\ge\log_2 n-O_{\beta,\epsilon,q}(1)`$ in the worst case. The [compact circuit](gates.md) achieves $`a=\log_2 n+O_{\beta,\epsilon}(1)`$ with bounded calls.
 - For fixed $`\epsilon\gt\epsilon_*`$, zero initialized helpers suffice with $`O_{\beta,\epsilon}(1)`$ controlled calls. The cap can depend on the slack. This is a query result. The [explicit gate and call budgets](initialization.md#live-call-budgets) at $`1/64`$ use simpler circuits.
-- At [equality](endpoint.md), $`q2^a=\Omega_\beta(\log\log n)`$. Every fixed pair of budgets leaves a [positive asymptotic error gap](endpoint.md#consequences-for-resource-budgets). For a tolerance $`\epsilon_*+\nu`$ uniform in depth, $`q2^a=\Omega_\beta(\log(1/\nu))`$ as $`\nu\downarrow0`$.
+- At [equality](endpoint.md), the lower limit of $`q2^a/\log_2\log_2 n`$ is at least $`(\ln 2)/(6\beta^2)`$. [Bounded calls](endpoint-upper.md) suffice with $`O_\beta(\log\log(n+2))`$ initialized helpers. With [only borrowed work](borrowed-scaling.md), $`O_\beta(\log^2(n+1))`$ calls suffice even for error $`\beta^2/4`$.
+
+Every fixed pair of budgets leaves a [positive asymptotic error gap](endpoint.md#consequences-for-resource-budgets). For a [tolerance $`\epsilon_*+\nu`$ uniform in depth](endpoint.md#a-uniform-tolerance-above-the-threshold), the lower limit of $`q2^a/\log_2(1/\nu)`$ is at least $`(\ln 2)/(3\beta^2)`$ as $`\nu\downarrow0`$. The [two resource gaps](initialization.md) remain open.
 
 At $`\beta=1/8`$, the [scalar check](../verification/verify_threshold.py) gives $`\epsilon_*\approx0.004965727623836702`$. The maximizing $`b`$ is about $`0.00286696732235`$. The middle marker carries just $`b^2/h\approx0.00210419`$ of the squared response. The threshold concerns the live circuit. The [detached builder](initialization.md#the-builder-before-disconnection) has a different input and error test.
 
