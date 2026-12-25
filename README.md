@@ -54,13 +54,20 @@ This holds for $`\beta^2\le\epsilon\le\beta/4`$ and sufficiently large $`n`$ dep
 | $`n/L\le A\le n`$ | $`\Theta_{\beta,\epsilon}(n/A)`$ |
 | $`A\ge n`$ | $`\Theta_{\beta,\epsilon}(1)`$ |
 
-**At the threshold itself**, the [all-zero old tree](science/endpoint-chain.md) needs only a bounded number of calls with zero initialized helpers. Changing incoming directions makes the worst case harder. With the same $`L`$ as above, the [lower bound](science/endpoint.md) and [construction](science/endpoint-rate.md) give
+**At the threshold itself**, the optimal worst-case call count with zero initialized helpers is [order $`\log\log n`$](science/endpoint-rate.md). The [lower bound](science/endpoint.md) uses changing incoming directions. On the [all-zero old tree](science/endpoint-chain.md#the-all-zero-tree) bounded calls suffice.
+
+For $`L=\lceil\log_2(n+2)\rceil`$ sufficiently large, a [comparison of binary prefixes](science/endpoint-prefix.md) gives the stronger guarantee
 
 ```math
-c_\beta\ln L\le q_0(n)\le C_\beta\frac{(\ln L)^2}{\ln\ln L}.
+\begin{aligned}
+q&=O_\beta(\log\log n),\\
+\epsilon&\le\epsilon_*(\beta)-c_\beta/L^3 .
+\end{aligned}
 ```
 
-If the call cap is fixed, initialization must [grow](science/endpoint.md), and [order $`\log\log n`$ helpers suffice](science/endpoint-upper.md). Both optimal rates at equality remain open. With [slack $`\nu`$ above threshold](science/endpoint-rate.md#uniform-slack-above-the-threshold) and no initialized helpers, the optimal call cap uniform over all depths is $`\Theta_\beta(\log(1/\nu))`$ as $`\nu`$ tends to zero. These results allow unrestricted known gates.
+This improvement shrinks with depth. The bound allows arbitrary known gates and finite borrowed space. If the call cap is fixed at equality, the optimal initialization count remains open. The [lower bound](science/endpoint.md#what-remains-open) is $`\log_2\log_2\log_2 n-O_{\beta,q}(1)`$ helpers and [order $`\log\log n`$ helpers suffice](science/endpoint-upper.md).
+
+For [slack $`\nu`$ above threshold](science/endpoint-rate.md#uniform-slack-above-the-threshold) and no initialized helpers, the optimal call cap uniform over all depths is $`\Theta_\beta(\log(1/\nu))`$ as $`\nu`$ tends to zero.
 
 ## Does a good score require a gradient step?
 

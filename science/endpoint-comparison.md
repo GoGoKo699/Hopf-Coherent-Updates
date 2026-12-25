@@ -2,7 +2,7 @@
 
 [Calls at equality](endpoint-rate.md) · [Column construction](endpoint-words.md) · [Finite checks](../verification/verify_endpoint_comparison.py)
 
-The [variable cutoff](endpoint-rate.md#variable-geometric-cutoff) leaves a small error to pay on two critical directions. This circuit obtains the missing margin on both at once. It is applied once to the whole high path. It uses only borrowed work, including a finite occupation space that can start in any state.
+This alternative comparison acts directly on the markers, using a finite occupation space that can start in any state. Its projected gain is of order at least $`1/L`$ before the small rotation. The [optimal call law](endpoint-rate.md) instead uses the [root and a linear prefix moment](endpoint-prefix.md) to keep the normalization proportional to $`L`$.
 
 ## A centered comparison
 
@@ -259,7 +259,7 @@ Its top-right block equals
 
 Indeed the block index changes exactly once. Each factor is a sum of three compressed maps with known input and output labels. In the selected column route the specified component through its expression and send the result to its output label. The projection here is a block of a larger unitary. All other components go to distinct labels. Use equal amplitude splitting and joining, attenuating the off-diagonal term by the known $`c_j`$. Each step costs a bounded number of calls, even counting the two copies of $`X'`$ separately. The chosen input label and final compression specify a column of a unitary, with no assumption about the actual state of either label.
 
-Append the interior projections and use the permutations above. With the divisor $`d!`$ in (6), the total normalization still fits $`\exp(O_\beta(d\ln L))`$. Before the permutations the normalization is $`3^{d+1}2^d\alpha_X^d\alpha_Y/d!`$. Only one factor $`\alpha_Y`$ occurs. The same holds for any fixed number of sums or products of these moments, with $`O_\beta(d)`$ total calls. The direct quadratic construction also gives the same final asymptotic bound for the tree.
+Append the interior projections and use the permutations above. With the divisor $`d!`$ in (6), the total normalization still fits $`\exp(O_\beta(d\ln L))`$. Before the permutations the normalization is $`3^{d+1}2^d\alpha_X^d\alpha_Y/d!`$. Only one factor $`\alpha_Y`$ occurs. The same holds for any fixed number of sums or products of these moments, with $`O_\beta(d)`$ total calls. The direct quadratic construction has the same normalization bound.
 
 ## Pay for the comparison once
 
@@ -279,4 +279,4 @@ Use fixed accuracy in all underlying query rotations. Replacing each full column
 2\|W_1-W_0\|\,\|R-I\|=O_\beta(d\theta(1-m_H)).
 ```
 
-This is $`o(1)`$ uniformly and $`o(K)`$ when a high bin has mass $`m`$ and $`K\ge1-m`$, since $`m_H\ge m`$. In particular the unitaries obtained after substitution do not need to fix the spare label exactly. The commutator remainder is $`o(t/L)`$, and the ideal separate block has zero compression in the critical test. The [final estimate](endpoint-rate.md#closing-the-gap-left-by-the-cutoff) absorbs the substitution error separately.
+This is $`o(1)`$ uniformly and $`o(K)`$ when a high bin has mass $`m`$ and $`K\ge1-m`$, since $`m_H\ge m`$. In particular the unitaries obtained after substitution do not need to fix the spare label exactly. The commutator remainder is $`o(t/L)`$, and the ideal separate block has zero compression in the critical test. To use this alternative with the [variable cutoff](endpoint-rate.md#variable-geometric-cutoff), take $`\lambda=t^2`$. In concentration the high-path list differs from its padded dominant bin by $`O(\sqrt K)`$ in norm. The ideal unnormalized comparison is uniformly Lipschitz there. The squared weights change by $`O(\sqrt K)`$ in absolute sum, the scaled feature inner products are bounded, and the truncated exponentials have uniformly bounded derivatives on the fixed phase interval. The endpoint factors have bounded tags. Thus testing on the two critical outputs costs $`O(t\sqrt{K+E+\lambda})`$ for all replacements, using the [endpoint actions](endpoint-rate.md#keep-the-complementary-gap). This spends a small fraction of the old margin plus $`O(t^2)`$. The off-diagonal blocks also cost $`O(t^2)`$ by square completion. For $`K\le L^{-3}`$ the gain $`ct/L`$ covers these costs. For larger $`K`$ the full change is $`o(K)`$. This route costs $`O_\beta(d\ln L)`$ calls including the mesh. It is independent of the prefix proof.
