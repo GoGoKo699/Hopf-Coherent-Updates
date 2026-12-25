@@ -1,6 +1,6 @@
 # Minimum initialization at the live threshold
 
-[Sharp threshold](threshold.md) · [Necessary resources](endpoint.md) · [Zero initialized helpers](endpoint-rate.md) · [Feature and return checks](../verification/verify_endpoint_features.py) · [Drift checks](../verification/verify_endpoint_drift.py)
+[Sharp threshold](threshold.md) · [Full tradeoff](endpoint-tradeoff.md) · [Necessary resources](endpoint.md) · [Zero initialized helpers](endpoint-rate.md) · [Feature and return checks](../verification/verify_endpoint_features.py) · [Drift checks](../verification/verify_endpoint_drift.py)
 
 **Theorem.** Fix $`0\lt \beta\le1/8`$ in the [real live update](threshold.md#the-sharp-infimum). Let $`a_q(n)`$ be the least number of initialized helper qubits beyond the input needed to reach joint error at most $`\epsilon_*(\beta)`$ on every signed tree of depth $`n`$, with at most $`q`$ objective calls. Allow arbitrary known gates and finite borrowed space. A circuit can depend on the tree and must work for every real reflection. Set $`a_q(n)=+\infty`$ if the cap is infeasible.
 

@@ -1,6 +1,6 @@
 # Calls at the exact threshold without initialized helpers
 
-[Sharp threshold](threshold.md) · [Lower bound](endpoint.md) · [One common anchor](endpoint-chain.md) · [Finite checks](../verification/verify_endpoint_transport.py)
+[Sharp threshold](threshold.md) · [Full tradeoff](endpoint-tradeoff.md) · [Lower bound](endpoint.md) · [One common anchor](endpoint-chain.md) · [Finite checks](../verification/verify_endpoint_transport.py)
 
 **Theorem.** Fix $`0\lt \beta\le1/8`$ in the [ordinary real live update](threshold.md#the-sharp-infimum). Let $`q_0(n)`$ be the minimum worst-case call count for joint operator error at most $`\epsilon_*(\beta)`$ on every signed old tree of depth $`n`$, with zero initialized helpers. Put $`L=\lceil\log_2(n+2)\rceil`$. For all sufficiently large $`n`$,
 
