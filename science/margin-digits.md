@@ -2,6 +2,8 @@
 
 [Earlier zero-helper bound](margin-zero.md) · [Starting estimates](margin-small.md#starting-estimates) · [Improvement upper bound](endpoint-margin.md#how-far-below-the-threshold-can-a-circuit-go) · [Finite checks](../verification/verify_endpoint_margin.py)
 
+The [stratified construction](margin-strata.md) improves the guarantee at zero initialization using the two estimates below.
+
 **Theorem.** Fix $`0\lt\beta\le1/8`$, $`L=\lceil\log_2(n+2)\rceil`$ and $`q=\lceil\ln L\rceil`$. With zero initialized helpers and $`O_\beta(q)`$ objective calls the worst-case joint error in the [ordinary real live model](threshold.md#the-sharp-infimum) is at most
 
 ```math

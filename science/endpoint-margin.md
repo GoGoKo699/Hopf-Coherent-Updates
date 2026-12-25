@@ -1,6 +1,6 @@
 # How much can the optimal call order improve on equality?
 
-[Full tradeoff at equality](endpoint-tradeoff.md) · [Necessary bounds](#how-far-below-the-threshold-can-a-circuit-go) · [Zero helpers](margin-digits.md) · [Few helpers](margin-small.md) · [Combined bound](#group-several-depths-in-each-branch) · [Larger registers](margin-levels.md) · [Checks](../verification/verify_endpoint_margin.py)
+[Full tradeoff at equality](endpoint-tradeoff.md) · [Necessary bounds](#how-far-below-the-threshold-can-a-circuit-go) · [Zero helpers](margin-strata.md) · [Few helpers](margin-small.md) · [Combined bound](#group-several-depths-in-each-branch) · [Larger registers](margin-levels.md) · [Checks](../verification/verify_endpoint_margin.py)
 
 **Result.** The improvement is sharp when the initialized dimension is at least a fixed positive multiple of the logarithm of the depth. At smaller dimensions the bounds leave a gap, including at zero initialization.
 
@@ -16,7 +16,7 @@ The [optimal order at equality](endpoint-tradeoff.md) is $`Q`$. To specify the o
 
 | Initialized dimension | Achievable improvement | Upper bound on improvement |
 |---|---|---|
-| $`A=1`$ | $`(\ln L)^4/(L^3\ln\ln L)`$ | $`(\ln L)/L^2`$ |
+| $`A=1`$ | $`(\ln L)^{21/5}/L^3`$ | $`(\ln L)/L^2`$ |
 | $`1\lt A\le\ln L`$ | $`(\ln L)^4/(A L^3\ln\ln L)`$ | $`(\ln L)/L^2`$ |
 | $`\ln L\lt A\lt L`$ | $`\min\{1/L^2, (A^2/L^3)(\ln L/\ln A)\}`$ | $`A/L^2`$ |
 | $`L\le A\le n/L`$ | $`1/L`$ | $`1/L`$ |
@@ -29,10 +29,10 @@ The sharp $`1/L`$ rate extends to $`A\ge cL`$ for any fixed $`c\gt0`$, up to $`n
 
 - [The obstruction](#use-the-circuit-displacement-as-a-test) applies already on the zero tree. Testing the adjoint expansion against the circuit's own displacement controls its squared size directly. A second estimate separates the part of the input that can reach the root.
 - [With few helpers](margin-small.md), a phase on the root keeps the substitution error under control through repeated corrections. A second comparison uses the first bit at which a marker differs from the exceptional one.
-- [With zero helpers](margin-digits.md), a borrowed label carries several scattered depths. Using a weighted code for their bits and mixing the labels in different bases improves the [one-depth bound](margin-zero.md) by a factor of order $`\ln L/\ln\ln L`$. A separate circuit matches the upper bound when a fixed amount of mass remains after dropping the $`\lceil L/\lceil\ln L\rceil\rceil`$ largest first-difference levels. This includes the entire upper-bound family. [Interval](margin-blocks.md), [center](margin-centers.md) and [address](margin-predict.md) tests treat other families. The [transfer test](margin-tilt.md) gives a necessary condition at equality. The [hidden signs example](margin-hidden.md) limits specific lower estimates. [Reading beyond a prefix](margin-lookahead.md) attains at least $`c_\beta kJ`$ on that family, with $`J=(\ln L)/L^2`$ and $`k\asymp(\ln L)/\ln\ln L`$. [Predicting the real component](margin-cosine.md) handles [opposite transfers on distance bands](margin-radial.md).
+- [With zero helpers](margin-strata.md), one label samples many depth intervals. A simultaneous sine calculation and comparisons between sampled centers control the error on that label. The [earlier construction](margin-digits.md) using a weighted code for their bits and mixing the labels in different bases improves the [one-depth bound](margin-zero.md) by a factor of order $`\ln L/\ln\ln L`$. A separate circuit matches the upper bound when a fixed amount of mass remains after dropping the $`\lceil L/\lceil\ln L\rceil\rceil`$ largest first-difference levels. This includes the entire upper-bound family. [Interval](margin-blocks.md), [center](margin-centers.md) and [address](margin-predict.md) tests treat other families. The [transfer test](margin-tilt.md) gives a necessary condition at equality. The [hidden signs example](margin-hidden.md) limits specific lower estimates. [Reading beyond a prefix](margin-lookahead.md) attains at least $`c_\beta kJ`$ on that family, with $`J=(\ln L)/L^2`$ and $`k\asymp(\ln L)/\ln\ln L`$. [Predicting the real component](margin-cosine.md) handles [opposite transfers on distance bands](margin-radial.md).
 - [With a label for the level](margin-levels.md), the circuit cancels the prefix containing the exceptional marker separately at each depth. The gain includes a term linear in all other marker masses. [Short addresses](margin-levels.md#a-short-address-for-a-larger-improvement) give the final regime.
 
-**Remaining question.** Can the upper bounds on improvement be attained when $`A=o(L)`$? At zero initialization the remaining ratio is $`L\ln\ln L/(\ln L)^3`$. At bounded calls and $`A`$ of order $`\ln L`$ the ratio is $`L\ln\ln L/(\ln L)^2`$. Neither a matching construction nor a stronger obstruction is proved here. These are query results. No efficient native implementation or leading constant is claimed.
+**Remaining question.** Can the upper bounds on improvement be attained when $`A=o(L)`$? At zero initialization the remaining ratio is $`L/(\ln L)^{16/5}`$. At bounded calls and $`A`$ of order $`\ln L`$ the ratio is $`L\ln\ln L/(\ln L)^2`$. Neither a matching construction nor a stronger obstruction is proved here. These are query results. No efficient native implementation or leading constant is claimed.
 
 ## Combining the two constructions below logarithmic dimension
 
@@ -42,7 +42,7 @@ For $`1\le A\le L`$ put $`R=QA`$. Using the [borrowed level comparison](margin-z
 \boxed{c_\beta\min\{L^{-2},\,Q R^2/L^3\}.}
 ```
 
-At $`A=1`$ this recovers the one-depth result. The [grouped version](#group-several-depths-in-each-branch) gives the table above. At $`A`$ of order $`\ln L`$ it gives order at least $`(\ln L)^2/L^3`$ with bounded calls. It is important to average squared errors on the same input before taking a worst case.
+At $`A=1`$ this recovers the one-depth result. The [grouped version](#group-several-depths-in-each-branch) gives the small-helper rows, with the [stronger stratified estimate](margin-strata.md) used at zero initialization. At $`A`$ of order $`\ln L`$ it gives order at least $`(\ln L)^2/L^3`$ with bounded calls. It is important to average squared errors on the same input before taking a worst case.
 
 ### Share the calls
 
