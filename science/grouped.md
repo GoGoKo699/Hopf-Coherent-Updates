@@ -10,7 +10,7 @@
 
 The constants are absolute for sufficiently large $`n`$ depending only on $`\beta,\epsilon`$. A single-wire controlled reflection suffices for the upper bound. The lower bound even allows arbitrary enabling projectors. At fixed step and tolerance the construction has the [same counts, borrowed width and T-depth](gates.md#one-use-at-fixed-accuracy) as the other live circuits. The gate constants can depend on step and tolerance.
 
-A factor of two in side dimension lets a query serve twice as many groups of rotations, up to constant factors and the constant-call floor. This statement does not extend to arbitrarily high accuracy. Below the [sharp live threshold](threshold.md), bounded calls instead require at least $`\log_2 n-O(1)`$ initialized helpers. See [explicit call budgets](#explicit-call-budgets) for the point $`\beta=1/8,\epsilon=1/64`$.
+A factor of two in side dimension lets a query serve twice as many groups of rotations, up to constant factors and the constant-call floor. This statement does not extend to arbitrarily high accuracy. Below the [sharp live threshold](threshold.md), bounded calls require at least $`\log_2 n-O(1)`$ initialized helpers. The [optimal rates there](live-law.md) include an interval where extra initialization leaves the call order unchanged. See [explicit call budgets](#explicit-call-budgets) for the point $`\beta=1/8,\epsilon=1/64`$.
 
 ## Why fewer calls fail
 

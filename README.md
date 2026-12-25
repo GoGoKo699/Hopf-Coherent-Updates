@@ -43,9 +43,18 @@ q_a=\Theta\!\left(\max\{1,(\beta/\epsilon)^2/2^a\}\right).
 
 This holds for $`\beta^2\le\epsilon\le\beta/4`$ and sufficiently large $`n`$ depending on the step and tolerance. For $`a\ge3`$, each additional helper doubles the batch capacity until a single batch suffices. At $`\beta=1/8`$ and error $`1/64`$, even [zero initialized helpers](science/initialization.md#live-call-budgets) suffice at a higher call budget. The circuit still borrows workspace.
 
-**How far can zero initialization go?** The [sharp error threshold](science/threshold.md) for bounded calls is $`\epsilon_*(\beta)=\beta^2/\pi-\beta^4/\pi^3+O(\beta^6)`$, about **0.004965727624** at $`\beta=1/8`$. Above it, no helper needs initialization. Below it by any fixed amount, bounded calls require $`\log_2 n-O(1)`$ initialized helpers in the worst case.
+**How far can zero initialization go?** The [sharp error threshold](science/threshold.md) for bounded calls is $`\epsilon_*(\beta)=\beta^2/\pi-\beta^4/\pi^3+O(\beta^6)`$, about **0.004965727624** at $`\beta=1/8`$. Above it, no helper needs initialization. Below it, the cost depends on both depth and initialized space.
 
-**At the threshold itself**, the number of initialized helpers must [grow](science/endpoint.md) for bounded calls, yet [order $`\log\log n`$ helpers suffice](science/endpoint-upper.md). With zero initialized helpers the call count lies between $`\Omega_\beta(\log\log n)`$ and $`O_\beta(\log^2 n)`$. The [borrowed circuit](science/borrowed-scaling.md) even reaches error $`\beta^2/4`$. These bounds allow arbitrary known gates. The optimal growth rates remain open.
+**For every fixed positive tolerance strictly below the threshold**, the [optimal call count](science/live-law.md) with zero initialized helpers is **order $`\log^2 n`$**. Write $`L=\log_2(n+2)`$ and $`A=2^a`$. The [matching circuits](science/live-construction.md) need only $`\log_2 L+O_{\beta,\epsilon}(1)`$ borrowed qubits.
+
+| Initialized side dimension | Worst-case calls |
+|---|---|
+| $`1\le A\le L`$ | $`\Theta_{\beta,\epsilon}(L^2/A)`$ |
+| $`L\le A\le n/L`$ | $`\Theta_{\beta,\epsilon}(L)`$ |
+| $`n/L\le A\le n`$ | $`\Theta_{\beta,\epsilon}(n/A)`$ |
+| $`A\ge n`$ | $`\Theta_{\beta,\epsilon}(1)`$ |
+
+**At the threshold itself**, the number of initialized helpers must [grow](science/endpoint.md) for bounded calls, yet [order $`\log\log n`$ helpers suffice](science/endpoint-upper.md). With zero initialized helpers the call count lies between $`\Omega_\beta(\log\log n)`$ and $`O_\beta(\log^2 n)`$. The [borrowed circuit](science/borrowed-scaling.md) even reaches error $`\beta^2/4`$. The optimal rates at equality remain open. These threshold results allow arbitrary known gates.
 
 ## Does a good score require a gradient step?
 

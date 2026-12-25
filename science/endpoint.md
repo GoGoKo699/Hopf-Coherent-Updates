@@ -4,16 +4,16 @@
 
 With zero initialized helpers, bounded calls can attain every fixed tolerance above the [infimum](threshold.md#the-sharp-infimum). **They cannot attain the infimum itself.** The same holds for any fixed number of initialized helpers.
 
-**Theorem.** Fix $`0\lt\beta\le1/8`$ in the [real ordinary update](model.md#the-update). Let $`q`$ cap objective calls and let $`a`$ count initialized helpers beyond the input. To reach $`\epsilon_* = d(z(\beta))`$ on every old tree of depth $`n`$, any family must satisfy
+**Theorem.** Fix $`0\lt\beta\le1/8`$ in the [real ordinary update](model.md#the-update). Let $`q`$ cap objective calls and let $`a`$ count initialized helpers beyond the input. Put $`\theta_\beta=\pi\tan(\pi\beta^2/8)`$. To reach $`\epsilon_* = d(z(\beta))`$ on every old tree of depth $`n`$, any family must satisfy
 
 ```math
 \liminf_{n\to\infty}
-\frac{q(n)\,2^{a(n)}}{\log_2\log_2 n}\ge\frac{\ln 2}{6\beta^2}.
+\frac{q(n)\,2^{a(n)}}{\log_2\log_2 n}\ge\frac{\ln 2}{\theta_\beta}.
 ```
 
-Every fixed pair of budgets leaves a [positive asymptotic gap](#consequences-for-resource-budgets), even with unlimited borrowed space. At step $`1/8`$ the lower-limit constant exceeds 7.39. The [bounded-call](endpoint-upper.md) and [zero-initialization](borrowed-scaling.md) constructions leave both optimal growth rates open.
+Every fixed pair of budgets leaves a [positive asymptotic gap](#consequences-for-resource-budgets), even with unlimited borrowed space. At step $`1/8`$ the coefficient is about **35.96**. For [uniform slack](#a-uniform-tolerance-above-the-threshold) the corresponding coefficient is half as large. The [bounded-call](endpoint-upper.md) and [zero-initialization](borrowed-scaling.md) constructions leave both optimal growth rates open.
 
-**Idea.** The [middle-marker input](threshold.md#a-hard-input-with-a-middle-marker) on an all-zero tree reaches the threshold in the limit. We insert small known rotations. Each tilts the incoming direction for a long block of splits. We first space the tilts geometrically for a gap at every fixed budget, then [sample them more densely](#a-family-of-closely-spaced-directions) for the asymptotic constants. The loss in the first input's squared error bound is quadratic in the tilt. A second input, almost invisible to the same queries, produces an interference term large enough to cover that loss.
+**Idea.** The [middle-marker input](threshold.md#a-hard-input-with-a-middle-marker) on an all-zero tree reaches the threshold in the limit. We insert small known rotations. Each tilts the incoming direction for a long block of splits. We first space the tilts geometrically for a gap at every fixed budget, then [sample them more densely](#a-family-of-closely-spaced-directions) for the asymptotic constants. In the latter argument the circuit must gain enough overlap to compensate for the tilt. A [rank estimate](live-law.md#slide-a-window-over-rows-and-columns) bounds this gain. The loss in the first input's squared error bound is quadratic in the tilt. A second input, almost invisible to the same queries, produces an interference term large enough to cover that loss.
 
 ## One tree with many incoming directions
 
@@ -264,7 +264,7 @@ Errors above $`0.01`$ satisfy the bound trivially. Thus even $`\epsilon_*+o(1)`$
 
 ## A family of closely spaced directions
 
-Now suppose the error is at most $`\epsilon_*`$ on every old tree of depth $`n`$. Zero calls fail already on the all-zero tree, since opposite responses on one path marker give targets separated by $`2\sin\beta\gt 2\epsilon_*`$. Write $`r=q2^a+1`$. The fixed-budget gap forces $`r\to\infty`$ since $`q\ge1`$. It suffices to consider subsequences with $`r=O_\beta(\log\log n)`$. Set $`K=r^2`$, $`d_0=1.5\beta^2`$, $`\theta=d_0/r`$ and
+Now let the error be at most $`\epsilon_*+\nu`$ on every old tree of depth $`n`$. Use $`\nu=0`$ for equality. For the uniform-slack result, the budgets depend on $`\nu`$ and we take $`n`$ as large as needed. Write $`A=2^a`$ at the chosen budget. Zero calls fail already on the all-zero tree, since opposite responses on one path marker give targets separated by $`2\sin\beta\gt 2(\epsilon_*+\nu)`$ for small $`\nu`$. Write $`r=qA+1`$. The fixed-budget gap forces $`r\to\infty`$ as $`n\to\infty`$ at equality or $`\nu\downarrow0`$ with uniform budgets, since $`q\ge1`$. At equality it suffices to consider subsequences with $`r=O_\beta(\log\log n)`$. Set $`K=r^2`$, fix $`d_0\gt\theta_\beta`$, take $`\theta=d_0/r`$ and
 
 ```math
 \begin{aligned}
@@ -274,29 +274,29 @@ A_k&=(1+s_k^2)^{-1/2},\\
 \end{aligned}
 ```
 
-Use these old sines before the same $`K`$ blocks of $`2^{m+1}`$ zero angles, taking $`m`$ maximal with $`K(1+2^{m+1})\le n`$. Since $`\sqrt{1-\delta_k^2}=A_k/A_{k-1}`$, the incoming amplitude is $`A_k`$. Write $`D_k=A_ks_k`$. The pulled-back anchor is $`u_k=A_kx-D_k d_k`$, where
+Use these old sines on the leftmost path, each followed by a block of $`N=\lfloor n/K\rfloor-1`$ zero angles. Set all other angles to zero. Since $`\sqrt{1-\delta_k^2}=A_k/A_{k-1}`$, the incoming amplitude is $`A_k`$. Write $`D_k=A_ks_k`$. The pulled-back anchor is $`u_k=A_kx-D_k d_k`$, where
 
 ```math
 \begin{aligned}
 d_k&=s_k^{-1}\sum_{j\le k}\sqrt{s_j^2-s_{j-1}^2}\,w_j, \\
- G_{ij}&=\langle d_i,d_j\rangle=e^{-\theta|i-j|}.
+ \Gamma_{ij}&=\langle d_i,d_j\rangle=e^{-\theta|i-j|}.
 \end{aligned}
 ```
 
-Here $`w_j`$ are the old rotation markers. The inner product for $`i\le j`$ telescopes to $`s_i/s_j`$, so this Gram matrix is exact. Let $`\Pi`$ be the common kernel projection for the identity prefixes and final root output. For $`p_k=\|\Pi d_k\|^2`$ in normalized Hilbert–Schmidt norm, its codimension bound $`rB`$ gives
+Here $`w_j`$ are the old rotation markers. The inner product for $`i\le j`$ telescopes to $`s_i/s_j`$, so this Gram matrix is exact. Let $`\Pi'`$ be **any** orthogonal projector of codimension at most $`rB`$ on $`\operatorname{span}\{w_1,\ldots,w_K\}\otimes\mathbb C^B`$. Call this the old marker space. It excludes all markers inside the blocks. For $`p_k=\|\Pi' d_k\|^2`$ in normalized Hilbert–Schmidt norm, its codimension bound $`rB`$ gives
 
 ```math
-\frac1K\sum_k p_k\ \ge\ \frac1K\sum_{j\gt r}\lambda_j(G).
+\frac1K\sum_k p_k\ \ge\ \frac1K\sum_{j\gt r}\lambda_j(\Gamma).
 ```
 
 Projecting out $`rB`$ directions removes at most the sum of the largest $`rB`$ eigenvalues, by expanding the trace in an eigenbasis. Each descending Gram eigenvalue occurs $`B`$ times in $`(\sum_k d_k d_k^T)\otimes I_B`$.
 
 ## How much survives the projection?
 
-By multiplication, $`G^{-1}`$ is tridiagonal with off-diagonal $`-1/(2\sinh\theta)`$, diagonal $`\coth\theta`$ and endpoint diagonals $`1/(1-e^{-2\theta})`$. Raising the endpoints to $`\coth\theta`$ gives a matrix with sine eigenvectors. This increases the inverse in positive order. Inverting gives
+By multiplication, $`\Gamma^{-1}`$ is tridiagonal with off-diagonal $`-1/(2\sinh\theta)`$, diagonal $`\coth\theta`$ and endpoint diagonals $`1/(1-e^{-2\theta})`$. Raising the endpoints to $`\coth\theta`$ gives a matrix with sine eigenvectors. This increases the inverse in positive order. Inverting gives
 
 ```math
-\lambda_j(G)\ge\frac{\sinh\theta}{\cosh\theta-\cos(\pi j/(K+1))}.
+\lambda_j(\Gamma)\ge\frac{\sinh\theta}{\cosh\theta-\cos(\pi j/(K+1))}.
 ```
 
 Sum first over $`r\lt j\le Tr`$ for fixed $`T\gt 1`$. After division by $`K`$ the bound is a Riemann sum in $`j/r`$ by uniform Taylor expansion. Letting $`T\to\infty`$ gives
@@ -305,61 +305,164 @@ Sum first over $`r\lt j\le Tr`$ for fixed $`T\gt 1`$. After division by $`K`$ th
 \begin{aligned}
 \liminf_{r\to\infty}K^{-1}\sum_k p_k\\
 {}\ge\int_1^\infty\frac{2d_0\,dt}{d_0^2+\pi^2t^2} \\
-{}=\frac2\pi\arctan(d_0/\pi)\gt .303\beta^2 .
+{}=\frac2\pi\arctan(d_0/\pi)\gt h=\beta^2/4 .
 \end{aligned}
 ```
 
-The limit is along the chosen subsequence. The last strict inequality uses $`\arctan x\ge x-x^3/3`$ and $`d_0\le 3/128`$.
+The last inequality is precisely the choice $`d_0\gt\theta_\beta`$. The projector can depend on the circuit. In particular, it need not be the common kernel projector itself.
 
-## The projected second input
+## Project after accounting for the baseline circuit
 
-Pick $`k`$ with $`p=p_k\gt .303\beta^2`$ and put $`D=D_k`$, $`u=u_k`$, $`Z=\Pi d_k/\sqrt p`$. Then $`\|Z\|=1`$, $`\operatorname{Re}\langle u,Z\rangle=-D\sqrt p`$ and $`\|(\langle u|\otimes I_B)Z\|\le D`$. For $`V_tJZ`$ the root projection vanishes, and the expected squared projection on $`v`$ is at most $`1/L`$ by $`\|\mathbb E vv^T\|_{\rm op}\le1/L`$. This uses only the normalized norm of $`Z`$, so the rescaling by $`1/\sqrt p`$ costs nothing. The output kernel gives $`|\langle Ju,L_0Z\rangle|\le D\epsilon_*`$ for $`L_0=VJ-J`$ by the identity objective.
+Use the notation of the [call law](live-law.md#averaging-the-baseline). Write $`V`$ for the identity-query circuit, $`V_t`$ for its prefix and $`E_x`$ for the side-space embedding at the query root. Map norms divide the Frobenius norm by $`\sqrt B`$, with operator norms marked explicitly.
 
-Use the [same random dyadic block](#why-both-inputs-evade-the-queries) and signed middle-marker test $`P`$ at $`g=\beta A_k`$. Here $`m\sim\log_2 n`$, $`L=\lfloor m/2\rfloor`$, $`a\le m/2`$ eventually and $`M\ge2^{m/2}`$. All profile and finite phase bounds are uniform since $`D\le1/r`$ and $`g\to\beta`$ uniformly. For $`h=\beta^2/4`$ and the original maximizing $`b`$, the limiting root comparison has $`1-\lambda=D^2/(1-b^2/h)`$. Thus $`b^2/h\lt .004`$ gives
-
-```math
-d(z_M)^2\ge\epsilon_*^2(1-2.01D^2)-O_\beta(M^{-1}).
-```
-
-Also $`z=z_M\to z_*\gt .158\beta^2`$ and $`\sum_i r_i^2\le h/(z\cos^2(1/16))\lt 1.58`$ eventually, since $`h/z_*\le F(z_*)\lt \pi/2+.0025`$. The phase identities give $`2N^2=\|y\|^2+z\sin^2\Phi\lt 1.584`$. Hence
+Let $`\mathcal N`$ be the joint kernel in the old marker space of the $`q`$ prefix root projections $`E_x^\dagger V_tJ`$ and the clean output root projection $`(\langle x|\otimes I_B)J^\dagger VJ`$. Its codimension is at most $`rB`$. Put $`L_0=VJ-J`$, $`Q`$ the compression of $`J^\dagger VJ`$ to that marker space and $`M=(I+Q)/2`$. The identity objective leaves the target unchanged, so $`\|L_0\|_{\rm op}\le\epsilon_*+\nu`$ with $`\nu=0`$ for equality. For inputs in the old marker space,
 
 ```math
-\mu=\mathbb E(s\rho)=\mathbb E\frac{2z^{3/2}}{N(1+z^2)^{3/2}}\gt .14\beta^3.
+\|MZ\|^2\ge\|Z\|^2-\tfrac12\|L_0 Z\|^2.
 ```
 
-## Scale the superposition to the whole tilt
+Expand $`M=I+(Q-I)/2`$ and use unitarity of $`V`$. In particular $`M`$ is invertible with inverse norm below two for small $`\nu`$.
 
-Set $`D_X=VJX-JUX`$ and $`R^2=\mathbb E\|L_0P\|^2`$. The [sign average and mixed term](#the-interference-term) now give
+Project by $`\Pi'`$ onto $`M\mathcal N`$. Choose $`p_0`$ strictly between $`h`$ and the Gram lower limit bound. Some block has $`p=\|\Pi'd_i\|^2\ge p_0`$. Write $`d=d_i`$ (keeping $`d(z)`$ for the scalar threshold function), $`\delta=A_i s_i`$ and $`u=\sqrt{1-\delta^2}\,x-\delta d`$. Take
 
 ```math
 \begin{aligned}
-\mathbb E\|D_P\|^2&\ge\epsilon_*^2(1-2.01D^2)\\
-&\quad +.99R^2-O_\beta(L^{-1/2}),\\
-\mathbb E\operatorname{Re}\langle D_P,D_Z\rangle&\ge\mu D(2\sqrt p-\epsilon_*)-R\beta D.
+Z&=M^{-1}\Pi'd/\sqrt p,\\
+\operatorname{Re}\langle d,MZ\rangle&=\sqrt p,\\
+\epsilon_*^2\|Z\|^2-\|L_0Z\|^2&\le\epsilon_*^2 .
 \end{aligned}
 ```
 
-Indeed the first line retains the term $`c\|L_0P\|^2`$ while the mean-zero weighted diagonal contributes $`O_\beta(L^{-1/2})`$. For $`T=U-I`$, the identities $`\mathbb E TP=\mu u`$, $`\langle TP,Tu\rangle=-2s\rho`$ and $`TZ=(Tu)(\langle u|\otimes I_B)Z`$ give the mixed target contribution $`2\mu D\sqrt p`$. The two cross terms with $`L_0`$ cost at most $`\mu D\epsilon_*`$ and $`R\beta D`$, since $`\|Tu\|\le\beta`$. The remaining term vanishes by $`\mathbb E P=0`$.
+Here $`Z\in\mathcal N`$, $`\|Z\|\le2`$ and $`\|MZ\|=1`$. In the normalized map norm $`\|Z\|^2\le1+\|L_0Z\|^2/2`$. Retaining the cost of moving $`Z`$ lets us use the full projected overlap in the mixed term.
 
-Test $`P+tDZ`$ with $`t=1.42`$. Its squared norm is $`1+t^2D^2`$. Restore the calls at cost $`O_\beta(q/\sqrt L)`$ in expected squared error, discard $`t^2D^2\mathbb E\|D_Z\|^2`$ and complete the square in $`R`$ at cost $`O_\beta(D^4)`$. Using $`\epsilon_*\lt .32\beta^2\le.04\beta`$ gives
+## The exact loss of the first input
+
+Use the [reciprocal-distance profile](live-law.md#centers-and-scales) inside this block with $`g=\beta\sqrt{1-\delta^2}`$. The physical objective is $`W O_v W^T`$. The target changes only in this chain. Write $`t_b=\tan^2 b`$. As $`\delta\to0`$, $`D_y\to D_*`$ and $`s_z\rho\to\mu_*`$ with
 
 ```math
 \begin{aligned}
-c_0&=2t(.14)(2\sqrt{.303}-.04)\\
-&\quad -(2.01+t^2)(.32)^2,\\
-c_0\beta^4D^2&\le O_\beta(D^4+(q+1)/\sqrt L).
+2D_*^2&=\frac{h-b^2}{z_*}+\frac{t_b z_*}{z_*^2+t_b^2}+\frac{z_*}{1+z_*^2},\\
+\mu_*&=\frac{2z_*^{3/2}}{D_*(1+z_*^2)^{3/2}} .
 \end{aligned}
 ```
 
-The coefficient $`c_0`$ exceeds $`.009`$. Absorb the fourth power since $`D\to0`$. As $`D\ge e^{-d_0 r}/(2r)`$ and $`q\lt r`$, we get $`2d_0r+O_\beta(\ln r)\ge\tfrac12\ln L`$. Now $`\ln L\sim(\ln2)\log_2\log_2 n`$, proving the claimed lower limit since $`4d_0=6\beta^2`$.
+Use the [normalization of $`y`$](live-law.md#the-real-test-and-its-profile) and sum weak contributions to first order. The derivative in $`z`$ of the left side minus the right side of the [limiting equation](live-law.md#the-phase-root) is $`-2D_*^2/z_*`$ at zero tilt. Differentiating that equation in $`\delta^2`$ at zero gives $`\zeta'(0)=-h/(2D_*^2)`$. Thus
+
+```math
+\begin{aligned}
+d(z)^2&=\epsilon_*^2-\Lambda\delta^2\\
+&\quad+O_\beta(\delta^4+1/(P_0H)),\\
+\Lambda&=\frac{4hz_*}{D_*^2(1+z_*^2)^2},\\
+\frac{\epsilon_*^2\Lambda}{4\mu_*^2}&=h.
+\end{aligned}
+```
+
+## How much gain the circuit must supply
+
+Let $`R_0^2=\mathbb E\|L_0P\|^2`$. In this regime $`H\asymp\ln n`$. The [response bound](live-law.md#the-projection-onto-the-unknown-response) gives root mean square cost $`O_\beta(q/H)`$ for restoring the queries on $`P`$. Its root loss is negligible since $`qA\le r=O_\beta(\ln\ln n)`$. For $`Z`$ the root projection vanishes and $`\mathbb E vv^T\preceq I/C`$, so the cost is $`O(q/\sqrt N)`$. Using the [baseline average](live-law.md#averaging-the-baseline) and retaining the actual gain $`G`$ from the [adjoint expansion](live-law.md#a-low-rank-matrix-from-a-nonlinear-circuit) gives
+
+```math
+\begin{aligned}
+\mathbb E\|(C_vJ-JU)P\|^2\\
+{}=d(z)^2+cR_0^2-2G+O(N^{-1/3}).
+\end{aligned}
+```
+
+Put $`T=U-I`$ and $`D_X=L_0X-JTX`$. Since $`Z`$ is supported on the old tilt markers, $`TZ`$ is $`Tu`$ times the $`u`$-coordinate of $`Z`$, of norm at most $`2\delta`$. The [two anchor identities](#two-anchor-coordinates-with-the-same-sign) imply $`\mathbb E TP=s_z\rho u`$ and $`\langle TP,Tu\rangle =-2s_z\rho`$. Consequently
+
+```math
+\begin{aligned}
+&\mathbb E\operatorname{Re}\langle D_P,D_Z\rangle\\
+&=2s_z\rho\delta\,\operatorname{Re}\langle d,Z\rangle\\
+&\quad-s_z\rho\,\operatorname{Re}\langle Ju,L_0Z\rangle+O(R_0\delta)\\
+&=2s_z\rho\delta\,\operatorname{Re}\langle d,MZ\rangle +O(R_0\delta)\\
+&=2s_z\rho\delta\sqrt p+O(R_0\delta).
+\end{aligned}
+```
+
+Indeed the mixed $`L_0`$ term vanishes by $`\mathbb E P=0`$, and the output kernel removes the root component in the second term. The term with $`L_0P`$ against $`JTZ`$ costs $`O(R_0\delta)`$ by Cauchy–Schwarz. Also $`\mathbb E\|D_Z\|^2\ge\|L_0 Z\|^2-O(\delta)`$.
+
+Test $`P+t\delta Z`$ with $`t=2\mu_*\sqrt{p_0}/\epsilon_*^2`$. Its squared norm is $`1+t^2\delta^2\|Z\|^2`$. Restoring actual calls in the cross term and $`Z`$ square costs $`O_\beta(\delta q/H)`$. Use the bound on $`\epsilon_*^2\|Z\|^2-\|L_0 Z\|^2`$ and charge the extra tolerance by $`O_\beta(\nu)`$. We obtain
+
+```math
+\begin{aligned}
+2G&\ge cR_0^2\\
+&\quad+(4t\mu_*\sqrt{p_0}-t^2\epsilon_*^2-\Lambda-o(1))\delta^2\\
+&\quad-O_\beta(R_0\delta^2+\delta q/H+\nu)\\
+&\quad-O_\beta(N^{-1/3}+1/(P_0H)).
+\end{aligned}
+```
+
+The limiting coefficient equals $`4\mu_*^2(p_0-h)/\epsilon_*^2\gt 0`$. Absorb the mixed terms by completing squares, using $`\delta\le1/r\to0`$. Both $`N^{-1/3}`$ and $`1/(P_0H)`$ are $`o(H^{-2})`$ and $`q\ge1`$. With constants allowed to depend on $`\beta,d_0,p_0`$,
+
+```math
+\boxed{G\ge c_1(R_0^2+\delta^2)-C_1(q^2/H^2+\nu).}
+```
 
 ## A uniform tolerance above the threshold
 
-For budgets uniform in depth at error $`\epsilon_*+\nu`$, the fixed-budget gap forces $`r\to\infty`$ as $`\nu\downarrow0`$. Choose $`n`$ so $`\log_2\log_2 n\ge r`$ and $`(q+1)/\sqrt L\le\nu`$. The mixed estimate loses $`2t\mu\nu D^2`$ after rescaling, and the final error test adds $`(2\epsilon_*\nu+\nu^2)(1+t^2D^2)`$. Together they add only $`O_\beta(\nu)`$, so $`e^{-2d_0r}/(4r^2)\le C_\beta\nu`$. Taking logs gives $`\ln(1/\nu)\le 2d_0r+2\ln r+O_\beta(1)`$, hence
+Fix $`d_0,p_0`$ through the limit. For each sufficiently small $`\nu\gt 0`$ take $`n`$ so large that $`q/H\le\nu`$ and $`r\le\ln\ln n`$. Then $`|G|=O_\beta(q/H)`$ and $`\delta^2=O(\nu)`$. Since $`\delta\ge e^{-d_0r}/(2r)`$, taking logs gives $`2d_0r+O(\ln r)\ge\ln(1/\nu)`$. Let $`d_0\downarrow\theta_\beta`$ after taking the lower limit. This proves
 
 ```math
 \liminf_{\nu\downarrow0}\frac{q2^a}{\log_2(1/\nu)}
-\ge\frac{\ln 2}{3\beta^2}.
+\ge\frac{\ln 2}{2\theta_\beta}.
 ```
 
-At equality, zero initialization requires $`\Omega_\beta(\log\log n)`$ calls. A fixed positive call cap requires at least $`\log_2\log_2\log_2 n-O_{\beta,q}(1)`$ initialized helpers. See the [upper bounds](threshold.md#the-sharp-infimum) and [finite checks](../verification/verify_scaling.py). Attainment with fixed budgets on the [all-zero old tree alone](threshold.md#what-equality-would-force) remains a separate question.
+## Near saturation controls the accessible matrix
+
+Return to $`\nu=0`$. Set $`A_v=J^\dagger C_v J`$, $`c_*=1-\epsilon_*^2/2`$, $`G_+=\max(G,0)`$ and
+
+```math
+\begin{aligned}
+\mathcal F_v&=\operatorname{Re}(U^\dagger A_v)-c_*I,\\
+\operatorname{Re} X&=(X+X^\dagger)/2.
+\end{aligned}
+```
+
+The full joint error bound gives $`0\preceq\mathcal F_v\preceq2I`$. The baseline calculation gives $`\mathbb E\langle P,\mathcal F_vP\rangle \le G_++O_\beta(\delta^2+H^{-3})`$. Use $`\mathcal F_v^2\preceq2\mathcal F_v`$ and the exact identity
+
+```math
+\begin{aligned}
+&A_v^\dagger UP-(UP-2s_z\rho u)\\
+&=2\mathcal F_vP-U^\dagger(A_v-I)P\\
+&\quad-2(c-c_*)P,
+\end{aligned}
+```
+
+obtained from $`2cP-U^\dagger P=UP-2s_z\rho u`$. Since $`\mathbb E\|(A_v-I)P\|^2\le2R_0^2+O_\beta(q^2/H^2)`$, the expected squared norm of the left side is bounded by
+
+```math
+C_\beta(G_++\delta^2+R_0^2+q^2/H^2).
+```
+
+Take the [conditional coefficients](live-law.md#a-low-rank-matrix-from-a-nonlinear-circuit) against $`\sigma_i`$ for each weak row $`i`$. The pure anchor has no weak coordinates. In the term from $`J^\dagger(V^\dagger-I)JUP`$, averaging with $`\sigma_i`$ removes all but the $`i`$th input term. Its norm is bounded by $`C_\beta |P_i|\|L_0 I_i\|`$ since $`|(UP)_i|\le C_\beta|P_i|`$ and $`\|(V^\dagger-I)JI_i\|=\|(V-I)JI_i\|`$. Summing squares gives $`O_\beta(R_0^2)`$ by sign averaging. Hence Jensen's inequality and the [negligible coefficient mismatch](live-law.md#a-rank-estimate-that-retains-small-gains) give
+
+```math
+\mathcal B\le C_\beta(G_++\delta^2+R_0^2+q^2/H^2).
+```
+
+By the [gain inequality](#how-much-gain-the-circuit-must-supply) the right side is $`O(G_++q^2/H^2)`$. The [sliding-window inequality](live-law.md#slide-a-window-over-rows-and-columns) and completing the square therefore give
+
+```math
+\begin{aligned}
+G_+&\le C_2\sqrt{r(G_++q^2/H^2)}/H\\
+&\quad+o(H^{-3}),\\
+G_++R_0^2+\delta^2&=O((r+q^2)/H^2).
+\end{aligned}
+```
+
+Use the lower bound on $`\delta`$ again. Now $`d_0r+O(\ln r)\ge\ln H`$. Since $`\ln H\sim(\ln2)\log_2\log_2 n`$, letting $`d_0\downarrow\theta_\beta`$ proves the stated bound at equality.
+
+## A consequence just below the threshold
+
+On the zero tree, if the achieved error is $`\epsilon_n\le\epsilon_*`$, then for large $`n`$
+
+```math
+\epsilon_*^2-\epsilon_n^2\ \le\ C_\beta\,\frac{q^2+qA}{\ln^2 n}.
+```
+
+Indeed for $`qA\le10(\log_2 n)^2`$ set $`\delta=0`$ and $`N=n`$ in the [first-input identity](#how-much-gain-the-circuit-must-supply). It gives $`2G\ge\epsilon_*^2-\epsilon_n^2+cR_0^2-O_\beta(H^{-3})`$. The saturation estimate above still holds with $`c_*`$ unchanged. The first identity controls $`R_0^2`$ by $`O(G_++H^{-3})`$, so $`\mathcal B=O_\beta(G_++q^2/H^2)`$. Substitution in the sliding-window estimate gives $`G_+=O_\beta((qA+q^2)/H^2)`$. For larger $`qA`$ the bound is immediate.
+
+## What remains open
+
+At equality, zero initialization requires $`\Omega_\beta(\log\log n)`$ calls. A fixed positive call cap requires at least $`\log_2\log_2\log_2 n-O_{\beta,q}(1)`$ initialized helpers. See the [upper bounds](threshold.md#the-sharp-infimum) and [finite checks](../verification/verify_live_law.py). Attainment with fixed budgets on the [all-zero old tree alone](threshold.md#what-equality-would-force) remains a separate question.

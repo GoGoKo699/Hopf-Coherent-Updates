@@ -16,6 +16,8 @@ The implicit constants are absolute. The lower bound comes from many possible si
 
 **Sharp live threshold.** With the call cap allowed to depend on the fixed step and error, the [infimum error without initialized helpers](threshold.md) is $`\epsilon_*(\beta)`$. It is approximately $`0.004965727624`$ at $`\beta=1/8`$. A stronger middle marker sharpens the ordered signal. [Comparing selected pairs](order.md) attains every strictly larger tolerance with zero initialization. Below the threshold, bounded calls require $`\log_2 n-O(1)`$ helpers.
 
+**Fixed positive error below the threshold.** The [optimal live call count](live-law.md) starts at order $`\log^2 n`$ with zero initialization. It falls to order $`\log n`$ at $`\log_2\log_2 n+O(1)`$ helpers and stays there until $`2^a`$ reaches order $`n/\log n`$. The [short-address construction](live-construction.md#when-an-address-fits-next-to-the-port) then gives order $`n/2^a`$ down to a constant.
+
 At [equality](endpoint.md) the budgets obey $`q2^a=\Omega_\beta(\log\log n)`$. The two extremes are as follows.
 
 | Constraint | Necessary at equality | Sufficient at equality |
@@ -23,7 +25,7 @@ At [equality](endpoint.md) the budgets obey $`q2^a=\Omega_\beta(\log\log n)`$. T
 | Bounded calls | $`\log_2\log_2\log_2 n-O_{\beta,q}(1)`$ initialized helpers | [Multiscale construction](endpoint-upper.md) with $`O_\beta(\log\log(n+2))`$ initialized helpers |
 | Zero initialized helpers | $`\Omega_\beta(\log\log n)`$ calls | [Borrowed comparisons](borrowed-scaling.md) with $`O_\beta(\log^2(n+1))`$ calls |
 
-The optimal rates are open. The second construction uses only $`\log_2\log_2(n+1)+O_\beta(1)`$ borrowed qubits and achieves the smaller error $`\beta^2/4`$. Both are query results with unrestricted known gates.
+The optimal rates at equality are open. The second construction uses only $`\log_2\log_2(n+1)+O_\beta(1)`$ borrowed qubits and achieves the smaller error $`\beta^2/4`$. Both are query results with unrestricted known gates.
 
 ## Live call budgets
 
