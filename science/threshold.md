@@ -26,11 +26,11 @@ Write $`A(g)=2\arctan z(g)`$, $`d(z)=2z/\sqrt{1+z^2}`$ and $`A(0)=z(0)=0`$.
 
 **Theorem.** The infimum worst-case error over families with zero initialized helpers and a call cap independent of $`n`$ is $`\epsilon_*=d(z(\beta))`$. No such family attains it.
 
-- For fixed $`0\lt\epsilon\lt\epsilon_*`$ and cap $`q`$, even arbitrary enabling projectors on the wires outside the port require $`a\ge\log_2 n-O_{\beta,\epsilon,q}(1)`$ in the worst case. The [compact circuit](gates.md) achieves $`a=\log_2 n+O_{\beta,\epsilon}(1)`$ with bounded calls.
+- For fixed $`0\lt\epsilon\lt\epsilon_*`$ and cap $`q`$, even arbitrary enabling projectors on the wires outside the port require $`a\ge\log_2 n-O_{\beta,\epsilon,q}(1)`$ in the worst case. The [compact circuit](gates.md) achieves $`a=\log_2 n+O_{\beta,\epsilon}(1)`$ with bounded calls. The [full call law](live-law.md) gives matching rates for every helper budget, including $`\Theta_{\beta,\epsilon}(\log^2 n)`$ calls with zero initialization.
 - For fixed $`\epsilon\gt\epsilon_*`$, zero initialized helpers suffice with $`O_{\beta,\epsilon}(1)`$ controlled calls. The cap can depend on the slack. This is a query result. The [explicit gate and call budgets](initialization.md#live-call-budgets) at $`1/64`$ use simpler circuits.
-- At [equality](endpoint.md), the lower limit of $`q2^a/\log_2\log_2 n`$ is at least $`(\ln 2)/(6\beta^2)`$. [Bounded calls](endpoint-upper.md) suffice with $`O_\beta(\log\log(n+2))`$ initialized helpers. With [only borrowed work](borrowed-scaling.md), $`O_\beta(\log^2(n+1))`$ calls suffice even for error $`\beta^2/4`$.
+- At [equality](endpoint.md), put $`\theta_\beta=\pi\tan(\pi\beta^2/8)`$. The lower limit of $`q2^a/\log_2\log_2 n`$ is at least $`(\ln 2)/\theta_\beta`$. [Bounded calls](endpoint-upper.md) suffice with $`O_\beta(\log\log(n+2))`$ initialized helpers. With [only borrowed work](borrowed-scaling.md), $`O_\beta(\log^2(n+1))`$ calls suffice even for error $`\beta^2/4`$.
 
-Every fixed pair of budgets leaves a [positive asymptotic error gap](endpoint.md#consequences-for-resource-budgets). For a [tolerance $`\epsilon_*+\nu`$ uniform in depth](endpoint.md#a-uniform-tolerance-above-the-threshold), the lower limit of $`q2^a/\log_2(1/\nu)`$ is at least $`(\ln 2)/(3\beta^2)`$ as $`\nu\downarrow0`$. The [two resource gaps](initialization.md) remain open.
+Every fixed pair of budgets leaves a [positive asymptotic error gap](endpoint.md#consequences-for-resource-budgets). For a [tolerance $`\epsilon_*+\nu`$ uniform in depth](endpoint.md#a-uniform-tolerance-above-the-threshold), the lower limit of $`q2^a/\log_2(1/\nu)`$ is at least $`(\ln 2)/(2\theta_\beta)`$ as $`\nu\downarrow0`$. The [two resource gaps at equality](initialization.md) remain open.
 
 At $`\beta=1/8`$, the [scalar check](../verification/verify_threshold.py) gives $`\epsilon_*\approx0.004965727623836702`$. The maximizing $`b`$ is about $`0.00286696732235`$. The middle marker carries just $`b^2/h\approx0.00210419`$ of the squared response. The threshold concerns the live circuit. The [detached builder](initialization.md#the-builder-before-disconnection) has a different input and error test.
 
@@ -137,7 +137,7 @@ The weak entries of $`UP`$ are $`\sigma_j G_j/\sqrt M`$. The root changes by $`O
 -O_\beta((q+1)/\sqrt L).
 ```
 
-Bounded convergence proves the necessary side. For fixed $`\epsilon\lt\epsilon_*`$ this also gives $`q=\Omega_{\beta,\epsilon}(\sqrt L)`$ when $`L\to\infty`$.
+Bounded convergence proves the necessary side. For fixed $`\epsilon\lt\epsilon_*`$ this also gives $`q=\Omega_{\beta,\epsilon}(\sqrt L)`$ when $`L\to\infty`$. The [sharp rate](live-law.md#centers-and-scales) uses a reciprocal-distance mass profile in place of the dyadic test.
 
 ## From one chain to the full tree
 
