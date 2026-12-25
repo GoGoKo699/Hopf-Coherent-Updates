@@ -352,6 +352,297 @@ def budget_split():
     print(count, "helper budgets and mass splits passed.")
 
 
+def shifted_test(u, y, x, a0, middle):
+    return (u*y.real/a0+.06*x)*(-np.sin(middle)) + (
+        u*y.imag/a0)*(np.cos(middle)+.06)
+
+
+def grouped_digits():
+    """Test nonconsecutive digits, arbitrary code signs and the shifted phase."""
+    bits, theta, padded = 13, .125, 5
+    labels = np.arange(1, 2**bits-1)
+    a0 = BETA/(2*sqrt(Z))
+    trials = 0
+    for h in (0, 1001, 5218, len(labels)-1):
+        x = rng.uniform(.5, 1.5, len(labels))
+        x[h] = 0
+        x *= (1-STAR)/x.sum()
+        x[h] = STAR
+        u = np.sqrt(x)*rng.choice([-1., 1.], len(labels))
+        r = np.tan(BETA*u/2)/sqrt(Z)
+        alpha = np.arctan(r*r)
+        phi = phases(alpha)
+        y = r*np.cos(alpha)*np.exp(1j*phi)
+        tr = shifted_test(u, y, x, a0, phi[h])
+        for count in range(1, padded+1):
+            ds = sorted(rng.choice(np.arange(1, bits+1), count, replace=False))
+            code = np.zeros(len(labels))
+            for j, d in enumerate(ds):
+                code += theta**j*((labels >> (bits-d)) & 1)
+            gain, lower, energy = 0., 0., 0.
+            for j, d in enumerate(ds):
+                c = labels >> (bits-d)
+                a = np.arange(1 << d)
+                code_c = sum(theta**l*((a >> (d-e)) & 1)
+                             for l, e in enumerate(ds[:j+1]))
+                sep = (code_c-code[h])/theta**j
+                assert abs(sep[c[h]]) <= theta/(1-theta)+1.e-12
+                assert abs(sep[c[h] ^ 1]) >= .5
+                m = np.bincount(c, weights=x, minlength=len(a))
+                b = sep*np.sign(a-c[h])*m
+                z1 = np.bincount(c, weights=tr, minlength=len(a))*sep
+                z2 = (code_c[c]*b[c])@tr - code[h]*(b[c]@tr)
+                close(z1@b, z2/theta**j)
+                gain += z1@b/padded
+                lower += m[c[h] ^ 1]**2/(4*padded)
+                energy += (b@b)/padded
+                # Orthogonal dilation of the right factor, including zeros.
+                diag = sep*np.sign(a-c[h])*(theta**count/2)
+                sine = np.sqrt(1.-diag**2)
+                close(diag**2+sine**2, np.ones_like(diag))
+                close(.5*((diag+1j*sine)+(diag-1j*sine))*m,
+                      b*(theta**count/2))
+            assert gain > 0 and energy+1.e-12 >= lower
+            trials += 1
+    print(trials, "scattered groups with shifted phase and both code factors passed.")
+
+
+def group_mixing():
+    """Exhaust small supports and check the group projections on all inputs."""
+    from itertools import combinations
+    length, k, p, rows, s0 = 23, 3, 8, 64, 3
+    groups = np.array([rng.permutation(p*k)//k for _ in range(rows)])
+    bases = np.array([np.linalg.qr(rng.normal(size=(p, p)))[0]
+                      for _ in range(rows)])
+    smallest = 1.
+    for support in combinations(range(length), s0):
+        hit = (groups[:, support, None] == np.arange(p)).any(axis=1)
+        assert hit.sum() >= rows*s0/4
+        selected = bases[hit]
+        smallest = min(smallest, np.linalg.eigvalsh(selected.T@selected)[0]/rows)
+    assert smallest >= s0/(8*p)
+    print("All three-level supports passed. Minimum mixed eigenvalue", smallest)
+
+
+def interval_test():
+    bits = 10
+    labels = np.arange(1, 2**bits-1)
+    for h in (1, 453, 1018):
+        x = rng.uniform(.8, 1.2, len(labels))
+        x[h] = 0
+        x *= (1-STAR)/x.sum()
+        x[h] = STAR
+        alpha = np.arctan(np.tan(BETA*np.sqrt(x)/2)**2/Z)
+        phi = phases(alpha)
+        z = np.sin(alpha)*np.exp(1j*phi)
+        prefixes = [(labels >> (bits-d)) == (labels[h] >> (bits-d))
+                    for d in range(bits+1)]
+        for a in range(bits):
+            for b in range(a+1, bits+1):
+                diff = prefixes[a] & ~prefixes[b]
+                delta = -np.sign(labels[diff]-labels[h])@alpha[diff]
+                left, right = z[prefixes[a]].sum(), z[prefixes[b]].sum()
+                observed = np.imag(left.conj()*right)
+                close(observed, abs(left)*abs(right)*np.sin(delta))
+                assert delta*observed >= -1.e-13
+    print("165 intervals with both endpoints and arbitrary first differences passed.")
+
+
+def inverse_transfer():
+    """Check the centered inverse and stacked query identity."""
+    alpha = np.arctan(np.tan(BETA*sqrt(STAR)/2)**2/Z)
+    scale = BETA**2/(4*Z)
+    for n in (128, 512, 2048):
+        p = 1./np.arange(n, 2*n)
+        p *= (1-STAR)/(2*p.sum())
+        r = np.where(np.arange(n) < n//3, .7, -.2)
+        r -= (r@p)/p.sum()
+        a = alpha+np.r_[0., np.cumsum(2*scale*p)]
+        b = np.r_[0., np.cumsum(2*scale*p*r)]/np.sin(a)
+        tilt = np.diff(b)/(2*scale*p)
+        close(p@tilt, 0.)
+        phase = (a[1:]+a[:-1])/2
+        drift = (b[1:]+b[:-1])/2
+        close(tilt*np.sin(phase)*np.cos(scale*p)+
+              drift*np.cos(phase)*np.sinc(scale*p/np.pi), r)
+        assert max(abs(tilt*np.sin(phase)+drift*np.cos(phase)-r)) < 10*max(p)
+
+    dim, side = 12, 3
+    for q in (1, 3, 6):
+        mats = [np.linalg.qr(rng.normal(size=(dim, side)))[0].T*sqrt(2)
+                for _ in range(q)]
+        pi = np.vstack(mats)
+        ordered = np.eye(dim)
+        for m in mats:
+            ordered = (np.eye(dim)-m.T@m)@ordered
+        tri = np.kron(np.tril(np.ones((q, q)), -1), np.ones((side, side)))
+        system = np.eye(q*side)+tri*(pi@pi.T)
+        inv = np.linalg.inv(system)
+        close(ordered, np.eye(dim)-pi.T@inv@pi)
+        assert max(np.linalg.norm(factor, 2) for factor in
+                   [inv@pi, pi.T@inv]) <= sqrt(2*q)+1.e-12
+    print("Centered radial inverse and stacked query identities passed.")
+
+
+def local_centers():
+    """Test signed partial sums, dilation, and the length of a hidden excursion."""
+    length = 15
+    for width in (1, 3, 8, 15):
+        signs = rng.choice([-1., 1.], length)
+        weights = rng.random(length)
+        weights /= 2*weights.sum()
+        starts = (np.arange(length)//width)*width
+        centers = np.r_[0., np.cumsum(signs*weights)]
+        ids = np.arange(length)
+        partial = ((ids[:, None] >= ids) & (starts[:, None] == starts))
+        t = partial*signs/width
+        close(t@weights, (centers[1:]-centers[starts])/width)
+        u, s, vt = np.linalg.svd(t)
+        assert max(s) <= 1.+1.e-12
+        v = np.diag(np.sqrt(np.maximum(0., 1.-s*s)))
+        o = np.block([[t, u@v], [v@vt, -np.diag(s)]])
+        change = np.diag(np.repeat([1., -1.], length))
+        close(o@o.T, np.eye(2*length))
+        close(((o+change@o@change)/2)[:, :length], np.vstack([t, np.zeros_like(t)]))
+    # Count plateau samples exactly, without allocating the ambient tree.
+    for q in (512, 1024, 2048):
+        g = int(np.ceil(sqrt(q*4)))
+        for b in (q, q*q, q**3):
+            size = 2*(b//8)
+            assert size % 2 == 0 and 2*g < size
+            for width in (q, q*q):
+                count = max(0, (size-g-1)//width - (g-1)//width)
+                if b <= width:
+                    assert count == 0
+                else:
+                    assert count*width >= size-2*g-width
+    print("Partial sums, dilation and the paired-cluster plateau counts passed.")
+
+
+def selector_phase():
+    """Check the eightfold selector and both regimes of ideal repeated phases."""
+    from math import comb
+    from fractions import Fraction
+    from scipy.linalg import expm, norm
+    for z in (Fraction(0), Fraction(1, 16), Fraction(1, 4), Fraction(1, 2)):
+        def selector(t):
+            return sum(comb(15, i)*t**i*(1-t)**(15-i) for i in range(8, 16))
+        assert selector(z)+selector(1-z) == 1
+        assert 0 <= selector(z) <= (2**15)*z**8
+    refl = np.diag([-1., 1., 1.])
+    gen = np.array([[0., 0., -1.], [0., 0., 0.], [1., 0., 0.]])
+    rho = .015
+    regimes = set()
+    for q in (8, 32, 128, 512):
+        for d in np.linspace(0., .25, 41):
+            e = d*d*(1-d*d)
+            regimes.add(e*q <= 1.)
+            phase = np.diag(np.exp(1j*e*np.array([1., -1., 0.])))
+            row = expm(-rho*(1./q**2+e*e)*gen)
+            power = np.linalg.matrix_power(phase@row, q)
+            echo = power@refl@power.conj().T@refl
+            cost = norm(echo-np.eye(3)+2*rho*gen/q, 2)
+            assert cost <= 20*(rho*e+(rho/q)**2)+1.e-11
+    assert len(regimes) == 2
+    print("Selector identities and 164 phase repetitions passed.")
+
+
+def phase_coefficient():
+    width = 4096
+    x = np.full(2*width+1, (1-STAR)/(2*width))
+    x[width] = STAR
+    u = np.sqrt(x)*rng.choice([-1., 1.], x.size)
+    a0 = BETA/(2*sqrt(Z))
+    r = np.tan(BETA*u/2)/sqrt(Z)
+    alpha = np.arctan(r*r)
+    phi = phases(alpha)
+    close(phi[width], 0.)
+    y = r*np.cos(alpha)*np.exp(1j*phi)
+    tr = shifted_test(u, y, x, a0, phi[width])
+    sine = np.sin(alpha)*np.sin(phi)/a0**2
+    assert np.abs(tr-1.06*sine).sum() < (1-STAR)**2/(2*width)
+    assert np.abs(tr-sine).sum() > .03
+    print("Shifted test at zero middle phase passed.")
+
+
+def long_profiles():
+    trials = 0
+    for q in (31, 32, 63, 64):
+        b = q*2**((q*q).bit_length()-1)
+        length = 2*(b//8)
+        for g in (int(np.ceil(sqrt(q))), int(np.ceil(q**.75))):
+            for sign in (-1, 1):
+                for first in (-1, 1):
+                    bits = np.full(length, sign)
+                    bits[-g:] = -sign
+                    bits[g:-g] = np.tile([first, -first], length//2-g)
+                    center = np.cumsum(bits)
+                    same = np.r_[False, bits[1:] == bits[:-1]]
+                    last = np.maximum.accumulate(np.where(same, np.arange(length), -1))
+                    pred = np.where(last < 0, 0, bits[last])
+                    assert center[-1] == 0
+                    assert pred@center >= .8*g*length
+                    assert np.count_nonzero(bits[2:] != bits[:-2]) <= 4
+                    padded = np.pad(bits, (0, b-length))
+                    for j in range((b//q).bit_length()):
+                        step = q*2**j
+                        changes = np.abs(padded.reshape(-1, step).sum(axis=1)).sum()
+                        assert changes <= 2*g+1+b//step
+                        if q % 2 and j == 0:
+                            assert changes >= length//step
+                    trials += 1
+    print(trials, "cluster profiles, orientations and odd/even intervals passed.")
+
+
+def transferred_pairs():
+    """Reverse the center with the same address and unchanged pair totals."""
+    bits = rng.choice([-1, 1], (512, 2))
+    active = bits[:, 0] != bits[:, 1]
+    base = np.repeat(active[:, None], 2, axis=1).astype(float)
+    r, g = 16, 9
+    idx = np.flatnonzero(active)
+    assert idx[r-1] < 128 and idx[-r] >= 384
+    a = np.zeros(len(bits))
+    a[idx[:r]], a[idx[-r:]] = 1, -1
+    center = np.cumsum(bits*base)
+    for sign in (-1, 1):
+        delta = sign*a[:, None]*bits*g/(2*r)
+        mass = base+delta
+        assert np.min(mass) >= 0
+        close(mass.sum(axis=1), base.sum(axis=1))
+        shift = np.cumsum(bits*mass)-center
+        close(shift[256:768], sign*g)
+        close(shift[-1], 0)
+        path = -np.cumsum(delta)
+        close(path[1::2], 0.)
+        # Sum the prefix norm over all descendant generations.
+        tail = 2*(1.-np.exp2(-np.arange(delta.size, 0, -1)))
+        norm2 = path@path+tail@(delta.ravel()**2)
+        assert norm2 <= 3*np.square(delta).sum()
+    print("Paired transfers and the change in the prefix norm passed.")
+
+
+def grouped_budgets():
+    from math import ceil, log
+    regimes = set()
+    for log_l in (64, 1024, 4096, 100000):
+        for a in (0, 1, 4, 8, 11, 16, 32, 64, 512, 2048):
+            if a*log(2) > log_l:
+                continue
+            calls = (log_l+2**a-1)//2**a
+            log_r = log(calls)+a*log(2)
+            k = max(1, int(log_l/(100*log_r)))
+            regimes.add((calls == 1, k == 1))
+            if k >= 2:
+                assert log_r <= .005*log_l
+                log_cost = (6+8*k)*log_r-log_l
+                assert log_cost <= -.89*log_l
+                assert 2*log(k)+log(calls) <= 3*log_r
+            assert 1 <= calls <= ceil(log_l)
+    assert len(regimes) == 4
+    print("Grouped budgets in all four call and group regimes passed.")
+
+
 if __name__ == "__main__":
     geometry()
     exterior()
@@ -363,3 +654,13 @@ if __name__ == "__main__":
     alternating()
     branch_average()
     budget_split()
+    grouped_digits()
+    group_mixing()
+    interval_test()
+    inverse_transfer()
+    local_centers()
+    selector_phase()
+    phase_coefficient()
+    long_profiles()
+    transferred_pairs()
+    grouped_budgets()

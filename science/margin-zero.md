@@ -4,15 +4,17 @@
 
 Fix $`0\lt\beta\le1/8`$ in the [ordinary real live model](threshold.md#the-sharp-infimum), $`L=\lceil\log_2(n+2)\rceil`$ and $`q=\lceil\ln L\rceil`$. Use zero initialized helpers, arbitrary known gates and finite borrowed registers. Count all objective calls and test joint operator error with phase on every input.
 
-**General guarantee.** At $`O_\beta(q)`$ calls, every signed old tree admits error at most
+**Stronger guarantee.** [Grouping scattered depths](margin-digits.md) improves the general guarantee to order at least $`q^4/(L^3\ln q)`$ and handles the [moving window](margin-digits.md#a-grid-for-the-moving-window) at order $`q/L^2`$. [Comparing two endpoints](margin-blocks.md) and [tracking centers inside blocks](margin-centers.md) treat additional scattered profiles at that order. The [redistribution test](margin-tilt.md) gives a necessary condition on circuits at equality. The original estimates below are used in these arguments.
+
+**One depth per borrowed label.** At $`O_\beta(q)`$ calls, every signed old tree admits error at most
 
 ```math
 \boxed{\epsilon_*(\beta)-c_\beta q^3/L^3.}
 ```
 
-This gains another factor $`q`$ over [repeated prefix and sibling comparisons](margin-small.md). The [upper bound](endpoint-margin.md#how-far-below-the-threshold-can-a-circuit-go) on the improvement is $`O_\beta(q/L^2)`$. The remaining ratio is $`L/q^2`$.
+This gains another factor $`q`$ over [repeated prefix and sibling comparisons](margin-small.md). The [upper bound](endpoint-margin.md#how-far-below-the-threshold-can-a-circuit-go) on the improvement is $`O_\beta(q/L^2)`$. For this guarantee the ratio is $`L/q^2`$.
 
-**Sharp result with a promise.** A separate circuit gives improvement of order $`q/L^2`$ under the spread condition below for a sufficiently small fixed positive spread constant. This includes the entire [family of centers, middle positions and signs](live-law.md#centers-and-scales) used to prove the upper bound at zero tilt. Only the first guarantee holds here without a promise. A [different comparison](#a-different-circuit-succeeds-on-the-concentrated-example) achieves the same rate for small prefix sine norm, including some concentrated examples. The rate is [sharp even on the intersection](#sharpness-even-when-both-conditions-hold).
+**Sharp result with a promise.** A separate circuit gives improvement of order $`q/L^2`$ under the spread condition below for a sufficiently small fixed positive spread constant. This includes the entire [family of centers, middle positions and signs](live-law.md#centers-and-scales) used to prove the upper bound at zero tilt. The spread circuit requires this promise. A [different comparison](#a-different-circuit-succeeds-on-the-concentrated-example) achieves the same rate for small prefix sine norm, including some concentrated examples. The rate is [sharp even on the intersection](#sharpness-even-when-both-conditions-hold).
 
 ## Which levels carry the mass?
 
@@ -378,4 +380,4 @@ For a concrete next test, keep the concentrated window and masses above. Change 
 \qquad D_b\asymp\frac q{L^2}.
 ```
 
-This misses the spread condition, the small-$`\sigma`$ condition and the additional estimate above. It also has $`\sigma^2=o(1/L)`$. The positive quantity in (6) on the kernel input is only of order $`q^4/L^3=o(q/L^2)`$. A useful next step is to control this sustained left-right imbalance without losing the contribution of the alternating fine differences. Any general solution must still use one circuit fixed before the response is known.
+This misses the spread condition, the small-$`\sigma`$ condition and the additional estimate above. It also has $`\sigma^2=o(1/L)`$. The positive quantity in (6) on the kernel input is only of order $`q^4/L^3=o(q/L^2)`$. A [fixed grid of depths](margin-digits.md#a-grid-for-the-moving-window) reaches the upper rate on this window. More widely scattered mass is treated by the [grouped proof](margin-digits.md), with a remaining gap in the unrestricted model.
