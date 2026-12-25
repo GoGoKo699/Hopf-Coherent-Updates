@@ -18,7 +18,7 @@ The implicit constants are absolute. The lower bound comes from many possible si
 
 **Fixed positive error below the threshold.** The [optimal live call count](live-law.md) starts at order $`\log^2 n`$ with zero initialization. It falls to order $`\log n`$ at $`\log_2\log_2 n+O(1)`$ helpers and stays there until $`2^a`$ reaches order $`n/\log n`$. The [short-address construction](live-construction.md#when-an-address-fits-next-to-the-port) then gives order $`n/2^a`$ down to a constant.
 
-At [equality](endpoint.md) the budgets obey $`q2^a=\Omega_\beta(\log\log n)`$. The two extremes are as follows.
+**At equality.** The [two-input bound](endpoint.md) forces $`q2^a=\Omega_\beta(\log\log n)`$. The [matching call count](endpoint-tradeoff.md) is $`\Theta_\beta(\max\{1,(\log\log n)/2^a\})`$ uniformly in $`a`$. Two special cases illustrate the resource costs.
 
 | Constraint | Necessary at equality | Sufficient at equality |
 |---|---|---|
