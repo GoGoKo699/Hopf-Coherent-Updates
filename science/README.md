@@ -16,7 +16,8 @@ The live compiler can still call the device. For a real reflection and fixed ste
 | What if both builders start just before the QBP measurement? | [Independent records](records.md) | Frame curvature, binary discrimination and negative Fourier frequencies |
 | What does the update add to the old frame? | [Gate count and T-depth](gates.md) | Short addresses, one query port and a single final traversal after disconnection |
 | How many live calls does an initialized qubit save? | [Calls versus initialized helpers](grouped.md) | Batch labels, a borrowed control and [explicit call budgets](initialization.md#live-call-budgets) |
-| How much initialized work is necessary at smaller error? | [Initialization bounds](initialization.md) | Ordered marker probes and the builder’s query port |
+| How accurately can bounded calls work without initialization? | [Sharp live threshold](threshold.md) | One central marker, a [chain estimate](chain.md) and [borrowed comparisons](order.md) |
+| How does disconnection change initialization? | [Initialization bounds](initialization.md#smaller-errors-and-disconnection) | Live helpers versus the builder’s query port |
 | Can the saving survive gate accounting? | [A sealed sign device](device.md) | Linear-cost reflection, compact processor and a finite root comparison |
 
 ## Reuse, precision and storage

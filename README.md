@@ -41,7 +41,9 @@ For a real reflection, a [live circuit](science/compiler.md) can reuse the input
 q_a=\Theta\!\left(\max\{1,(\beta/\epsilon)^2/2^a\}\right).
 ```
 
-This holds for $`\beta^2\le\epsilon\le\beta/4`$ and sufficiently large $`n`$ depending on the step and tolerance. For $`a\ge3`$, each additional helper doubles the batch capacity until a single batch suffices. At $`\beta=1/8`$ and error $`1/64`$, even [zero initialized helpers](science/initialization.md#live-call-budgets) suffice at a higher call budget. The circuit still borrows workspace. At [much smaller errors](science/initialization.md#an-ordered-signal-in-the-live-update), bounded calls require order $`\log n`$ initialized helpers.
+This holds for $`\beta^2\le\epsilon\le\beta/4`$ and sufficiently large $`n`$ depending on the step and tolerance. For $`a\ge3`$, each additional helper doubles the batch capacity until a single batch suffices. At $`\beta=1/8`$ and error $`1/64`$, even [zero initialized helpers](science/initialization.md#live-call-budgets) suffice at a higher call budget. The circuit still borrows workspace.
+
+**How far can zero initialization go?** The [sharp error threshold](science/threshold.md) for bounded calls is $`\epsilon_*(\beta)=\beta^2/\pi-\beta^4/\pi^3+O(\beta^6)`$, about **0.004965727624** at $`\beta=1/8`$. Above it, no helper needs initialization. Below it, the worst case needs $`\log_2 n+O(1)`$ initialized helpers. The threshold is an infimum. Attainment at equality remains open.
 
 ## Does a good score require a gradient step?
 
