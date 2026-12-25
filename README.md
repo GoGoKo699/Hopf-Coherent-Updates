@@ -54,18 +54,16 @@ This holds for $`\beta^2\le\epsilon\le\beta/4`$ and sufficiently large $`n`$ dep
 | $`n/L\le A\le n`$ | $`\Theta_{\beta,\epsilon}(n/A)`$ |
 | $`A\ge n`$ | $`\Theta_{\beta,\epsilon}(1)`$ |
 
-**At the threshold itself**, the optimal worst-case call count with zero initialized helpers is [order $`\log\log n`$](science/endpoint-rate.md). The [lower bound](science/endpoint.md) uses changing incoming directions. On the [all-zero old tree](science/endpoint-chain.md#the-all-zero-tree) bounded calls suffice.
+**At the threshold itself**, both extreme budgets are sharp on general signed trees.
 
-For $`L=\lceil\log_2(n+2)\rceil`$ sufficiently large, a [comparison of binary prefixes](science/endpoint-prefix.md) gives the stronger guarantee
+| Resource held fixed | Optimal cost of the other resource |
+|---|---|
+| Zero initialized helpers | [$`\Theta_\beta(\log\log n)`$ calls](science/endpoint-rate.md) |
+| Any sufficiently large fixed call cap $`q`$ | [$`\log_2\log_2\log_2 n+O_{\beta,q}(1)`$ initialized helpers](science/endpoint-helpers.md) |
 
-```math
-\begin{aligned}
-q&=O_\beta(\log\log n),\\
-\epsilon&\le\epsilon_*(\beta)-c_\beta/L^3 .
-\end{aligned}
-```
+The [lower bound](science/endpoint.md) uses changing incoming directions. On the [all-zero old tree](science/endpoint-chain.md#the-all-zero-tree) bounded calls suffice without initialization. On arbitrary trees the bounded-call circuit uses one growing initialized register with only $`O_\beta(\log\log n)`$ basis states. Its [comparison](science/endpoint-helpers.md#a-comparison-without-a-frequency-register) uses a fixed number of features per bin regardless of marker spacing.
 
-This improvement shrinks with depth. The bound allows arbitrary known gates and finite borrowed space. If the call cap is fixed at equality, the optimal initialization count remains open. The [lower bound](science/endpoint.md#what-remains-open) is $`\log_2\log_2\log_2 n-O_{\beta,q}(1)`$ helpers and [order $`\log\log n`$ helpers suffice](science/endpoint-upper.md).
+Both constructions attain error at most $`\epsilon_*(\beta)-c_\beta/L^3`$ for $`L=\lceil\log_2(n+2)\rceil`$ sufficiently large, using a [comparison of binary prefixes](science/endpoint-prefix.md). This improvement shrinks with depth. Both bounds allow arbitrary known gates and finite borrowed space.
 
 For [slack $`\nu`$ above threshold](science/endpoint-rate.md#uniform-slack-above-the-threshold) and no initialized helpers, the optimal call cap uniform over all depths is $`\Theta_\beta(\log(1/\nu))`$ as $`\nu`$ tends to zero.
 

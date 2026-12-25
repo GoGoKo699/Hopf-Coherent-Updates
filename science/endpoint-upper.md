@@ -1,5 +1,7 @@
 # Bounded calls at the live threshold
 
+For the sharp count see [minimum initialization](endpoint-helpers.md). The construction here uses more initialized space and gives a separate proof by averaging over resolutions.
+
 [Live threshold](threshold.md) · [Necessary resources](endpoint.md) · [Chain margin](chain-margin.md) · [Finite checks](../verification/verify_scaling.py)
 
 **Theorem.** Fix $`0\lt \beta\le1/8`$. For every known signed tree of depth $`n`$, the [ordinary real update](model.md#the-update) admits a circuit with $`O_\beta(1)`$ controlled calls to the unknown real reflection and $`O_\beta(\log\log(n+2))`$ initialized helpers. The live operator error is at most $`\epsilon_*`$ on the full input and borrowed space, including leakage. The circuit is fixed before receiving the objective. It uses arbitrary known unitaries and borrowed work. This theorem gives no native gate bound or small numerical call cap.
