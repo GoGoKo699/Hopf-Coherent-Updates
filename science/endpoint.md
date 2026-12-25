@@ -455,7 +455,7 @@ Use the lower bound on $`\delta`$ again. Now $`d_0r+O(\ln r)\ge\ln H`$. Since $`
 
 ## A consequence just below the threshold
 
-On the zero tree, if the achieved error is $`\epsilon_n\le\epsilon_*`$, then for large $`n`$
+The following direct consequence is useful for comparison. [Testing the displacement](endpoint-margin.md#use-the-circuit-displacement-as-a-test) removes the $`q^2`$ term. On the zero tree, if the achieved error is $`\epsilon_n\le\epsilon_*`$, then for large $`n`$
 
 ```math
 \epsilon_*^2-\epsilon_n^2\ \le\ C_\beta\,\frac{q^2+qA}{\ln^2 n}.

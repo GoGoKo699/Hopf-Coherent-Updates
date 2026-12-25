@@ -8,7 +8,7 @@
 q_0(n)=\Theta_\beta(\ln L)=\Theta_\beta(\log\log n).
 ```
 
-**A shrinking improvement.** For some $`c_\beta\gt0`$, the same call order achieves joint error at most $`\epsilon_*-c_\beta/L^3`$. Thus the matching order holds throughout the interval from this tolerance up to $`\epsilon_*`$. For every fixed number $`a`$ of initialized helpers it still holds, since the [lower bound](endpoint.md) on $`q2^a`$ loses only a factor $`2^a`$ and the upper bound uses no initialized helpers.
+**A shrinking improvement.** [Mixing a borrowed level register](margin-zero.md) strengthens the margin to $`c_\beta(\ln L)^3/L^3`$. The proof here gives the initial prefix construction. For some $`c_\beta\gt0`$, the same call order achieves joint error at most $`\epsilon_*-c_\beta/L^3`$. Thus the matching order holds throughout the interval from this tolerance up to $`\epsilon_*`$. For every fixed number $`a`$ of initialized helpers it still holds, since the [lower bound](endpoint.md) on $`q2^a`$ loses only a factor $`2^a`$ and the upper bound uses no initialized helpers.
 
 The lower bound uses changing incoming directions. On the [all-zero old tree](endpoint-chain.md#the-all-zero-tree) bounded calls suffice at equality, even though a fixed positive error strictly below it costs [order $`L^2`$ calls](live-law.md) on that same tree. With a [positive slack](#uniform-slack-above-the-threshold) $`\nu`$ uniform in depth, the optimal cap on general trees has order $`\ln(1/\nu)`$ as $`\nu`$ tends to zero.
 

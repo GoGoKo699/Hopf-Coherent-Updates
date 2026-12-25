@@ -31,7 +31,7 @@ w_d=m_{d,\bar h_d},\qquad D_d=\sum_{c\ne h_d}m_{dc}^2 .
 
 Then $`D_d\ge w_d^2`$ and $`\sum_d w_d=\sum_i x_i-x_h\ge 3/4`$ for small $`K`$. Each other marker first differs from $`h`$ at just one depth. Write $`w_{(j)}`$ for the decreasing rearrangement.
 
-For a fixed $`a\gt0`$ and $`k=\lceil L/q\rceil`$, the **spread condition** is
+For a fixed spread constant $`a\gt0`$ (local to this proof) and $`k=\lceil L/q\rceil`$, the **spread condition** is
 
 ```math
 \sum_{j\gt k} w_{(j)}\ge a .
@@ -39,7 +39,7 @@ For a fixed $`a\gt0`$ and $`k=\lceil L/q\rceil`$, the **spread condition** is
 
 Impose it only in concentration. Constants for the promised construction can depend on $`a`$. A sufficiently small absolute $`a`$ covers the upper-bound example. No circuit receives $`h,u,w`$ or these tests.
 
-Use $`p`$ depth labels, where $`p`$ is the least power of two at least $`L`$. Pad unused labels by zeros. This register is borrowed. Repeat a direct sum of level comparisons in $`r=\lceil C_0q\rceil`$ different known bases. Each repetition uses one common objective port and a bounded number of calls.
+Use $`p`$ equal-dimensional depth blocks, where $`p`$ is the least power of two at least $`L`$. Pad unused labels by zeros. This register is borrowed. Repeat a direct sum of level comparisons in $`r=\lceil C_0q\rceil`$ different known bases. Each repetition uses one common objective port and a bounded number of calls.
 
 ## Mixing the borrowed labels
 
@@ -90,7 +90,7 @@ First, for all nonnegative arrays $`z`$,
 
 Impose (1) for every subset projector $`[\mathbf1_S]`$. For $`|S|\ge k`$, the mean of the sum is $`r|S|/p\ge C_0/2`$. The deviation is at most half the mean for large fixed $`C_0`$. Integrate over upper level sets of $`z`$. Smaller sets can be discarded by positivity. At every height the number of entries beyond the first $`k`$ is bounded by the retained count.
 
-Second, suppose $`F=\bigoplus F_d`$ is Hermitian with every block traceless and $`\|F_d\|\le\eta\sqrt{D_d}`$. Put $`b=r/L`$. Then we can arrange
+Second, fix the original depth blocks before tensoring with the extra identity described below. In (3) we require the bound simultaneously for matrices on those original blocks tensored with this identity. Suppose $`F=\bigoplus F_d`$ is Hermitian with every block traceless and $`\|F_d\|\le\eta\sqrt{D_d}`$. Put $`b=r/L`$. Then we can arrange
 
 ```math
 \pm b\,r^{-1}\sum_l U_l^T F U_l
@@ -157,7 +157,7 @@ s\,b_s^\dagger\mathrm iG^M_d b_s\succeq(c D_d-CK)I . \tag{4}
 
 In fact $`\|f^M\|_2=\sqrt{D_d}`$, the scalar weights sum to $`D_d`$ and the table error costs $`C\eta D_d`$. Choose $`\eta`$ sufficiently small. The [polynomial selectors](margin-small.md#realize-the-sibling-weights-without-identifying-the-marker) use $`\widehat u`$ and cost $`O(K)`$ in the internal sums, including the mass factor. The endpoint list change of order $`\sqrt K`$ is multiplied by that mass factor. The phase column errors and anchor replacement therefore cost $`O(\sqrt{K D_d}+K)`$ in the compression. Absorb the mixed term.
 
-For $`S`$ the leading compression is a scalar at least $`c w_d`$ times identity plus a traceless Hermitian block of norm at most $`C\eta\sqrt{D_d}`$. This uses the trace identity and the same sine inequality. The positive scalar is the actual trace, including $`\gamma_d`$.
+For $`S`$ the leading compression is a scalar at least $`c w_d`$ times identity plus a traceless Hermitian block of norm at most $`C\eta\sqrt{D_d}`$. This uses the trace identity and the same sine inequality. The positive scalar is the normalized trace, including $`\gamma_d`$.
 
 ### Sum the sibling columns before estimating their size
 
@@ -188,7 +188,7 @@ I-t G+R_t,\qquad \|R_t\|\le C t^2\|B\|^2 .
 
 As in the [two-column construction](endpoint-words.md#from-a-column-to-a-unitary), use $`K_a(C)=Ca^\dagger-aC^\dagger`$ for a spare label $`a`$. The bracket $`[K_a(Z),K_a(B)]`$ has active block $`BZ^\dagger-ZB^\dagger`$ and spectator $`B^\dagger Z-Z^\dagger B`$ on $`a`$. Include this block in $`G`$. It misses the leading critical action and obeys the same norm estimates. Split $`K_a(Z)`$ as a fixed linear combination of isometric-column generators. The bracket with each such generator is a fixed linear combination of five conjugations of $`K_a(B)`$ by its rotations, by differentiating the degree-two trigonometric polynomial. For each coefficient use the [four rotations](endpoint-prefix.md#four-rotations-and-all-inactive-inputs) with sine proportional to $`t`$, absorbing divisors. Their remainder is $`O(t^2\|B\|^2)`$ and multiplying a fixed number of factors preserves the bound. This also proves the blockwise bound for simultaneous levels, since the divisors and rotation angles are common.
 
-A physical substitution in any conjugated small rotation costs at most $`C|t|j`$, where $`j=m_H(1-m_H)`$, by subtracting identity from that rotation before telescoping the conjugators. This includes the fixed-time isometric conjugations, because the entire inner product they surround differs from identity by $`O(|t|)`$. Each word costs a fixed number of calls. We will use total absolute time $`O(\kappa)`$ for a small fixed $`\kappa`$, so substitution costs $`O(\kappa K)`$ in concentration and $`O(\kappa)`$ elsewhere.
+A physical substitution in any conjugated small rotation costs at most $`C|t|j`$, where $`j=m_H(1-m_H)`$, by subtracting identity from that rotation before telescoping the conjugators. This includes the fixed-time isometric conjugations, because the entire product of small rotations they surround differs from identity by $`O(|t|)`$. Each word costs a fixed number of calls. We will use total absolute time $`O(\kappa)`$ for a small fixed $`\kappa`$, so substitution costs $`O(\kappa K)`$ in concentration and $`O(\kappa)`$ elsewhere.
 
 ## Keep the gain as a quadratic form
 
@@ -199,9 +199,15 @@ H_l=U_l^T[D]U_l+K I,\qquad
 h_\xi=\langle\xi,\mathcal A(D)\xi\rangle,\quad e_\xi=h_\xi+K .
 ```
 
-Tensor identities are implicit. Apply each mass word at time $`t=\kappa/r`$. In the basis of row $`l`$, the displacement $`X_l`$ of the word from identity and its adjoint act on any unit data vector tensored with $`\xi`$ with norm at most $`Ct\sqrt{\langle\xi,H_l\xi\rangle}`$. The same estimate holds with a bounded data map in place of that vector, tensored with the identity. The remainder after its linear term has matrix elements between such vectors bounded by $`Ct^2\langle\xi,H_l\xi\rangle`$. These are the direct-sum estimates (4) and the blockwise word bound, transported by $`U_l`$. Globally $`\|X_l\|\le Ct`$.
+Tensor identities are implicit. Apply each mass word at time $`t=\kappa/r`$. In the basis of row $`l`$, the displacement $`X_l`$ of the word from identity and its adjoint act on any unit data vector tensored with $`\xi`$ with norm at most $`Ct\sqrt{\langle\xi,H_l\xi\rangle}`$. The same estimate holds with a bounded data map in place of that vector, tensored with the identity. The remainder after its linear term has matrix elements between such vectors bounded by $`Ct^2\langle\xi,H_l\xi\rangle`$. In each block the mass column itself has $`\|B_d\|\le C(\sqrt{D_d}+\sqrt K)`$ by the one-level table bound, selector error and bounded common columns. Hence before the basis change, both squared displacements $`X_l^\dagger X_l,X_l X_l^\dagger`$ are bounded blockwise by $`Ct^2(D_d+K)I`$, and the remainder norm by $`Ct^2(D_d+K)`$. Summing block contributions after transport by $`U_l`$ gives the claimed bounds, including for entangled borrowed inputs. Globally $`\|X_l\|\le Ct`$.
 
-Write the mass product as $`I+X`$. On those inputs $`X`$ and $`X^\dagger`$ have action norm at most $`C\kappa\sqrt{e_\xi}`$ by telescoping and Cauchy–Schwarz. The matrix elements of $`X+t\sum_l G_l^M`$ cost at most $`C\kappa^2 e_\xi`$. Indeed for all terms of degree at least two take the first and last displacements on the test vectors. The intermediate factors sum to an ordered subproduct of unitaries, of norm one. The bound follows by squaring $`Ct\sum_l\sqrt{\langle\xi,H_l\xi\rangle}`$ and adding the single-word remainders.
+Write the mass product as $`I+X`$. On those inputs $`X`$ and $`X^\dagger`$ have action norm at most $`C\kappa\sqrt{e_\xi}`$ by telescoping and Cauchy–Schwarz. The matrix elements of $`X+t\sum_l G_l^M`$ cost at most $`C\kappa^2 e_\xi`$. Indeed, ordering the product with higher indices on the left gives the exact identity
+
+```math
+X-\sum_l X_l=\sum_{i\gt j}X_i (I+X_{i-1})\cdots(I+X_{j+1})X_j .
+```
+
+Take the two outer displacements on the test vectors. Each intermediate product is unitary, including an empty product. The bound follows by squaring $`Ct\sum_l\sqrt{\langle\xi,H_l\xi\rangle}`$ and adding the single-word remainders.
 
 The [signed endpoint test](endpoint-rate.md#add-the-correction-on-the-left) changes $`Q=V^\dagger U`$ to $`V^\dagger(I+X)^\dagger U`$. Here $`U,V`$ denote the target and old approximation in the starting estimates. On $`p_s\xi`$ the linear term in the signed gap has factor $`\cos A_*\gt0`$ multiplying the signed compression of $`t\sum_l G_l^M`$. Replacing the endpoint actions by $`b_s,e^{\mathrm i sA_*}b_s`$ costs at most
 
@@ -302,7 +308,7 @@ The last example also shows why a failure of (6) gives little evidence for a gen
 \sigma\le M_0\sqrt q/L.
 ```
 
-A third circuit achieves improvement at least $`c_{\beta,M_0} q/L^2`$ under this condition. This covers the alternating example. Separately, the [repeated prefix comparison](margin-small.md#repetition-with-a-phase-on-the-root) suffices by itself when $`\sigma^2\ge 1/L`$.
+A third circuit achieves improvement at least $`c_{\beta,M_0} q/L^2`$ under this condition. This covers the alternating example for sufficiently large fixed $`M_0`$. Separately, the [repeated prefix comparison](margin-small.md#repetition-with-a-phase-on-the-root) suffices by itself when $`\sigma^2\ge 1/L`$.
 
 To prove the small-$`\sigma`$ statement, use $`\ell=2L`$ and the [prefix vectors](endpoint-prefix.md#a-linear-moment-on-each-interval) $`g_i,f_h`$ with $`g_i\cdot f_h=\operatorname{sgn}(i-h)/\ell`$. Write
 
@@ -335,7 +341,7 @@ Use a root-to-marker column with block $`\widehat u_i M_l(g_i,f_h)`$ at marker $
 
 Apply the same forward and reverse sweep at times $`\kappa/(2L)`$ using the four rotations. The linear term has norm $`O(\kappa(\sqrt R/L+RK/L))`$, the quadratic and higher costs are $`O(\kappa^2(R/L^2+K))`$, and substitutions cost $`O(\kappa R j/L)`$. As before the mixed term $`\sqrt{R K}/L`$ costs an arbitrarily small fraction of $`R/L^2`$ plus a constant times $`K`$. The signed test and square completion give the claimed margin.
 
-This last circuit has no guarantee here for larger $`\sigma`$ outside its promise. In particular the comparison error before the sweep can be as large as $`C\sqrt R\,\sigma`$, while the positive term we used is only of order $`R/L`$. Combining the different promises requires one circuit with a uniform bound on all responses.
+This last circuit has no guarantee here for larger $`\sigma`$ outside its promise. In particular the available upper bound on the comparison error before the sweep is $`C\sqrt R\,\sigma`$, while the positive term we used is only of order $`R/L`$. Combining the different promises requires one circuit with a uniform bound on all responses.
 
 ### Sharpness even when both conditions hold
 
@@ -365,7 +371,7 @@ Thus the original draw violates the joint promise with probability $`O(L^{-10})`
 
 There is a useful additional estimate on the sparse side. If $`D_b\ge c_1 q/L^2`$ and $`\sigma^2\le C_2 q D_b`$ in concentration for fixed positive $`c_1,C_2`$, the [earlier sibling comparison](margin-small.md#siblings-locate-a-second-positive-signal) alone after the starting circuit reaches improvement of order at least $`q/L^2`$. Indeed use $`R=\lceil C_3 q\rceil`$ conjugates and total time $`T=\kappa`$, with $`C_3`$ sufficiently large and $`\kappa`$ sufficiently small. The signed lower bound $`cD_b-C\sigma^2/R-CK`$ becomes $`cD_b/2-CK`$. The sibling proof uses only $`R\le L`$ for its geometric estimate. Its row expansion at time $`\kappa/R`$ costs $`O(\kappa^2(D_b+K))`$ in total and $`O(\kappa K)`$ in substitutions, so the same square completion applies. This estimate still requires a promise.
 
-For a concrete next test, keep the concentrated window and masses above. Change only the bits of $`h`$ in the window, taking the first $`q`$ siblings on the right, the last $`q`$ on the left, and alternating in the intervening even number of positions. This preserves the bounds for $`D_d,D_b,K,E`$ and the kernel argument. The cumulative imbalance on the middle part is now comparable to $`q/m_0`$. Each prefix containing $`h`$ has phase radius bounded below by $`\alpha_h`$ and above by $`1.6`$, so the sine of the radius stays bounded below. The phase center is still exponentially small after the window. Thus
+For a concrete next test, keep the concentrated window and masses above. Change only the bits of $`h`$ in the window, taking the first $`q`$ siblings on the right, the last $`q`$ on the left, and alternating in the intervening even number of positions. Redistribute each level’s prescribed mass uniformly on the sibling subtree determined by the new $`h`$. This preserves the bounds for $`D_d,D_b,K,E`$ and the kernel argument. The cumulative imbalance on the middle part is now comparable to $`q/m_0`$. Each prefix containing $`h`$ has phase radius bounded below by $`\alpha_h`$ and above by $`1.6`$, so the sine of the radius stays bounded below. The phase center is still exponentially small after the window. Thus
 
 ```math
 \sigma^2\asymp\frac{q^2}{L m_0}\asymp\frac{q^3}{L^2},

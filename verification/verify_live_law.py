@@ -152,7 +152,7 @@ def compare_windows():
     print("PASS  Exact window multiplicities, trace estimate and 18 taper scales")
 
 
-def extraction():
+def extraction(*, displacement=False):
     # Two controlled queries interleaved with random complex gates.
     n, A, B, q = 16, 2, 2, 2
     d = A*B
@@ -192,11 +192,19 @@ def extraction():
             T = np.kron(v[:, None], np.eye(d))-E[0]
             calls = [I-T@F@T.T for F in projections]
             actual = Z@calls[1]@Y@calls[0]@X
+            if displacement:
+                # Use the circuit's own displacement, correlated with every sign.
+                pin = np.kron(P[:, None], np.eye(B))
+                goal = (actual-baseline)@J@pin
+                assert norm(goal, 2) <= 2+1.e-12
             suffix = [Z@calls[1]@Y, Z]
             G = np.stack([-F@T.T@S.conj().T@goal for F, S in zip(projections, suffix)])
-            assert max(norm(g, 2) for g in G) <= sqrt(2)+1e-12
+            assert max(norm(g, 2) for g in G) <= sqrt(2)*(2 if displacement else 1)+1e-12
             transfer = J.T@(actual-baseline).conj().T@goal
             check(transfer, sum((V@J).conj().T@T@g for V, g in zip(pre, G)))
+            if displacement:
+                check(pin.conj().T@transfer, goal.conj().T@goal)
+                assert norm(transfer) <= 2*norm(goal)+1.e-12
             mean_G += G/96
             Ysign += sig[:, None, None]*transfer.reshape(n, B, B)[weak]/96
             for i, row in enumerate(weak):
@@ -209,7 +217,8 @@ def extraction():
     RR = np.hstack(matrices)
     rank = np.linalg.matrix_rank(RR, tol=1e-11)
     assert rank <= q*A*B < min(RR.shape)
-    print(f"PASS  Adjoint transfer, common kernel and sign extraction on {9*96} objectives")
+    test = "displacement" if displacement else "target"
+    print(f"PASS  Adjoint transfer, common kernel and sign extraction on {9*96} objectives ({test})")
     print(f"      Extracted matrix {RR.shape[0]} by {RR.shape[1]}, rank {rank}, cap {q*A*B}")
 
 
@@ -449,3 +458,4 @@ if __name__ == "__main__":
     batches()
     tagged_tuples()
     tilt_and_projection()
+    extraction(displacement=True)

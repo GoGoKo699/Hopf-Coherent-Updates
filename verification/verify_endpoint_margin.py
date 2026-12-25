@@ -259,6 +259,98 @@ def alternating():
     print("Nine alternating windows, prefix energies and raw signed projections passed.")
 
 
+def branch_average():
+    """Exercise noncommuting gains, leakage and both sides of a reused label."""
+    from scipy.linalg import block_diag, expm, hadamard
+
+    gen = np.random.default_rng(93514)
+
+    def unitary(d):
+        x = gen.normal(size=(d, d)) + 1j*gen.normal(size=(d, d))
+        return np.linalg.qr(x)[0]
+
+    def gram(x):
+        return x.conj().T@x
+
+    def positive(x):
+        close(x, x.conj().T)
+        assert np.linalg.eigvalsh(x)[0] >= -4.e-12
+
+    dim = 6
+    eye = np.eye(dim)
+    trials = 0
+    for labels in (1, 2, 4, 8):
+        prep = np.kron(hadamard(labels)/sqrt(labels), eye)
+        inclusion = np.eye(labels*dim)[:, :dim]
+        for angle in (.00496, .15):
+            for _ in range(4):
+                branches, weights = [], []
+                for _ in range(labels):
+                    basis = unitary(dim)
+                    theta = angle*gen.uniform(.2, .999, dim)*(-1.)**np.arange(dim)
+                    q = (basis*np.exp(1j*theta))@basis.conj().T
+                    v = unitary(3)[:, :1]
+                    weight = np.kron(np.eye(2), v@v.conj().T)
+                    # Fit the same noncommuting PSD matrix below both signed gaps.
+                    gaps = [np.sin(angle)-s*np.sin(theta) for s in (-1, 1)]
+                    roots = [(basis/np.sqrt(g))@basis.conj().T for g in gaps]
+                    weight *= .99/max(np.linalg.eigvalsh(x@weight@x)[-1] for x in roots)
+                    for gap in gaps:
+                        positive((basis*gap)@basis.conj().T-weight)
+                    assert np.linalg.norm(q@weight-weight@q) > 1.e-11
+                    branches.append(q.conj().T)
+                    weights.append(weight)
+                mux = prep.conj().T@block_diag(*branches)@prep
+                error = mux@inclusion-inclusion
+                avg = sum(gram(v-eye) for v in branches)/labels
+                close(gram(error), avg)
+                positive((2-2*np.cos(angle))*eye-avg
+                         -np.tan(angle/2)*sum(weights)/labels)
+                if labels > 1:
+                    assert np.linalg.norm(error[dim:]) > 1.e-5
+
+                # Arbitrary action on the nonzero labels can move leaked inputs.
+                # Small perturbations mix clean and dirty sectors on both sides.
+                def outside():
+                    ctrl = block_diag(eye, unitary((labels-1)*dim)) if labels > 1 else eye
+                    a = unitary(labels*dim)
+                    return expm(.0001*(a-a.conj().T))@ctrl
+
+                before, after = outside(), outside()
+                delta = after@mux@before@inclusion-inclusion
+                moved = mux@before@inclusion-after.conj().T@inclusion
+                close(gram(delta), gram(moved))
+                close(np.linalg.norm(after.conj().T@inclusion-inclusion, 2),
+                      np.linalg.norm(after@inclusion-inclusion, 2))
+                cost = sum(np.linalg.norm(v@inclusion-inclusion, 2)
+                           for v in (before, after))
+                assert np.linalg.norm(moved-error, 2) <= cost+1.e-12
+                trials += 1
+    print(trials, "branch averages with weighted signed gaps and label reuse passed.")
+
+
+def budget_split():
+    """Test both cases of the mass split, including ties and the k=1 edge."""
+    from math import ceil, log
+    count = 0
+    for length in (128, 255, 256, 1001, 4096, 32768):
+        for a in range(length.bit_length()):
+            cap = 2**a
+            q = ceil(log(length)/cap)
+            rows = q*cap
+            k = ceil(length/rows)
+            p = 1 << (length-1).bit_length()
+            assert rows <= length and rows*k >= p/2
+            for support in {1, k, min(length, 2*k), length}:
+                mass = np.zeros(length)
+                mass[:support] = .8/support
+                if mass[k:].sum() >= .25:
+                    assert (mass[k:]@mass[k:])/(2*p) >= 1/(64*length**2)
+                else:
+                    assert mass@mass >= rows/(8*length)
+                count += 1
+    print(count, "helper budgets and mass splits passed.")
+
 
 if __name__ == "__main__":
     geometry()
@@ -269,3 +361,5 @@ if __name__ == "__main__":
     symmetric_product()
     dyadic_spread()
     alternating()
+    branch_average()
+    budget_split()
