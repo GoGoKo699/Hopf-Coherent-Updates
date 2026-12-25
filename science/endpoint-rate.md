@@ -5,18 +5,20 @@
 **Theorem.** Fix $`0\lt \beta\le1/8`$ in the [ordinary real live update](threshold.md#the-sharp-infimum). Let $`q_0(n)`$ be the minimum worst-case call count for joint operator error at most $`\epsilon_*(\beta)`$ on every signed old tree of depth $`n`$, with zero initialized helpers. Put $`L=\lceil\log_2(n+2)\rceil`$. For all sufficiently large $`n`$,
 
 ```math
-c_\beta\ln L\le q_0(n)\le C_\beta\frac{(\ln L)^2}{\ln\ln L}.
+q_0(n)=\Theta_\beta(\ln L)=\Theta_\beta(\log\log n).
 ```
 
-The [lower bound](endpoint.md) needs changing incoming directions. On the [all-zero old tree](endpoint-chain.md#the-all-zero-tree) bounded calls suffice at equality, even though a fixed positive error strictly below it costs [order $`L^2`$ calls](live-law.md) on that same tree. With a [positive slack](#uniform-slack-above-the-threshold) $`\nu`$ uniform in depth, the optimal cap on general trees has order $`\ln(1/\nu)`$ as $`\nu`$ tends to zero.
+**A shrinking improvement.** For some $`c_\beta\gt0`$, the same call order achieves joint error at most $`\epsilon_*-c_\beta/L^3`$. Thus the matching order holds throughout the interval from this tolerance up to $`\epsilon_*`$. For every fixed number $`a`$ of initialized helpers it still holds, since the [lower bound](endpoint.md) on $`q2^a`$ loses only a factor $`2^a`$ and the upper bound uses no initialized helpers.
+
+The lower bound uses changing incoming directions. On the [all-zero old tree](endpoint-chain.md#the-all-zero-tree) bounded calls suffice at equality, even though a fixed positive error strictly below it costs [order $`L^2`$ calls](live-law.md) on that same tree. With a [positive slack](#uniform-slack-above-the-threshold) $`\nu`$ uniform in depth, the optimal cap on general trees has order $`\ln(1/\nu)`$ as $`\nu`$ tends to zero.
 
 The circuit knows the old tree before receiving the reflection. It can use arbitrary known gates and finite borrowed space. The error includes literal phase and joint return on every input. There is no preparation, reset or measurement of helpers. These are objective-call bounds only. No efficient gate or borrowed-space bound is claimed.
 
 ## Proof strategy
 
-Use [finite interpolation](endpoint-words.md) to realize the [common-anchor approximation](endpoint-chain.md). Group the path of high incoming probability in geometric intervals. A signed square-root comparison pays for rounding inside the most important interval. We can truncate the intervals early and use a [second comparison](endpoint-comparison.md) to cover the remaining error.
+Use [finite interpolation](endpoint-words.md) to realize the [common-anchor approximation](endpoint-chain.md). Group the path of high incoming probability in geometric intervals. A signed square-root comparison pays for rounding inside the most important interval. To stop the refinement early, use a [prefix comparison](endpoint-prefix.md) on the whole high path. A linear moment replaces the sine on each prefix. A symmetric matrix on borrowed qubits cancels the other phase component exactly. This keeps the number of calls for the final comparison bounded as $`n`$ grows.
 
-We first prove the simpler $`O_\beta(\log n)`$ call bound without the weak comparison. Then we cut off the geometric mesh earlier and add that comparison once. Let $`0\lt \beta\le1/8`$, $`z=z(\beta)`$, $`A=2\arctan z`$. Suppress tensor identities on arbitrary borrowed work. The letters $`c,C`$ denote positive constants that may change and may depend on $`\beta`$ and the fixed constants in the common-anchor estimates. They are independent of depth and the geometric mesh.
+We first prove the simpler $`O_\beta(\log n)`$ call bound without the prefix comparison. Then we cut off the geometric mesh earlier and add that comparison once. Let $`0\lt \beta\le1/8`$, $`z=z(\beta)`$, $`A=2\arctan z`$. Suppress tensor identities on arbitrary borrowed work. The letters $`c,C`$ denote positive constants that may change and may depend on $`\beta`$ and the fixed constants in the common-anchor estimates. They are independent of depth and the geometric mesh.
 
 ## Common-anchor estimates
 
@@ -321,49 +323,89 @@ Let $`q_{\rm unif}(\nu)`$ be the least cap that works at error $`\epsilon_*+\nu`
 
 The variable-cutoff estimate including substitutions gives both sine bounds with deficit at most $`B_\beta\lambda`$. The relative unitary stays within distance one of identity, so every absolute eigenangle is at most $`\pi/3`$. Sine has derivative at least $`1/2`$ there and chord distance is 1-Lipschitz in angle. Thus the operator error is at most $`\epsilon_*+2 B_\beta\lambda`$. Choose $`\lambda=\nu/(2+2B_\beta)`$.
 
-All word lengths per group and all accuracy choices prior to the cutoff depend only on $`\beta`$. The number of nonempty high bins is at most $`n`$ regardless of $`\nu`$. Each common-anchor word uses $`O_\beta(n+1)`$ data labels, reusable between groups, and the rank-one phases run in sequence without extra copies. Hence the [small-depth exception](#total-cost-and-the-open-factor) is independent of $`\nu`$. Including the [uniform lower bound](endpoint.md#a-uniform-tolerance-above-the-threshold) with zero initialized helpers gives
+All word lengths per group and all accuracy choices prior to the cutoff depend only on $`\beta`$. The number of nonempty high bins is at most $`n`$ regardless of $`\nu`$. Each common-anchor word uses $`O_\beta(n+1)`$ data labels, reusable between groups, and the rank-one phases run in sequence without extra copies. Hence the [small-depth exception](#total-cost-and-scope) is independent of $`\nu`$. Including the [uniform lower bound](endpoint.md#a-uniform-tolerance-above-the-threshold) with zero initialized helpers gives
 
 ```math
 q_{\rm unif}(\nu)=\Theta_\beta(\ln(1/\nu))
 \quad(\nu\downarrow0).
 ```
 
-This determines the order for a cap over all depths. The leading constant and the optimal rate at zero slack on general trees remain open.
-
 ## Closing the gap left by the cutoff
 
-Keep half the fixed complementary gap in the square completion throughout, so the last inequality includes an additional $`c''(I-P_s)`$ in the conjugated coordinates before returning the implementation errors. If a separate perturbation has uniform size $`O(t)`$ and projected improvement $`c t/L`$ whenever $`K\le L^{-3}`$, where $`L=\lceil\log_2(n+2)\rceil`$ here denotes the bit count, use $`\lambda=t^2`$, $`0\lt t\le L^{-5}`$. The perturbation adds $`O(t^2)`$ in the square completion. Indeed $`2Ct\|P_s v\|\|(I-P_s)v\|`$ costs at most $`(c''/2)\|(I-P_s)v\|^2+O_\beta(t^2)\|P_s v\|^2`$ for any vector $`v`$. For larger $`K`$ its whole norm is $`o(K)`$. For $`K\le L^{-3}`$ the reserved $`c t/L`$ pays $`O(\lambda+t^2)`$ and leaves positive slack.
+Take $`\lambda=L^{-4}`$. The last comparison acts on the **entire high path** $`H`$ after all groups and the reset comparison. It does not need to know whether there is a dominant bin.
 
-In particular take the real skew comparison $`\mathcal E`$ from the [centered construction](endpoint-comparison.md#pay-for-the-comparison-once). It suffices to apply it once, after all groups and the reset comparison, to the entire high path using the unweighted response coefficients $`\rho_i`$. To justify this, pad the dominant rounded column $`u_i=\sqrt{p_{\rm top}}\rho_i`$ by zeros on the other positions. Its distance to the high-path response in Euclidean norm is $`O(\sqrt K)`$. The map from the real input column to the ideal skew comparison is uniformly Lipschitz in that norm, independently of its implementation normalization. Indeed squared weights change in $`\ell_1`$ by at most twice the column change, the weighted affine coefficients have bounded derivatives, and the phases change in sup norm by the same order since $`|L v_i\cdot w_j|\le1+L^{-3}`$ for the fixed compressed feature table of the entire path. Truncated exponentials on this fixed interval have uniformly bounded derivatives by the full absolute series. Thus the moments and their Clifford images change by $`O(\sqrt K)`$ and the column endpoint factors have unit-norm tags. The padded ideal calculation agrees with the concentrated one, with the bit labels of the full high path. The sign comparison is unchanged by zero entries.
+### Keep the complementary gap
 
-Apply $`\exp(-t\mathcal E)`$ last, placing it at the far left of the circuit. Its contribution to $`s\operatorname{Im}Q`$ compressed to $`P_s`$ has leading part
+Write $`U`$ for the true product in old coordinates and $`V_{\rm cut}`$ for the circuit up to this point. In concentration multiply both on the right by the inverse of the ideal preceding product $`V_-`$, denoting the results by hats. As above $`Q=\widehat V_{\rm cut}^\dagger\widehat U`$ and $`P_s`$ includes the identity on every borrowed register. Write $`\Xi=K+E+\lambda`$. We use
 
 ```math
 \begin{aligned}
-&st\,\operatorname{Im}\left(e^{\mathrm i s A} b_s^\dagger\mathcal E(u)b_s\right)\\
-&\qquad\preceq-ct/L\,I\quad(K\le L^{-3}),
+&\sin A\,I-s\operatorname{Im} Q\\
+&\quad\succeq[c(K+E)-C\lambda]I+c_0(I-P_s),
 \end{aligned}
 ```
 
-because $`\mathcal E(u)`$ is supported on the dominant markers and $`y^\dagger \mathrm i\mathcal E(u)y\succeq c/L\,I`$. Realness gives the conjugate bound. Replacing the remaining factors by their leading actions and using the Lipschitz estimate costs
-
 ```math
-C t\left(\sqrt K+\sqrt w+\tau\sqrt{E+K}\right)+O(t^2).
+\begin{aligned}
+&\|\widehat V_{\rm cut}p_s-b_s\|\\
+&\quad+\|\widehat U p_s-e^{\mathrm i sA}b_s\|
+\le C\sqrt\Xi .
+\end{aligned}
 ```
 
-By $`w\le C\delta(K+t^2)`$ this is at most any prescribed small multiple of $`K+\tau E`$ plus $`O(t^2)`$. Consequently one such comparison suffices with commutator remainder $`o(t/L)`$ and the separate errors below. The number of chains and reset phases is $`O_\beta(1+\log(1/t))`$, independent of the comparison's own call count.
+For the first estimate reserve half the fixed complementary gap in the [square completion](#combining-the-estimates). This changes only its constant cost on $`P_s`$. The fixed echo strength is absorbed into $`c`$. The second estimate follows from the common-anchor actions, bin drift $`O(\sqrt w)`$ with $`w\le C\delta(K+\lambda)`$, outside motions $`O(\sqrt{1-m})`$, echo $`O(\sqrt{E+K})`$ and joint substitutions $`O(K)`$. Both estimates include the separate spectator.
 
-The [spare block](endpoint-comparison.md#pay-for-the-comparison-once) from this last comparison is $`O_\beta(t)`$ in norm and annihilates $`b_s`$ in its generator, so its projected cost is covered by exactly the same replacement estimate. The additional physical substitution error is $`o(K)`$ at concentration and $`o(1)`$ elsewhere. These costs fit the retained margins. Both signed inequalities therefore hold on the full physical space, and all relative angles are in $`[-A,A]`$.
+### Add the correction on the left
 
-## Total cost and the open factor
-
-Take $`d=\lceil5\ln L/\ln\ln L\rceil`$, $`t=L^{-C_\beta d}`$, $`\lambda=t^2`$, for all sufficiently large $`n`$. The geometric groups and the sine quadrature cost $`O_\beta(1+\ln(1/\lambda))`$ calls. The centered comparison costs $`O_\beta(d)`$ calls once, giving
+Use the [prefix comparison](endpoint-prefix.md) with $`t=1/(M_\beta L)`$, first with ideal query rotations. Its real skew $`G`$ is bounded everywhere, and in concentration there is a scalar $`.3/L\le\sigma\le C`$ such that
 
 ```math
-q_0(n)= O_\beta(d\ln L+d)
-=O_\beta\left(\frac{(\ln L)^2}{\ln\ln L}\right).
+\begin{aligned}
+&\|G\|\le C(\sigma+\sqrt K),\\
+&s\,b_s^\dagger\mathrm iG b_s\succeq(c\sigma^2-CK)I .
+\end{aligned}
 ```
 
-All choices of labels, tags, words and times are fixed before the reflection is supplied. At the finitely many smaller depths, if copies do not fit, simulate each individual update exponential to a fixed fraction of $`\epsilon_*`$ divided by the number of markers using the [four conjugates](initialization.md#four-conjugates-per-group). For example allow $`\epsilon_*/(2(2^n-1))`$ per marker. A fixed product formula suffices on this finite set. This also covers the small depths of the zero-tree result.
+The [four rotations](endpoint-prefix.md#four-rotations-and-all-inactive-inputs) give $`I-tG+O(t^2\|G\|^2)`$ on the full space. Taking the adjoint changes the sign. The change of $`Q`$ is therefore
 
-**What remains.** The lower bound is $`\Omega_\beta(\ln L)`$ on the worst signed tree. To reach it by this approach one would need a signal with projected gain at least $`L^{-O_\beta(1)}`$ at cost $`O_\beta(\ln L)`$, while retaining uniform control of its action away from concentration. The present phase approximation loses a factor growing with its degree in the exponent of the normalization. The proof gives no lower bound on that loss.
+```math
+t\widehat V_{\rm cut}^\dagger G\widehat U
++O\big(t^2(\sigma^2+K)\big).
+```
+
+On compressing the change of $`s\operatorname{Im} Q`$ to $`P_s`$, the leading term is
+
+```math
+\begin{aligned}
+&st\operatorname{Im}(e^{\mathrm i s A}b_s^\dagger G b_s)\\
+&\qquad=-st\cos A\, b_s^\dagger\mathrm iG b_s .
+\end{aligned}
+```
+
+Replacing both endpoint actions costs $`Ct\sqrt\Xi(\sigma+\sqrt K)`$. Absorb $`\sigma\sqrt\Xi`$ into a small fraction of the $`\sigma^2`$ gain plus a constant times $`\Xi`$. Together the compression is at most
+
+```math
+\big[-ct\sigma^2+Ct\Xi+Ct^2(\sigma^2+K)\big]I .
+```
+
+The full change has norm at most $`Ct(\sigma+\sqrt K)`$. For large $`L`$ this spends at most a quarter of $`c_0`$ on the complement. Completing a square against another quarter costs $`Ct^2(\sigma^2+K)`$ on $`P_s`$. The remaining half covers the new $`ct\sigma^2`$ margin on the complement. Since $`t\to0`$, both new signed gaps are at least
+
+```math
+\big[c(K+E+t\sigma^2)-C\lambda\big]I .
+```
+
+For the [physical substitution](endpoint-prefix.md#four-rotations-and-all-inactive-inputs) choose a fixed accuracy last. The total cost in joint norm is at most $`\eta m_H(1-m_H)`$, with $`m_H=\|\rho_H\|^2\ge m`$. This spends at most $`\eta K`$ in concentration. Away from concentration the ideal correction costs $`O(t)`$ and the fixed substitution error can be made smaller than half the existing fixed gap. The physical circuit need not fix the root exactly.
+
+### Convert the margin to error
+
+We have $`t\sigma^2\ge .09/(M_\beta L^3)`$, which dominates the $`O(L^{-4})`$ cutoff loss. The relative angles stay in $`(-\pi/2,\pi/2)`$ by the original distance bound and the small perturbations. The two signed inequalities now put every absolute angle below $`A`$ by at least $`c_\beta/L^3`$, since sine is 1-Lipschitz. Chord distance has derivative at least $`\cos(A/2)`$ on $`[0,A]`$. This gives joint error at most $`\epsilon_*-c'_\beta/L^3`$ for all sufficiently large $`n`$, including the region with fixed slack.
+
+<a id="total-cost-and-the-open-factor"></a>
+
+## Total cost and scope
+
+The geometric groups and sine quadrature take $`O_\beta(1+\ln(1/\lambda))=O_\beta(\ln L)`$ calls. The prefix comparison adds $`O_\beta(1)`$ calls once. The [two-input lower bound](endpoint.md) applies also to every stricter tolerance. This proves the claimed order at equality and throughout the stated shrinking interval below it.
+
+All labels, tags, words and times are fixed before the reflection is supplied. At the finitely many smaller depths without room for copies, use the [four conjugates](initialization.md#four-conjugates-per-group) to simulate each individual update exponential to error $`\epsilon_*/(2(2^n-1))`$. A fixed product formula suffices on this finite set. This also covers the small depths of the zero-tree result.
+
+**Open questions.** The best leading constant and the largest improvement below threshold at this call order are unknown. The [deficit bound](endpoint.md#a-consequence-just-below-the-threshold) limits that improvement to $`O_\beta((\ln L)^2/L^2)`$ with zero initialization and $`O_\beta(\ln L)`$ calls. At equality with [bounded calls](endpoint-upper.md), the optimal number of initialized helpers also remains open.
