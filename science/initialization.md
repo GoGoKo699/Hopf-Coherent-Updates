@@ -22,10 +22,10 @@ At [equality](endpoint.md) the budgets obey $`q2^a=\Omega_\beta(\log\log n)`$. T
 
 | Constraint | Necessary at equality | Sufficient at equality |
 |---|---|---|
-| Bounded calls | $`\log_2\log_2\log_2 n-O_{\beta,q}(1)`$ initialized helpers | [Multiscale construction](endpoint-upper.md) with $`O_\beta(\log\log(n+2))`$ initialized helpers |
+| Bounded calls | $`\log_2\log_2\log_2 n-O_{\beta,q}(1)`$ initialized helpers | [One reusable register](endpoint-helpers.md) with $`\log_2\log_2\log_2 n+O_\beta(1)`$ initialized helpers |
 | Zero initialized helpers | $`\Omega_\beta(\log\log n)`$ calls | [Geometric groups and a prefix comparison](endpoint-rate.md) with $`O_\beta(\log\log n)`$ calls |
 
-The second row settles the call order on general signed trees. The first leaves the optimal helper count open. On the [all-zero old tree](endpoint-chain.md), zero initialization and bounded calls suffice. The [separate construction below threshold](borrowed-scaling.md) reaches $`\beta^2/4`$ with $`O_\beta(\log^2(n+1))`$ calls and only $`\log_2\log_2(n+1)+O_\beta(1)`$ borrowed qubits. All these query bounds allow unrestricted known gates.
+Both rows are sharp on general signed trees. The first lower bound applies for every fixed positive call cap $`q`$, and the upper bound holds for every $`q\ge Q_\beta`$ for a sufficiently large constant $`Q_\beta`$. On the [all-zero old tree](endpoint-chain.md), zero initialization and bounded calls suffice. The [separate construction below threshold](borrowed-scaling.md) reaches $`\beta^2/4`$ with $`O_\beta(\log^2(n+1))`$ calls and only $`\log_2\log_2(n+1)+O_\beta(1)`$ borrowed qubits. All these query bounds allow unrestricted known gates.
 
 ## Live call budgets
 
