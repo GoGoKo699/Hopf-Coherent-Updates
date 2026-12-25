@@ -67,7 +67,7 @@ The [lower bound](science/endpoint.md) uses changing incoming directions. The ci
 | Zero initialized helpers | [$`\Theta_\beta(\log\log n)`$ calls](science/endpoint-rate.md) |
 | Any sufficiently large fixed call cap $`q`$ | [$`\log_2\log_2\log_2 n+O_{\beta,q}(1)`$ initialized helpers](science/endpoint-helpers.md) |
 
-The same order holds down to $`\epsilon_*(\beta)-c_\beta/L^3`$ using a [comparison of binary prefixes](science/endpoint-prefix.md). The [largest improvement at that call order](science/endpoint-margin.md) is of order $`\min\{1,1/L+2^a/n\}`$ for $`2^a\ge L`$. With zero initialized helpers a factor of order $`L/\ln L`$ remains between bounds. The results allow arbitrary known gates and finite borrowed space.
+The same order holds down to $`\epsilon_*(\beta)-c_\beta/L^3`$ using a [comparison of binary prefixes](science/endpoint-prefix.md). The [largest improvement at that call order](science/endpoint-margin.md) is of order $`\min\{1,1/L+2^a/n\}`$ for $`2^a\ge L`$. With [zero initialized helpers](science/margin-zero.md) a factor of order $`L/(\ln L)^2`$ remains between bounds. The results allow arbitrary known gates and finite borrowed space.
 
 For [small slack $`\nu\gt0`$ above threshold](science/endpoint-tradeoff.md#positive-slack), replace $`\ln L`$ in the numerator by $`\min\{\ln L,\ln(1/\nu)\}`$ at depth $`n`$, or by $`\ln(1/\nu)`$ for a cap working at every depth.
 

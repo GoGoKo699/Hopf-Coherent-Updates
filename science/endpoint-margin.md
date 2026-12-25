@@ -1,6 +1,6 @@
 # How much can the optimal call order improve on equality?
 
-[Full tradeoff at equality](endpoint-tradeoff.md) · [Necessary bounds](#how-far-below-the-threshold-can-a-circuit-go) · [Few helpers](margin-small.md) · [Larger registers](margin-levels.md) · [Checks](../verification/verify_endpoint_margin.py)
+[Full tradeoff at equality](endpoint-tradeoff.md) · [Necessary bounds](#how-far-below-the-threshold-can-a-circuit-go) · [Zero helpers](margin-zero.md) · [Few helpers](margin-small.md) · [Larger registers](margin-levels.md) · [Checks](../verification/verify_endpoint_margin.py)
 
 **Research result.** The improvement is sharp for initialized dimension at least logarithmic in the depth. For smaller dimensions there is still a gap, including at zero initialization.
 
@@ -16,21 +16,23 @@ The [optimal order at equality](endpoint-tradeoff.md) is $`Q`$. To specify the o
 
 | Initialized dimension | Achievable improvement | Upper bound on improvement |
 |---|---|---|
-| $`1\le A\le\ln L`$ | $`(\ln L)^2/(A L^3)`$ | $`(\ln L)/L^2`$ |
+| $`A=1`$ | $`(\ln L)^3/L^3`$ | $`(\ln L)/L^2`$ |
+| $`1\lt A\le\ln L`$ | $`(\ln L)^2/(A L^3)`$ | $`(\ln L)/L^2`$ |
 | $`\ln L\le A\lt L`$ | $`A/L^3`$ | $`A/L^2`$ |
 | $`L\le A\le n/L`$ | $`1/L`$ | $`1/L`$ |
 | $`n/L\le A\le n`$ | $`A/n`$ | $`A/n`$ |
 | $`A\ge n`$ | $`1`$ | $`1`$ |
 
-The third row extends to $`A\ge cL`$ for any fixed $`c\gt0`$, up to $`n/L`$, allowing the call constant and implicit constants to depend on $`c`$. The final row means that a fixed positive improvement is possible. It makes no assertion of exact implementation.
+The fourth row extends to $`A\ge cL`$ for any fixed $`c\gt0`$, up to $`n/L`$, allowing the call constant and implicit constants to depend on $`c`$. The final row means that a fixed positive improvement is possible. It makes no assertion of exact implementation.
 
 ## Why the regimes differ
 
 - [The obstruction](#use-the-circuit-displacement-as-a-test) applies already on the zero tree. Testing the adjoint expansion against the circuit's own displacement controls its squared size directly. A second estimate separates the part of the input that can reach the root.
-- [With few helpers](margin-small.md), a phase on the root keeps the substitution error under control through repeated corrections. A second comparison uses the first bit at which a marker differs from the exceptional one. At zero initialization the guaranteed margin increases by a factor of order $`(\ln L)^2`$ over the [single prefix correction](endpoint-rate.md).
+- [With few helpers](margin-small.md), a phase on the root keeps the substitution error under control through repeated corrections. A second comparison uses the first bit at which a marker differs from the exceptional one.
+- [With zero helpers](margin-zero.md), mixing a borrowed label over known bases adds another factor of order $`\ln L`$ to the margin. A separate circuit matches the upper bound when a fixed amount of mass remains after dropping the $`\lceil L/\lceil\ln L\rceil\rceil`$ largest first-difference levels. This includes the entire upper-bound family.
 - [With a label for the level](margin-levels.md), the circuit cancels the prefix containing the exceptional marker separately at each depth. The gain includes a term linear in all other marker masses. [Short addresses](margin-levels.md#a-short-address-for-a-larger-improvement) give the final regime.
 
-**Remaining question.** Can the upper bounds on improvement be attained when $`A=o(L)`$? At zero initialization the remaining ratio is $`L/\ln L`$. At bounded calls and $`A`$ of order $`\ln L`$ the ratio is $`L`$. Neither a matching construction nor a stronger obstruction is proved here. These are query results. No efficient native implementation or leading constant is claimed.
+**Remaining question.** Can the upper bounds on improvement be attained when $`A=o(L)`$? At zero initialization the remaining ratio is $`L/(\ln L)^2`$. At bounded calls and $`A`$ of order $`\ln L`$ the ratio is $`L`$. Neither a matching construction nor a stronger obstruction is proved here. These are query results. No efficient native implementation or leading constant is claimed.
 
 ## How far below the threshold can a circuit go?
 
