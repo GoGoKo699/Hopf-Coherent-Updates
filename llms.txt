@@ -12,6 +12,7 @@
 ## Research questions
 
 - Which inputs, which norm and what access? [The model](science/model.md) defines calibration, signed incoming amplitudes and three output conventions.
+- Is the first column cheaper? [State update](science/state.md) separates forward preparation from the fixed frame with a cubic error threshold and order $`\log n`$ calls at equality with zero initialized helpers.
 - Can the gradient act without numerical readout? [One-step compiler](science/compiler.md) proves a complete-frame query bound via ordered changes and a Taylor expansion.
 - Is a classical file as good as a quantum register? [One-use programs](science/programs.md) compares average channels and separately prices a reliable printed description.
 - What if both builders receive only independent Hopf QBP states? [Records](science/records.md) proves the real copy advantage, its loss for complex responses and the equal-split exception.
