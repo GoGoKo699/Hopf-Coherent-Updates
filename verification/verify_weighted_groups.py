@@ -143,7 +143,87 @@ def joint_checks():
     print("80 complex prefix columns and 18 projected joint readouts passed.")
 
 
+def paired_readout():
+    """Average both random choices and terminal outcomes on actual paired losses."""
+    from itertools import product
+    from verify_hopf_update import tree
+
+    n = 5
+    eye = np.eye(2**n)
+    x = eye[0]
+    angles = np.zeros(2**n-1)
+    _, labels, _, _, a = tree(n, angles)
+    path = 1 << np.arange(n-1, -1, -1)
+    first, second = np.triu_indices(n, k=1)
+    side = path[first]+path[second]
+    # Include one genuine response entry outside the heavy path as padding.
+    slots = np.r_[path, 7]
+    signs = np.array(list(product((-1., 1.), repeat=len(slots))))
+    rng = np.random.default_rng(71322)
+
+    # The reference has Walsh label zero. Only reference pairs have the high bit set.
+    # This smaller sign family only needs to report reference products.
+    width = len(path)+len(side)
+    codes = [0]+list(range(16, 16+width))
+    signs_out = np.array([[(-1.)**bin(i & j).count("1") for j in codes] for i in range(32)])
+    assert norm(signs_out.T@signs_out-32*np.eye(width+1)) < 1e-14
+
+    def outputs(beta, v, q):
+        # With zero old angles, every real unit v used here is a reflection response.
+        u, _, _, tangent, new = tree(n, -beta*a*(labels@v))
+        r = u.T@q@u[:, 0]
+        target = labels.T@(new*(tangent.T@q@u[:, 0]))
+        frozen = np.zeros_like(eye)
+        frozen[0, path] = beta*v[path]
+        frozen[path, 0] = -beta*v[path]
+        u0 = expm(frozen)
+        r0 = u0.T@q@u0[:, 0]
+        mass_before = np.r_[0., np.cumsum((beta*v[path])**2)[:-1]]
+        h = r[path]-.5*mass_before*r0[path]
+
+        # At this finite size choose k=1 and kappa=1/sqrt(d), so Y=X exactly.
+        masses = (v[slots]**2).reshape(2, 3).sum(axis=1)
+        weights = 1-(1-masses)**int(np.ceil(2000/beta**2))
+        sums = (signs*v[slots]).reshape(len(signs), 2, 3).sum(axis=2)
+        clipped = np.clip(beta*(sums@weights), -1., 1.)
+        g = np.empty((len(signs), width))
+        g[:, :n] = h
+        g[:, n:] = -r[side]*signs[:, first]*clipped[:, None]
+        length = norm(g, axis=1)
+        angle = .5*np.arcsin(np.minimum(length, 1.))
+        scale = np.divide(np.sin(angle), length, out=np.full_like(length, .5), where=length > 0)
+        state = np.column_stack((np.cos(angle), scale[:, None]*g))
+        prob = (state@signs_out.T)**2/len(signs_out)
+        assert np.max(abs(prob.sum(axis=1)-1)) < 1e-13
+        means = prob@signs_out[:, 1:]
+        assert norm(means-g/np.maximum(1., length[:, None])) < 1e-13
+        measured = np.zeros_like(x)
+        measured[np.r_[path, side]] = means.mean(axis=0)
+        assert norm(measured-target) <= beta**2/8
+        return measured
+
+    count = 0
+    for beta in (1/8, 1/16, 1/64):
+        s = np.sin(beta)
+        for tau, omega, lam in product((-1., 1.), repeat=3):
+            v = omega*eye[4]
+            y = np.cos(beta)*x-s*v
+            r = (tau*eye[16]-lam*s*eye[5])/sqrt(1+s*s)
+            result = outputs(beta, v, eye-np.outer(y-r, y-r))
+            assert tau*result[16]+omega*lam*result[5] > 1+.30*beta**2
+            count += 1
+        for _ in range(16):
+            v = rng.normal(size=len(x))
+            v[slots] *= 4.
+            basis, _ = np.linalg.qr(rng.normal(size=eye.shape))
+            q = (basis*rng.choice([-1., 1.], len(x)))@basis.T
+            outputs(beta, v/norm(v), q)
+            count += 1
+    print(f"{count} paired-loss readouts passed with 64 sign choices and 32 outcomes each.")
+
+
 if __name__ == "__main__":
+    paired_readout()
     joint_checks()
     random = np.random.default_rng(38916)
     sketch(random)

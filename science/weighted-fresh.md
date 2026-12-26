@@ -139,4 +139,10 @@ The inequality follows by Cauchy–Schwarz and $`2uv\le u^2+v^2`$ on the two dis
  \le16q\sqrt{3(1+3qA)/m}.
 ```
 
-A positive left side forces $`q\ge1`$ and yields the theorem. At $`\epsilon=\beta^2/8`$ the left side exceeds $`.30\beta^2`$, using $`\sin\beta\ge.99\beta`$ and $`1+\sqrt{1+s^2}\le2.01`$.
+Denote the left side by $`\Delta`$. If $`\Delta\gt 0`$, then $`q\ge1`$ and $`1+3qA\le4qA`$. Squaring gives the explicit bound
+
+```math
+q^3 A\ge\frac{\Delta^2\lfloor n/3\rfloor}{3072}.
+```
+
+At $`\epsilon=\beta^2/8`$ the gap $`\Delta`$ exceeds $`.30\beta^2`$, using $`\sin\beta\ge.99\beta`$ and $`1+\sqrt{1+s^2}\le2.01`$.

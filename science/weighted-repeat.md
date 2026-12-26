@@ -49,7 +49,15 @@ There are two types of retained descendants.
 a_k'=t_{ik}\,A_i P_i\sin\delta_i+O(\xi).
 ```
 
-Write $`i=i(k)`$ for this unique split. This formula includes the sign of each old branch. All such estimates are per incoming amplitude and will be multiplied by $`r_k`$, so none incurs a factor equal to the number of sites.
+Write $`i=i(k)`$ for this unique split. This formula includes the sign of each old branch. Explicitly, the side error in the incoming amplitude is at most
+
+```math
+\beta\xi+\sqrt w/\xi+
+ |\sin\delta_i|\big(w/\xi^2+\beta\sqrt w/\xi\big)
+ \le (1+\beta)\xi .
+```
+
+The three terms cover the relative subtree error, the old leaving amplitude and the continuation error. This bound also dominates the errors on heavy, terminal and discarded labels. Multiplication by $`r_k`$ therefore bounds the Euclidean error of the whole geometric approximation by $`(1+\beta)\xi`$ since $`\|r\|_2=1`$.
 
 ## Two nearby vectors
 
@@ -119,9 +127,9 @@ Y_i=s_{\rm ref}s_i\quad(i\in\mathcal H\cup\mathcal T),\qquad
 Set every omitted coordinate to zero. Each value is bounded by one since $`\beta(1+1/\alpha)=1`$. The resulting mean vector is $`2/D`$ times the column with entries $`h_i`$ and $`\beta a_i t_{ik} b_i r_k`$. The identity $`\beta a_i b_i^*=A_iP_i\sin\delta_i`$ handles the side branches. Replacing $`b^*`$ by $`b`$ costs at most $`\beta^5/8`$ in norm, since $`\sum_k r_k^2\le1`$ even when many $`k`$ share one $`i`$. Thus the bias is at most
 
 ```math
-O(\xi)+.525\beta^4+\beta^5/8+3.5\beta^4\le O(\xi)+4.1\beta^4 ,
+(1+\beta)\xi+.525\beta^4+\beta^5/8+3.5\beta^4\le (1+\beta)\xi+4.1\beta^4 ,
 ```
 
 where the scaling loss uses $`\|g\|_2\le1`$.
 
-Finally a joint state vector error $`\eta`$ changes the reduced data density by $`\|\Delta\rho\|_1\le2\eta`$, also for purifications. Each pair expectation changes by twice the real part of one off-diagonal entry of $`\Delta\rho`$. The unordered pairs are distinct across coordinates, and each coordinate has sum of absolute coefficients at most one. Consequently the change of the **whole mean vector** is at most $`2\|\Delta\rho\|_F\le4\eta`$, uniformly in the number of outputs. Choose $`\xi`$ and then the synthesis tolerance small enough to give the claimed $`5\beta^4`$. This is at most $`5\beta^2/64`$ throughout the stated range.
+Finally a joint state vector error $`\eta`$ changes the reduced data density by $`\|\Delta\rho\|_1\le2\eta`$, also for purifications. Each pair expectation changes by twice the real part of one off-diagonal entry of $`\Delta\rho`$. The unordered pairs are distinct across coordinates, and each coordinate has sum of absolute coefficients at most one. Consequently the change of the **whole mean vector** is at most $`2\|\Delta\rho\|_F\le4\eta`$, uniformly in the number of outputs. For example, $`\xi\le\beta^4/4`$ and $`\eta\le\beta^4/8`$ give the claimed $`5\beta^4`$. This is at most $`5\beta^2/64`$ throughout the stated range.

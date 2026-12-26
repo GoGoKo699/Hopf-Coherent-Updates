@@ -101,7 +101,9 @@ W_a W_b W_a^\dagger W_b^\dagger
  \qquad B_{ba}=|b,0\rangle\langle a,0|-|a,0\rangle\langle b,0|.
 ```
 
-For the remainder, subtract identity and write the difference as $`[W_a-I,W_b-I] W_a^\dagger W_b^\dagger`$ with the ordinary matrix bracket. Each bracket factor carries $`\sqrt{M_g}`$. Thus a fixed-time exponential of $`M_g B_{ba}`$ costs a bounded number of calls at any error $`\delta M_g`$, with constant depending on time and $`\delta`$. Repeat at step proportional to the inverse square root of the repetition count and reverse for negative time.
+To see why the error is summable, put $`E_a=W_a-I`$ and $`L_a=2t K_a(P_gv)`$, and likewise for $`b`$. The derivative estimate gives $`\|E_a\|,\|L_a\|\le2|t|\sqrt{M_g}`$ and $`\|E_a-L_a\|\le2t^2\sqrt{M_g}`$. Subtract identity from the group commutator to obtain $`[E_a,E_b]W_a^\dagger W_b^\dagger`$. Replacing the bracket by $`[L_a,L_b]`$ costs at most $`16|t|^3M_g`$. Removing the two adjoints then costs at most $`16|t|^3M_g^{3/2}`$. Comparing the resulting linear expression with $`e^{4t^2M_g B_{ba}}`$ costs at most $`8t^4M_g^2`$. Thus for $`|t|\le1`$ the total is at most $`40|t|^3M_g`$.
+
+For a fixed time $`T`$, set $`t=\sqrt{|T|/(4R)}`$ and repeat $`R`$ times, taking adjoints for negative $`T`$. The error is at most $`5|T|^{3/2} M_g/\sqrt R`$ for $`R\ge |T|/4`$. This achieves any prescribed $`\delta M_g`$ with a repetition count independent of the number of groups and their unknown masses, including zero mass.
 
 The same relative accuracy holds for $`f(M_g) B_{ba}`$. Indeed skew couplings on three distinct labels give $`[B_{cb},B_{ba}]=B_{ca}`$. Use nested brackets of the mass generators for each power and known permutations for the endpoints. In a bracket word of degree $`j`$ the ideal common time variable is $`t M_g`$, so the first omitted term is $`O((|t|M_g)^{j+1})`$. Repetition to a fixed total coefficient gives an error arbitrarily small times $`M_g`$ since $`M_g\le1`$. Approximate the fixed list of mass exponentials to the same relative scale, and sum the polynomial, which has no constant term. All constants here may depend on $`J`$.
 
@@ -142,7 +144,7 @@ Combining all errors before the geometric cutoff and final synthesis losses give
  \lt .091\beta^2 .
 ```
 
-Choose the geometric cutoff and synthesis accuracies within the remaining slack to $`\beta^2/8`$. The signs are independent classical choices made before the circuit, allowed in the [readout model](next-measurement.md#what-is-being-requested). There is no intermediate measurement. The bound is on the unconditional mean, with a worst-case call cap on every draw. In total we use
+For example take $`\xi\le\beta^2/100`$ in the [geometric estimate](weighted-repeat.md#separate-the-paths-using-only-the-old-tree), then take the total state synthesis error at most $`\beta^2/200`$. The resulting bias is at most $`(.091+(1+\beta)/100+4/200)\beta^2\lt \beta^2/8`$. The signs are independent classical choices made before the circuit, allowed in the [readout model](next-measurement.md#what-is-being-requested). There is no intermediate measurement. The bound is on the unconditional mean, with a worst-case call cap on every draw. In total we use
 
 ```math
 O_\beta\big(p+\sqrt d+\log^2(n+2)\big)=O_\beta(n^{1/3})

@@ -12,7 +12,7 @@ Use the [ordinary signed update](model.md#the-update) on a known depth-$`n`$ tre
 v=W^T O W x,\qquad \theta_i'=\theta_i-\beta a_i\langle m_i,v\rangle,\qquad U=W(\theta').
 ```
 
-The next loss uses a real reflection $`Q`$. The new signed incoming amplitudes $`a_i'`$ and the new angles are hidden. The output requirement for one common circuit is
+The next loss uses a real reflection $`Q`$ with the same calibrated controlled access. The [fixed-decoder analysis in Hopf Frame Compilation](https://github.com/GoGoKo699/Hopf-Frame-Compilation/blob/9fb3ae1c823209bbd30a1503298771cd3b260585/docs/QBP_APPROXIMATION.md) treats oriented weights as known classical data. The new signed incoming amplitudes $`a_i'`$ and the new angles are hidden. The output requirement for one common circuit is
 
 ```math
 r=U^T Q U x,\qquad g_i=a_i'\langle m_i,r\rangle,\qquad
@@ -30,7 +30,7 @@ The only supplied pure input is $`x`$. All helpers are borrowed, in arbitrary st
 | $`Q=O`$ | $`\Theta_\beta(\log^2(n+2))`$ | [Repeated signed swaps](next-profile.md) and [bounded means](next-measurement.md) | [Joint sign measurement](weighted-repeat.md) and [circuit](weighted-circuit.md) |
 | Arbitrary $`Q`$ | $`\Theta_\beta(n^{1/3})`$ | [Two disjoint sign tests](weighted-fresh.md) | [Grouped signed sums](weighted-groups.md) |
 
-Both upper bounds supply **all coordinates from the same outcome**. The lower bounds even allow incompatible terminal observables on the common state and loss of all work. Both use the zero-angle old tree. For the first row the earlier test has signal $`M_g\gt .14\beta^2\gt \beta^2/8`$. For the second row the stronger bound is $`q^3 A=\Omega_\beta(n)`$ with $`A`$ the initialized side dimension. Even with any constant number of initialized helpers the arbitrary-loss cost remains $`\Theta_\beta(n^{1/3})`$.
+Both upper bounds supply **all coordinates from the same outcome**. The lower bounds even allow incompatible terminal observables on the common state and loss of all work. Both lower bounds use the zero-angle old tree. For the first row the earlier test has signal $`M_g\gt .14\beta^2\gt \beta^2/8`$. For the second row the stronger bound is $`q^3 A=\Omega_\beta(n)`$ with $`A`$ the initialized side dimension. Even with any constant number of initialized helpers the arbitrary-loss cost remains $`\Theta_\beta(n^{1/3})`$.
 
 ## Why the two costs differ
 
@@ -38,13 +38,13 @@ On a branch that had zero incoming amplitude, the updated weight can depend on a
 
 For the same loss, $`\|r-v\|_2\le2\beta`$. The readout can reuse its large response entries and encode just a small correction. Its proved bias is at most $`5\beta^4`$. A common random-sign measurement then supplies the products directly. The circuit uses ordered comparisons at the existing frame call order.
 
-These are objective-call bounds for **bias of the mean vector**. They do not bound the number of samples needed to learn the vector to a given confidence, the cost of listing exponentially many coordinates or the native gates. The branch weights are never supplied as advice. The sharp precision dependence below the displayed guarantees and the full initialized-helper tradeoff for arbitrary next losses remain open.
+These are objective-call bounds for **bias of the mean vector**. They do not bound the number of samples needed to learn the vector to a given confidence, the cost of listing exponentially many coordinates or the native gates. The updated branch weights are never supplied as advice. The arbitrary-loss guarantee is for the mean over the independent choices of signs and the terminal measurement. It need not hold conditional on one choice of signs. The sharp precision dependence below the displayed guarantees and the full initialized-helper tradeoff for arbitrary next losses remain open.
 
 ## Reproducible checks
 
 - [Repeated-loss readout and signed trees](../verification/verify_weighted.py) checks the normalization, sign moments, leakage and masked incoming scalars.
 - [Two-device obstruction](../verification/verify_weighted_fresh.py) checks the signed tree examples, interaction-picture projections and correlation bounds.
-- [Grouped construction](../verification/verify_weighted_groups.py) checks signed averages, clipping, amplification, complex prefix columns, radial projection and the mass-dependent error in the two-anchor commutator.
+- [Grouped construction](../verification/verify_weighted_groups.py) checks signed averages, clipping, amplification, complex prefix columns, radial projection and the mass-dependent error in the two-anchor commutator. The five-qubit examples combine the ideal group sums with a terminal measurement and average both random choices, including on the family used for the lower bound.
 
 The finite examples test the identities used by the proofs. The asymptotic call orders follow from the uniform estimates above.
 

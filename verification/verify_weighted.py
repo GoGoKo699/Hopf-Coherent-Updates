@@ -1,4 +1,6 @@
 """Check hidden weights and a common sign measurement for a repeated loss."""
+from math import fsum
+
 import numpy as np
 from numpy.linalg import norm
 from scipy.linalg import expm
@@ -70,8 +72,9 @@ def check(n, theta, oracle, beta, enumerate_signs=False):
             prod *= np.cos(shift[i])
             prefix += shift[i]**2
 
-    openers = sorted({i for _, i, _ in low})
-    aux = {i: 1+len(a)+j for j, i in enumerate(openers)}
+    # The prepared column includes a correction label for every heavy split.
+    high = [i for group in chains for i in group]
+    aux = {i: 1+len(a)+j for j, i in enumerate(high)}
     alpha = beta/(1-beta)
     primary = h.copy()
     for k, i, t in low:
@@ -79,7 +82,7 @@ def check(n, theta, oracle, beta, enumerate_signs=False):
         assert abs(new[k]-t*new[i]*np.sin(shift[i])) < 2e-14
         primary[k] = r[k]
         assert beta*abs(a[i]*t)*(1+1/alpha) <= 1+1e-14
-    column = np.r_[1., primary, alpha*(b[openers]-h[openers])]
+    column = np.r_[1., primary, alpha*(b[high]-h[high])]
     budget = 2+7*beta**4
     unused = budget-column@column
     assert unused > -1e-13
@@ -92,16 +95,19 @@ def check(n, theta, oracle, beta, enumerate_signs=False):
         means[k] = 2*beta*a[i]*t*state[k+1]*(state[i+1]+state[aux[i]]/alpha)
         assert abs(means[k]-2*beta*a[i]*t*b[i]*r[k]/budget) < 1e-14
     if enumerate_signs:
-        size = len(state)
+        size = len(column)
         assert size <= 13
         signs = 1.-2*((np.arange(1 << size)[:, None] >> np.arange(size)) & 1)
-        prob = (signs@state)**2/len(signs)
-        assert abs(prob.sum()-1) < 2e-14
+        # The spare label is a separate outcome with zero output.
+        prob = (signs@state[:-1])**2/len(signs)
+        assert abs(prob.sum()+state[-1]**2-1) < 2e-14
         outputs = signs[:, :1]*signs[:, 1:1+len(a)]
         for k, i, t in low:
             outputs[:, k] = beta*a[i]*t*signs[:, k+1]*(signs[:, i+1]+signs[:, aux[i]]/alpha)
         assert np.max(abs(outputs)) <= 1+1e-14
-        assert norm(prob@outputs-means) < 2e-14
+        # Avoid losing small correlations when summing up to 8192 outcomes.
+        readout = np.array([fsum(prob*y) for y in outputs.T])
+        assert norm(readout-means) < 2e-14
     bias = norm(means-target)
     assert bias <= 5*beta**4 + 1e-13
     return bias/beta**4, (column@column-2)/beta**4, norm([target[k] for k, _, _ in low])
