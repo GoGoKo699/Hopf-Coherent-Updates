@@ -21,6 +21,8 @@ Use the [repeated objective and notation](next-profile.md) with $`L=\lceil\log_2
 
 Suppose instead that the circuit must have means of fixed Hermitian contractions $`Z_i`$ approximating all next marker responses in Euclidean norm to fixed error below $`M_r`$, or the half-gradient vector to fixed error below $`M_g`$. The same necessary condition $`q A=\Omega_{\beta,\epsilon}(L^2)`$ holds. The observables may be different for different coordinates, but the **pre-measurement circuit is shared**. Bounded postprocessing of one outcome is a special case. This is a bias requirement, with no limit on the variance of the whole vector beyond the individual bounds. Accuracy of one chosen coordinate with a circuit tailored to it is a different task.
 
+At half-gradient bias $`\beta^2/8`$ see [hidden updated weights](weighted.md) for a matching repeated-objective circuit and the stronger order for arbitrary next objectives.
+
 ## An affine approximation in the hidden signs
 
 It suffices to work with $`qA\le L^2`$ and $`q\ge1`$. Zero calls give no correlation with the signed tests below. Use the map norm $`\|D\|_B^2=\operatorname{Tr}(D^\dagger D)/B`$, including on rectangular matrices. Let $`D_v`$ map the borrowed space to the final joint state, with every other input fixed. For a fixed center $`k`$, write $`\mu_i=\mu_{|i-k|}`$ on the bands and zero elsewhere, and $`E_i`$ for insertion at port label $`i`$ with all $`AB`$ side coordinates. A call at step $`t`$ has the form
