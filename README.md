@@ -79,7 +79,7 @@ At error $`\beta^2/4`$ with zero initialized helpers, [preparing the first colum
 
 **Can that cheaper state run the next Hopf QBP step?** Even for the same objective twice, producing the [next coherent response](science/next-qbp.md) at error $`\beta^2/4`$ takes order $`\log^2 n`$ calls with zero initialized helpers. At total variation error $`\beta^2/10`$, so does [sampling the usual joint measurement](science/next-measurement.md), even with a different final measurement. The [weighted gradients](science/next-information.md) can agree on every next probe while the frames differ.
 
-**What if the updated weights are hidden?** For the [next half-gradient](science/weighted.md) with bounded coordinate readouts and Euclidean bias $`\beta^2/8`$, zero initialized helpers suffice at the same $`\Theta_\beta(\log^2(n+2))`$ call order when the loss is reused. For an arbitrary next loss the sharp order rises to $`\Theta_\beta(n^{1/3})`$. Both constructions report every coordinate from a common terminal outcome.
+**What if the updated weights are hidden?** For the [next half-gradient](science/weighted.md) with bounded coordinate readouts and Euclidean bias $`\beta^2/8`$, zero initialized helpers suffice at the same $`\Theta_\beta(\log^2(n+2))`$ call order when the loss is reused. For an arbitrary next loss the sharp order rises to $`\Theta_\beta(n^{1/3})`$. Both constructions report every coordinate from a common terminal outcome. With $`a`$ initialized helpers the [full arbitrary-loss tradeoff](science/weighted-space.md) is $`\Theta_\beta(\max\{1,(n/2^a)^{1/3}\})`$.
 
 ## Does a good score require a gradient step?
 

@@ -38,7 +38,7 @@ On a branch that had zero incoming amplitude, the updated weight can depend on a
 
 For the same loss, $`\|r-v\|_2\le2\beta`$. The readout can reuse its large response entries and encode just a small correction. Its proved bias is at most $`5\beta^4`$. A common random-sign measurement then supplies the products directly. The circuit uses ordered comparisons at the existing frame call order.
 
-These are objective-call bounds for **bias of the mean vector**. They do not bound the number of samples needed to learn the vector to a given confidence, the cost of listing exponentially many coordinates or the native gates. The updated branch weights are never supplied as advice. The arbitrary-loss guarantee is for the mean over the independent choices of signs and the terminal measurement. It need not hold conditional on one choice of signs. The sharp precision dependence below the displayed guarantees and the full initialized-helper tradeoff for arbitrary next losses remain open.
+These are objective-call bounds for **bias of the mean vector**. They do not bound the number of samples needed to learn the vector to a given confidence, the cost of listing exponentially many coordinates or the native gates. The updated branch weights are never supplied as advice. The arbitrary-loss guarantee is for the mean over the independent choices of signs and the terminal measurement. It need not hold conditional on one choice of signs. For arbitrary next objectives the [full tradeoff with $`a`$ initialized helpers](weighted-space.md) is $`\Theta_\beta(\max\{1,(n/2^a)^{1/3}\})`$ at the stated bias. The sharp precision dependence below the displayed guarantees remains open.
 
 ## Reproducible checks
 
