@@ -77,6 +77,8 @@ For [small slack $`\nu\gt0`$ above threshold](science/endpoint-tradeoff.md#posit
 
 At error $`\beta^2/4`$ with zero initialized helpers, [preparing the first column](science/state.md) takes **boundedly many calls**. The full updated frame takes **order $`\log^2 n`$**. The state threshold is $`\beta^3/(4\sqrt3)+O(\beta^5)`$, about **0.000280810835** at $`\beta=1/8`$. At this smaller threshold the state itself takes **order $`\log n`$** calls, even for the all-zero old tree. A first-column guarantee leaves the action of the inverse on other inputs unspecified.
 
+**Can that cheaper state run the next Hopf QBP step?** Even for the same objective twice, producing the [next coherent response](science/next-qbp.md) at error $`\beta^2/4`$ takes order $`\log^2 n`$ calls with zero initialized helpers. At total variation error $`\beta^2/10`$, so does [sampling the usual joint measurement](science/next-measurement.md), even with a different final measurement. The [weighted gradients](science/next-information.md) can agree on every next probe while the frames differ.
+
 ## Does a good score require a gradient step?
 
 A score tests one submitted state. The answer depends on which probes the device accepts.

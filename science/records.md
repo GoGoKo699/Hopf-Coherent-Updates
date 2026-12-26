@@ -22,6 +22,8 @@ For $`n\ge2`$, fixed $`0\lt\beta\le1/8`$ and $`0\lt\epsilon\le\beta^2/10^4`$, th
 
 A [programmable call](reuse.md#query-bounds) can make a copy. It also allows other inputs and coherent reuse of the device during construction. In particular the factor of $`n`$ in the real row holds for every $`k`$ here. It need not persist at large $`k`$ in the stronger access model.
 
+For the cost of producing the next record **after** one hidden update while the objective is live, see [the next QBP step](next-qbp.md). The copy experiment here starts with records already supplied.
+
 ## From angle error to joint error
 
 Write $`m_j`$ for the fresh marker and $`b_j`$ for the left anchor of split $`j`$. Along $`\theta+t h`$, let $`W_{\lt j}`$ be the product before split $`j`$ and $`c_j=W_{\lt j}^\dagger|b_j\rangle`$. Differentiating in tree order gives
