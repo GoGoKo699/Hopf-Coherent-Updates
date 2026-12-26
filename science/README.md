@@ -2,7 +2,9 @@
 
 [Project](../README.md) · [Sources](../references/README.md)
 
-An optimization step can change $`2^n-1`$ angles. The objective device that determines those changes may be available only while the model is being built. We ask how many calls the builder needs to provide the **updated operation**, including its action on a later input it has never seen.
+A hidden objective sets the changes to $`2^n-1`$ angles of a known real Hopf tree. Which output must the circuit supply? A state fixes one column. A frame fixes the others too, including those used by the next decoder. If access ends before the user supplies an input, the builder must store a program.
+
+[Live frame](#one-update-on-the-full-frame) · [State and next gradient](#state-and-next-gradient) · [Initialization threshold](#initialization-threshold) · [Detached programs](#reuse-precision-and-storage) · [Other tasks](#what-changes-when-the-task-changes)
 
 ## One update on the full frame
 
@@ -15,11 +17,30 @@ The live compiler can still call the device. For a real reflection and fixed ste
 | Does one later execution force a classical readout? | [Quantum and classical programs](programs.md) | Reflection from copies, sine clocks, sign recovery |
 | What if both builders start just before the QBP measurement? | [Independent records](records.md) | Frame curvature, binary discrimination and negative Fourier frequencies |
 | What does the update add to the old frame? | [Gate count and T-depth](gates.md) | Short addresses, one query port and a single final traversal after disconnection |
-| How many live calls does an initialized qubit save? | [Calls versus initialized helpers](grouped.md) | Batch labels, a borrowed control and [explicit call budgets](initialization.md#live-call-budgets) |
-| How accurately can bounded calls work without initialization? | [Sharp live threshold](threshold.md) | One central marker, a [chain estimate](chain.md) and [borrowed comparisons](order.md) |
+| How does disconnection change initialization? | [Initialization bounds](initialization.md#smaller-errors-and-disconnection) | Live helpers versus the builder’s query port |
+| Can the saving survive gate accounting? | [A sealed sign device](device.md) | Linear-cost reflection, compact processor and a finite root comparison |
+
+## State and next gradient
+
+The [update rule](model.md#the-update) uses the old signed incoming amplitudes. The next half-gradient uses the **updated** ones. The [measurement convention](next-measurement.md#what-is-being-requested) distinguishes one sample from the bias of bounded coordinate readouts.
+
+| Question | Argument | What it uses |
+|---|---|---|
 | How much cheaper is just the updated state? | [First column versus frame](state.md) | A [balanced output test](state-lower.md) and [ordered correction](state-tree.md) give the cubic threshold and the optimal zero-helper rates |
 | Does the next QBP step need the frame? | [Coherent response, samples and gradients](next-qbp.md) | [Repeated losses](next-profile.md), [arbitrary readout](next-measurement.md), and [two-sided thresholds](next-threshold.md) |
 | What if the updated weights are hidden? | [Optimal half-gradient calls](weighted.md) | [Reusing a loss](weighted-repeat.md) versus [two sign tests](weighted-fresh.md) and [grouped amplification](weighted-groups.md) |
+| What does initialization save for an arbitrary next loss? | [Optimal weighted call law](weighted-space.md) | [Order correction](weighted-proxy.md), [measured comparisons](weighted-pairs.md) and [batched circuit](weighted-batches.md) |
+
+For an arbitrary next objective, the hidden-weight call law is $`\Theta_\beta(\max\{1,(n/2^a)^{1/3}\})`$ at half-gradient bias $`\beta^2/8`$. Here $`a`$ counts initialized helpers beyond the supplied input. For the same objective twice, $`\Theta_\beta(\log^2 n)`$ is sharp at $`a=0`$. A [classical estimate](weighted.md#learning-a-classical-vector) at the same Euclidean tolerance and success probability $`2/3`$ costs $`\Theta_\beta(n)`$ total calls in either case.
+
+## Initialization threshold
+
+For the full frame let $`L=\lceil\log_2(n+2)\rceil`$. The threshold $`\epsilon_*=\beta^2/\pi-\beta^4/\pi^3+O(\beta^6)`$ is an infimum. General signed trees require growing resources at equality. The [first-column threshold](state.md) instead starts at $`\beta^3/(4\sqrt3)`$.
+
+| Question | Argument | What it uses |
+|---|---|---|
+| How many live calls does an initialized qubit save? | [Calls versus initialized helpers](grouped.md) | Batch labels, a borrowed control and [explicit call budgets](initialization.md#live-call-budgets) |
+| How accurately can bounded calls work without initialization? | [Sharp live threshold](threshold.md) | One central marker, a [chain estimate](chain.md) and [borrowed comparisons](order.md) |
 | How many calls are optimal below the threshold? | [Four ranges of initialized space](live-law.md) | An odd kernel and a rank bound match [short addresses and batched comparisons](live-construction.md) |
 | Can bounded calls reach the threshold with bounded initialization? | [No, every fixed pair of budgets leaves a gap](endpoint.md) | [Testing two inputs](endpoint.md#a-family-of-closely-spaced-directions) forces $`q2^a=\Omega_\beta(\log\log n)`$ at equality |
 | What is the full tradeoff at equality? | [Calls for every helper budget](endpoint-tradeoff.md) | $`\Theta_\beta(\max\{1,(\log\log n)/2^a\})`$ via one chain, comparisons across batches and symmetric rotations |
@@ -29,8 +50,6 @@ The live compiler can still call the device. For a real reflection and fixed ste
 | How many calls are optimal at equality with zero initialization? | [General signed trees](endpoint-rate.md) | $`\Theta_\beta(\log\log n)`$ via a [prefix comparison](endpoint-prefix.md). [Grouping scattered depths](margin-digits.md) gives the stronger margin above. |
 | How does the call cap depend on slack above threshold? | [Varying depth and slack](endpoint-tradeoff.md#positive-slack) | $`\Theta_\beta(\max\{1,\ln(1/\nu)/2^a\})`$ calls uniformly in depth, including the [zero-helper case](endpoint-rate.md#uniform-slack-above-the-threshold) |
 | Can a small borrowed register achieve $`\beta^2/4`$? | [Borrowed circuit](borrowed-scaling.md) | $`O_\beta(\log^2 n)`$ calls and $`\log_2\log_2(n+1)+O_\beta(1)`$ borrowed qubits |
-| How does disconnection change initialization? | [Initialization bounds](initialization.md#smaller-errors-and-disconnection) | Live helpers versus the builder’s query port |
-| Can the saving survive gate accounting? | [A sealed sign device](device.md) | Linear-cost reflection, compact processor and a finite root comparison |
 
 ## Reuse, precision and storage
 
@@ -72,6 +91,8 @@ Requesting a setting, predicting one bit, matching a score and reproducing a tra
 The local experiment allows a coherent choice of whether to probe. Its [classical feedback comparison](local.md#what-does-coherent-control-buy) still permits a quantum memory for the outputs. This restriction concerns control of the **next input**. The detached file restriction concerns what survives **after the last call**.
 
 ## Boundaries and open problems
+
+Two accuracy questions remain after fixing the call orders. How much can general signed trees [improve on the frame threshold](endpoint-margin.md) with $`2^a=o(L)`$? How does the [hidden-weight tradeoff](weighted-space.md) change when the allowed bias tends to zero?
 
 The [general gate upper bound](gates.md) prices one use with oracle costs separate. The [gate separation](device.md) includes a specified device and uses an identity starting frame. Neither result implies faster training, convergence, energy savings or a physical QRAM implementation. A small update need not give a large improvement. For a known objective gate list the complex-access obstruction can disappear. The optimal joint dependence of memory on accuracy and reuse, the gate cost of joint preparation and the complexity of long stable trajectories remain open here.
 
