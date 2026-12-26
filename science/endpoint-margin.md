@@ -34,6 +34,8 @@ The sharp $`1/L`$ rate extends to $`A\ge cL`$ for any fixed $`c\gt0`$, up to $`n
 
 **Remaining question.** Can the upper bounds on improvement be attained when $`A=o(L)`$? At zero initialization the remaining ratio is $`L/(\ln L)^{16/5}`$. At bounded calls and $`A`$ of order $`\ln L`$ the ratio is $`L\ln\ln L/(\ln L)^2`$. Neither a matching construction nor a stronger obstruction is proved here. These are query results. No efficient native implementation or leading constant is claimed.
 
+**Testing the zero-helper gap.** Reaching order $`(\ln L)/L^2`$ requires a [response across scales](margin-leverage.md#a-test-on-the-update-itself) on almost all borrowed directions. A [scale-independent response](margin-common.md) can obscure this test. Two limits apply to proposed extensions of the construction. [Recovering the same phase information](margin-wide.md) on $`L^\gamma`$ sampled depths for fixed $`\gamma\gt 0`$ needs polynomially many calls, and [matrix tags](margin-masks.md) cannot suppress all earlier prefixes at the stated accuracy. Neither limit rules out a different update.
+
 ## Combining the two constructions below logarithmic dimension
 
 For $`1\le A\le L`$ put $`R=QA`$. Using the [borrowed level comparison](margin-zero.md#general-guarantee) inside the [few-helper circuit](margin-small.md#keep-both-margins) gives the uniform achievable improvement
