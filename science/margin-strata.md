@@ -5,10 +5,10 @@
 **Research theorem.** Fix $`0\lt \beta\le1/8`$. Put $`L=\lceil\log_2(n+2)\rceil`$ and $`q=\lceil\ln L\rceil`$. In the [ordinary real live model](threshold.md#the-sharp-infimum), every signed tree of depth $`n`$ admits a circuit with **zero initialized helpers**, $`O_\beta(q)`$ objective calls and worst-case joint error at most
 
 ```math
-\boxed{\epsilon_*(\beta)-c_\beta\frac{q^{21/5}}{L^3}}
+\boxed{\epsilon_*(\beta)-c_\beta\frac{q^{21/5}\ln q}{L^3}}
 ```
 
-for all sufficiently large depths. This includes both signs, phase, leakage and every borrowed input. The known gates and finite borrowed dimension are unrestricted. The exponent here is one feasible choice. The upper bound on the improvement remains $`O_\beta(q/L^2)`$.
+for all sufficiently large depths. This includes both signs, phase, leakage and every borrowed input. The known gates and finite borrowed dimension are unrestricted. This order is [sharp for this particular circuit](margin-ceiling.md). The upper bound on the improvement remains $`O_\beta(q/L^2)`$.
 
 The earlier digit comparison packs order $`q/\ln q`$ depths into one label. The new circuit adds groups of order $`q^{2.2}`$ depths. On each such group we approximate the sines of all the path radii in one column. This changes the error from the unknown centers to a quadratic one. A weighted sum of differences controls sharp excursions of those centers, and a polynomial limits the correction where the remaining error would be too large. The calculation avoids [recovering the real phase vector on all depths](margin-many.md) and [cancelling a prescribed commutator there](margin-product.md).
 
@@ -77,8 +77,10 @@ Take
 
 ```math
 k=\lceil q^{2.2}\rceil,\quad r=\lceil C_0\ln q\rceil,\quad
-T=q^{2.2}\ln q/L,\quad t_c=q^{1.335}/L,\quad t_p=q^{.99}/L .
+T=q^{2.2}(\ln q)^2/L,\quad t_c=q^{1.335}/L,\quad t_p=q^{.99}/L .
 ```
+
+The additional factor $`\ln q`$ in the cosine time relative to $`q^{2.2}\ln q/L`$ balances the last two cases in the proof. The [fourth-power estimate](margin-lags.md#paying-for-the-remaining-cosine-term) still has strict exponent slack. The [two timing bounds](margin-ceiling.md) explain why this change affects the actual error.
 
 Use the stratified groups described below. Each label in a row carries a group $`G`$ with one depth in each of $`k`$ consecutive bins of lengths differing by at most one. No grid alignment is required. Set
 
@@ -276,7 +278,7 @@ For any larger set $`H`$ split off $`\lfloor |H|/t\rfloor`$ disjoint subsets of 
 
 ## Finish the worst-case estimate
 
-Let $`J_{\rm new}=q^{21/5}/L^3`$. In (5) both $`\lambda`$ and $`T\delta^2`$ are $`o(J_{\rm new})`$. If the largest $`s_0`$ masses have total less than $`1/2`$, the first digit comparison gives $`cT_0/(qk_0 L^2)\gg J_{\rm new}`$. If the largest $`s_1`$ masses have total at least $`1/4`$, then (1) gives $`Y\ge c q^2/(L^2s_1)\gg J_{\rm new}`$.
+Let $`J_{\rm new}=q^{21/5}\ln q/L^3`$. In (5) both $`\lambda`$ and $`T\delta^2`$ are $`o(J_{\rm new})`$. If the largest $`s_0`$ masses have total less than $`1/2`$, the first digit comparison gives $`cT_0/(qk_0 L^2)\gg J_{\rm new}`$. If the largest $`s_1`$ masses have total at least $`1/4`$, then (1) gives $`Y\ge c q^2/(L^2s_1)\gtrsim J_{\rm new}`$.
 
 Otherwise at least $`1/4`$ of the mass lies between these ranks. If any group in any row has $`D_G\gt H/(100N^2)`$ then already
 
@@ -293,4 +295,4 @@ h_\xi\ge\frac{cT}{L}\sum_{s_1\lt j\le s_0} w_{(j)}^2
 
 The middle inequality is Cauchy–Schwarz. This exhausts the cases and proves the theorem. No case distinction is performed by the circuit.
 
-The remaining ratio of the upper bound to this guarantee is of order $`L/q^{16/5}`$. The [many-split](margin-many.md) and [skew recovery](margin-product.md) obstructions concern specific internal operations. Neither bounds this ratio for a general update.
+The remaining ratio of the upper bound to this guarantee is of order $`L/(q^{16/5}\ln q)`$. The [many-split](margin-many.md) and [skew recovery](margin-product.md) obstructions concern specific internal operations. Neither bounds this ratio for a general update.

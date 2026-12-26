@@ -113,7 +113,7 @@ For common small strength $`\kappa`$ use the [four rotations](endpoint-prefix.md
 
 ## Paying for the remaining cosine term
 
-Let $`T=q^{2.2}\ln q/L`$. If the coefficient of the cosine error is bounded by $`C T q^{-1.98}`$, then
+Let $`T=q^{2.2}(\ln q)^2/L`$. If the coefficient of the cosine error is bounded by $`C T q^{-1.98}`$, then
 
 ```math
 C T q^{-1.98}\left(\frac1k\sum_j (x'_j)^4\right)^{1/2}
@@ -127,4 +127,4 @@ Indeed write $`x'_j=\Delta_j+y_j`$ where $`y_j=\sum_m\omega_m x'_{j-m}`$. We hav
 \le 2\sqrt k\,\mathcal E_G+2\sqrt{ak/M}\,U_G .
 ```
 
-The two resulting coefficients are $`O(q^{1.32}\ln q/L)`$ and $`O(q^{.97}\ln q/L)`$ respectively. The exterior loss in (C) has coefficient $`O(q^{.835}/L)`$. A local prefix comparison of strength at least $`c q^{.99}/L`$ on the same labels absorbs both losses involving $`V_G`$.
+The two resulting coefficients are $`O(q^{1.32}(\ln q)^2/L)`$ and $`O(q^{.97}(\ln q)^2/L)`$ respectively. The exterior loss in (C) has coefficient $`O(q^{.835}/L)`$. A local prefix comparison of strength at least $`c q^{.99}/L`$ on the same labels absorbs both losses involving $`V_G`$.

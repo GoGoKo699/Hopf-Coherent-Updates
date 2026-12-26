@@ -6,6 +6,8 @@ The following gives a necessary condition for improving on the threshold. It app
 
 The [main test](#a-test-on-the-update-itself) uses (8) with differences of derivatives at unoccupied markers. It asks how many borrowed directions have a sufficiently large response. A [common term](margin-common.md) can defeat the analogous estimate before taking differences. The separate limits on [predicting phase radii](margin-wide.md) and [suppressing earlier prefixes](margin-masks.md) apply to specific constructions.
 
+**Current status.** For $`H=\lfloor L^{3/4}\rfloor`$ the [general estimate](margin-blend.md) gives $`L^{-7/8}`$ up to logarithms on the full centered stack in expected normalized trace norm. The stronger $`L^{-5/4}`$ estimate there applies to Hermitian parts averaged over long bands. The [two-direction criterion](margin-diffuse.md) excludes the stratified circuit and nearby perturbations as counterexamples to the desired singular value decay. A [dyadic alternative](margin-dyadic.md) changes both the profiles and the centering. None of these estimates closes the unrestricted gap.
+
 ## Model and scales
 
 Fix $`0\lt \beta\le1/8`$, $`n=2^L-2`$ and $`1\le Q\le C_0\ln L`$ objective calls. Use the zero tree, query root $`x`$ and signed swapping reflection $`I-|x-v\rangle\langle x-v|`$ on real marker responses. Let $`B`$ be the entire borrowed dimension. Write $`\operatorname{tr}_B=\operatorname{Tr}/B`$ and $`|A|_p=(\operatorname{Tr}[(A^\dagger A)^{p/2}]/B)^{1/p}`$ even for rectangular matrices. The norm without a subscript is operator norm. Use fixed identity-query prefixes $`V_j`$ and identity-query final unitary $`V`$. The projection stack and inverse for the actual circuit $`C_v`$ are

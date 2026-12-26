@@ -16,7 +16,7 @@ The [optimal order at equality](endpoint-tradeoff.md) is $`Q`$. To specify the o
 
 | Initialized dimension | Achievable improvement | Upper bound on improvement |
 |---|---|---|
-| $`A=1`$ | $`(\ln L)^{21/5}/L^3`$ | $`(\ln L)/L^2`$ |
+| $`A=1`$ | $`(\ln L)^{21/5}\ln\ln L/L^3`$ | $`(\ln L)/L^2`$ |
 | $`1\lt A\le\ln L`$ | $`(\ln L)^4/(A L^3\ln\ln L)`$ | $`(\ln L)/L^2`$ |
 | $`\ln L\lt A\lt L`$ | $`\min\{1/L^2, (A^2/L^3)(\ln L/\ln A)\}`$ | $`A/L^2`$ |
 | $`L\le A\le n/L`$ | $`1/L`$ | $`1/L`$ |
@@ -32,7 +32,9 @@ The sharp $`1/L`$ rate extends to $`A\ge cL`$ for any fixed $`c\gt0`$, up to $`n
 - [With zero helpers](margin-strata.md), one label samples many depth intervals. A simultaneous sine calculation and comparisons between sampled centers control the error on that label. The [earlier construction](margin-digits.md) using a weighted code for their bits and mixing the labels in different bases improves the [one-depth bound](margin-zero.md) by a factor of order $`\ln L/\ln\ln L`$. A separate circuit matches the upper bound when a fixed amount of mass remains after dropping the $`\lceil L/\lceil\ln L\rceil\rceil`$ largest first-difference levels. This includes the entire upper-bound family. [Interval](margin-blocks.md), [center](margin-centers.md) and [address](margin-predict.md) tests treat other families. The [transfer test](margin-tilt.md) gives a necessary condition at equality. The [hidden signs example](margin-hidden.md) limits specific lower estimates. [Reading beyond a prefix](margin-lookahead.md) attains at least $`c_\beta kJ`$ on that family, with $`J=(\ln L)/L^2`$ and $`k\asymp(\ln L)/\ln\ln L`$. [Predicting the real component](margin-cosine.md) handles [opposite transfers on distance bands](margin-radial.md).
 - [With a label for the level](margin-levels.md), the circuit cancels the prefix containing the exceptional marker separately at each depth. The gain includes a term linear in all other marker masses. [Short addresses](margin-levels.md#a-short-address-for-a-larger-improvement) give the final regime.
 
-**Remaining question.** Can the upper bounds on improvement be attained when $`A=o(L)`$? At zero initialization the remaining ratio is $`L/(\ln L)^{16/5}`$. At bounded calls and $`A`$ of order $`\ln L`$ the ratio is $`L\ln\ln L/(\ln L)^2`$. Neither a matching construction nor a stronger obstruction is proved here. These are query results. No efficient native implementation or leading constant is claimed.
+**Remaining question.** Can the upper bounds on improvement be attained when $`A=o(L)`$? At zero initialization the remaining ratio is $`L/((\ln L)^{16/5}\ln\ln L)`$. At bounded calls and $`A`$ of order $`\ln L`$ the ratio is $`L\ln\ln L/(\ln L)^2`$. Neither a matching construction nor a stronger obstruction is proved here. These are query results. No efficient native implementation or leading constant is claimed.
+
+**Limit of the construction.** A [short interval of active depths](margin-ceiling.md) gives the matching worst-case upper bound on improvement for the revised stratified circuit. The proof also bounds a class of other corrections that have negligible action on labels missing the interval.
 
 **Testing the zero-helper gap.** Reaching order $`(\ln L)/L^2`$ requires a [response across scales](margin-leverage.md#a-test-on-the-update-itself) on almost all borrowed directions. A [scale-independent response](margin-common.md) can obscure this test. Two limits apply to proposed extensions of the construction. [Recovering the same phase information](margin-wide.md) on $`L^\gamma`$ sampled depths for fixed $`\gamma\gt 0`$ needs polynomially many calls, and [matrix tags](margin-masks.md) cannot suppress all earlier prefixes at the stated accuracy. Neither limit rules out a different update.
 

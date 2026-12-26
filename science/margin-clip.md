@@ -6,7 +6,7 @@ Let $`q=\lceil\ln L\rceil`$, $`k_0=\lfloor q/(100\ln q)\rfloor`$ and $`k=\lceil 
 
 ```math
 D_G=\frac1k\sum_{d\in G}D_d,\qquad
-H=q^{-1.99},\qquad N=\lfloor q^{.995}\rfloor,\qquad T=q^{2.2}\ln q/L .
+H=q^{-1.99},\qquad N=\lfloor q^{.995}\rfloor,\qquad T=q^{2.2}(\ln q)^2/L .
 ```
 
 Use the same divisor $`k`$ when some strata are missing. The grid and the strata need not be aligned.
@@ -57,7 +57,7 @@ P_G&\ge .99\quad\text{if }D_G\le H/(100N^2).
 \end{aligned} \tag{C2}
 ```
 
-The slack in the exponent absorbs rounding of $`N`$ since $`\sqrt H/N=(1+o(1))q^{-1.99}`$. Thus $`T\sqrt{D_G}\,P_G\le q^{.22}\ln q/L+T\sqrt Z`$. The restriction was used only to evaluate the scalar. The vector it multiplies can still use every off-path prefix in $`G`$.
+The slack in the exponent absorbs rounding of $`N`$ since $`\sqrt H/N=(1+o(1))q^{-1.99}`$. Thus $`T\sqrt{D_G}\,P_G\le q^{.22}(\ln q)^2/L+T\sqrt Z`$. The restriction was used only to evaluate the scalar. The vector it multiplies can still use every off-path prefix in $`G`$.
 
 ## Compute the scalar on a full borrowed label
 
