@@ -246,6 +246,65 @@ def geometry_suite():
     print(f"{masks} masked scalars, {side} leaky side and {terminal} terminal descendants, "
           f"{discarded} discarded coordinates")
 
+
+def classical_estimate_suite():
+    """Check both the raw column measurement and the classical decoding loss."""
+    rng = np.random.default_rng(96122)
+    for n in (2, 3):
+        N = 2**n
+        # Branch zero contains a single active reference. The unwanted data
+        # input in this branch has no overlap with that reference.
+        S = 1.-2*((np.arange(1 << (N+1))[:, None] >> np.arange(N+1)) & 1)
+        reports = 2*S[:, :1]*S[:, 1:]
+        B = 2
+        for _ in range(8):
+            dims = (N*B, N*B)
+            word = np.linalg.qr(rng.normal(size=dims)+1j*rng.normal(size=dims))[0]
+            V = word.reshape(N, B, N, B)
+            prob = np.zeros(len(S))
+            for j in (0, N//2):
+                for b in range(B):
+                    amplitudes = S[:, 1:] @ V[:, :, j, b]
+                    if j == 0:
+                        amplitudes[:, b] += S[:, 0]
+                    prob += (abs(amplitudes)**2).sum(axis=1)/(4*B*len(S))
+            # The missing quarter is reported as zero.
+            assert abs(prob.sum()-.75) < 1e-12
+            z = np.trace(V[:, :, 0, :], axis1=1, axis2=2).real/B
+            assert norm(prob @ reports-z) < 1e-12
+            moment = reports.T @ (prob[:, None]*reports)
+            assert np.linalg.eigvalsh(moment)[-1] <= 12+1e-12
+            theta = rng.uniform(-np.pi, np.pi, N-1)
+            delta = .01*rng.normal(size=N-1)
+            w, p, _, _, a = tree(n, theta)
+            u, _, _, _, b = tree(n, theta+delta)
+            old = a[:, None]*(p @ w.T)
+            new = b[:, None]*(p @ u.T)
+            assert norm(old-new, 2) <= 2*norm(delta)+1e-12
+            assert abs(norm(new)**2-n) < 1e-12
+            assert np.trace(new @ moment @ new.T) <= 12*n+1e-12
+    for n in range(2, 7):
+        N, beta = 2**n, 1/8
+        theta = np.zeros(N-1)
+        _, p, _, _, a = tree(n, theta)
+        for bits in range(1 << n):
+            v = np.zeros(N)
+            v[2**np.arange(n)] = (1.-2*((bits >> np.arange(n)) & 1))/np.sqrt(n)
+            o = np.eye(N)-np.outer(np.eye(N)[0]-v, np.eye(N)[0]-v)
+            y = a*(p @ v)
+            assert norm(y-p @ v) < 1e-12
+            u, _, _, _, b = tree(n, theta-beta*y)
+            g = b*(p @ (u.T @ (o @ u[:, 0])))
+            assert norm(g-y) <= 3*beta
+    assert (3*beta+beta**2/8)**2 < .15
+    def entropy(t):
+        return -t*np.log2(t)-(1-t)*np.log2(1-t)
+    assert entropy(.15)+entropy(1/16) < 1
+    print("16 complex column measurements and 124 repeated-loss sign cases passed.")
+
+
+
 if __name__ == "__main__":
     suite()
     geometry_suite()
+    classical_estimate_suite()

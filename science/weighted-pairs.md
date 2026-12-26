@@ -13,9 +13,9 @@ Number positions from zero separately in each heavy chain. For a positive intege
 | Experiment | Key $`k_i`$ | Buckets | Additional signs $`\tau_i`$ |
 |---|---|---|---|
 | Between groups | $`j_i`$ | One per group | All one |
-| Within groups | $`l_i`$ | Partition each residue class into packets of at most $`d`$ consecutive members | One independent uniform sign per group $`j_i`$, including the chain in the group label |
+| Within groups | $`l_i`$ | Pack each residue class in order, $`d`$ per packet except possibly the last | One independent uniform sign per group $`j_i`$, including the chain in the group label |
 
-The second experiment will average away all comparisons between different groups. In either experiment, if there are $`m`$ heavy markers and $`c`$ chains, the bucket count is at most $`m/d+c d`$.
+The second experiment will average away all comparisons between different groups. In either experiment, if there are $`m`$ heavy markers and $`c`$ chains, the bucket count is at most $`m/d+c d`$. Full buckets use $`d`$ markers each. There is at most one partial bucket per chain in the first experiment and at most one per chain and residue in the second.
 
 Take independent uniform signs $`\sigma_j`$ on heavy markers, independent of the other choices. Form
 
@@ -68,7 +68,7 @@ For a single copy $`\|C\|_F\le\beta^2(\|X\|+\|Y\|)`$, and each of $`V,X,Y`$ has 
 
 ## A single terminal measurement
 
-Prepare $`F/\sqrt{\max(D_0,\|F\|^2)}`$ on the active labels and fill any remaining amplitude on one spare label. The [circuit proof](weighted-batches.md#put-the-columns-together) handles this nonlinear operation. Pad both experiments with zero rows to a common layout, with all retained coordinates in every row. The terminal measurement is then independent of all classical choices. In each row use the [sign POVM](weighted-repeat.md#one-normalized-column-and-one-measurement) on its reference and signal labels. Report the product of the reference sign and each coordinate sign in the observed row. The spare outcome returns zeros. All coordinates lie in $`[-1,1]`$. Unconditionally on the measured row and signs the mean for the prepared state is
+Prepare $`F/\sqrt{\max(D_0,\|F\|^2)}`$ on the active labels and fill any remaining amplitude on one spare label. The [circuit proof](weighted-batches.md#put-the-columns-together) handles this nonlinear operation. Pad both experiments with zero rows to a common layout, with all retained coordinates in every row. The terminal measurement is then independent of all classical choices. In each row use the [sign POVM](weighted-repeat.md#one-normalized-column-and-one-measurement) on its reference and signal labels. Report the product of the reference sign and each coordinate sign in the observed row. Report zero for every omitted coordinate. Any outcome outside the active labels returns the zero vector, including the spare label and any synthesis leakage. All coordinates lie in $`[-1,1]`$. Unconditionally on the measured row and signs the mean for the prepared state is
 
 ```math
 \frac{2T^T V}{\max(D_0,\|F\|^2)}.

@@ -20,7 +20,7 @@ where $`e_i`$ denotes the marker ket. The circuit may use $`a\ge0`$ initialized 
 
 Expectation includes the independent choices and the terminal outcome. Accuracy must hold on every pair of devices and every borrowed input. The call cap holds on every draw.
 
-**Theorem.** Uniformly in $`a`$, the optimal worst-case number of calls is
+**Theorem.** For $`n\ge2`$, take the worst case over known signed old trees and both hidden reflections. Uniformly in $`a\ge0`$, the optimal number of calls as $`n`$ grows is
 
 ```math
 \boxed{\displaystyle q_{\rm opt}(n,a)=
@@ -38,7 +38,7 @@ Equivalently the required number of initialized helpers is $`\max\{0,\log_2 n-3\
 | $`\Theta(n/\log n)`$ | $`\Theta_\beta((\log n)^{1/3})`$ |
 | $`\Omega(n)`$ | $`\Theta_\beta(1)`$ |
 
-The dimension multipliers in this table are fixed. In particular the minimum initialization for an order-$`\log^2 n`$ budget is $`\log_2 n-6\log_2\log_2 n+O_\beta(1)`$ qubits. At $`A`$ of order $`n/\log n`$, [producing the coherent response](next-profile.md#consequences-for-coherent-circuits) at vector error $`\beta^2/8`$ takes order $`\log n`$ calls. At $`A=1`$ the relative costs reverse. The readout task controls bias in the means. The sampling cost to learn all entries, a coherent gradient state and the precision dependence for much smaller bias are separate questions.
+The dimension multipliers in this table are fixed. In particular the minimum initialization for an order-$`\log^2 n`$ budget is $`\log_2 n-6\log_2\log_2 n+O_\beta(1)`$ qubits. At $`A`$ of order $`n/\log n`$, [producing the coherent response](next-profile.md#consequences-for-coherent-circuits) at vector error $`\beta^2/8`$ takes order $`\log n`$ calls. At $`A=1`$ the relative costs reverse. The readout task controls bias in the means. A [classical estimate](weighted.md#learning-a-classical-vector) with success probability $`2/3`$ at this tolerance costs order $`n`$ total calls. A coherent gradient state and the precision dependence for much smaller bias are separate questions.
 
 ## Proof
 
@@ -50,7 +50,7 @@ q^3 A\ge
  \left(\sqrt{1+\sin^2\beta}-1-\sqrt2\,\beta^2/8\right)^2 .
 ```
 
-The bracket exceeds $`.30\beta^2`$. This forces at least one call and the stated order on the all-zero old tree for $`n\ge3`$. It applies even to incompatible terminal observables on a common state.
+The bracket exceeds $`.30\beta^2`$. The all-zero old tree already forces at least one call and the stated order for $`n\ge3`$. It applies even to incompatible terminal observables on a common state.
 
 **Sufficiency.** Put $`q_0=\max\{1,(n/A)^{1/3}\}`$, $`d=\lceil q_0^2\rceil`$ and $`L=\lceil\log_2(n+2)\rceil`$. Reserve a fixed number of initialized flags whenever available. The remaining address has $`\Theta_\beta(\min(A,n))`$ values. If the reservation does not fit, $`A`$ is bounded and [the zero-helper construction](weighted-groups.md) already suffices. Otherwise [batch the mass columns](weighted-batches.md#batched-group-weights) of $`O_\beta(1+n/d)`$ groups. This costs $`O_\beta(1+n/(dA))`$ calls, and amplifying the signed sums costs $`O_\beta(\sqrt d)`$. Both are $`O_\beta(q_0)`$.
 

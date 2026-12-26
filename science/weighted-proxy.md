@@ -8,7 +8,13 @@ We separate the response into a part available at bounded call cost and a term c
 
 Use the [heavy chains, terminal descendants and side branches](weighted-repeat.md#separate-the-paths-using-only-the-old-tree) with cutoffs $`\xi,w`$ as there. Denote these label sets by $`\mathcal H,\mathcal T,\mathcal S`$. Let $`v=W^T O W x`$, $`Q_0=W^T Q W`$ and let $`U=W^TW'_O`$ **on this page**. Thus $`r=U^T Q_0 Ux`$. Write $`e_i`$ for the marker kets and $`v_i,r_i`$ for their coordinates.
 
-In the [old-frame product](live-construction.md#reduce-the-tree-to-a-bounded-number-of-chains) discard the splits outside $`\mathcal H`$ and replace the incoming vectors on chain $`G`$ by their common top vector $`\sqrt{\pi_G}u_G`$, where $`\pi_G`$ is the old top probability and $`u_G`$ is unit. Each vector moves by at most $`\max(\xi,\sqrt w)=\xi`$. By the [prefix derivative estimate](borrowed-scaling.md#keep-only-a-fixed-number-of-chains) the rounded product $`U_*`$ differs from $`U`$ by at most $`(e^\beta-1)\xi`$, also for masks keeping just some chains. We use $`O(\xi)`$ only for uniform geometric errors tending to zero at fixed step.
+In the [old-frame product](live-construction.md#reduce-the-tree-to-a-bounded-number-of-chains) discard the splits outside $`\mathcal H`$ and replace the incoming vectors on chain $`G`$ by their common top vector $`\sqrt{\pi_G}u_G`$, where $`\pi_G=a_G^2`$ is the old top probability. Let $`\Pi_G`$ project onto the leaves below the top split and $`s_G`$ be the old subtree state with unit incoming amplitude. Orient the unit vector $`u_G`$ by
+
+```math
+\sqrt{\pi_G}\,u_G=W^T\Pi_G W x=a_G W^T s_G .
+```
+
+This includes the sign of $`a_G`$ even though $`\sqrt{\pi_G}`$ is positive. Each vector moves by at most $`\max(\xi,\sqrt w)=\xi`$. By the [prefix derivative estimate](borrowed-scaling.md#keep-only-a-fixed-number-of-chains) the rounded product $`U_*`$ differs from $`U`$ by at most $`(e^\beta-1)\xi`$, also for masks keeping just some chains. We use $`O(\xi)`$ only for uniform geometric errors tending to zero at fixed step.
 
 On chain $`G`$ write $`E`$ for its marker inclusion, $`u=u_G`$, $`\gamma=\beta\sqrt{\pi_G}`$ and
 
