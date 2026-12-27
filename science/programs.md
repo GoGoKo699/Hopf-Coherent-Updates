@@ -64,36 +64,34 @@ Expanding the averaged channel gives two linear terms with total diamond norm at
 
 ## Lower bound even when the classical record is hidden
 
-Set every old angle to zero. The frame is identity, with $`n`$ markers along the all-left path having incoming weight one. All other incoming weights vanish. Fix an inactive marker $`d`$ and set
+Set every old angle to zero. The frame is identity and only the $`n`$ markers along the all-left path have nonzero incoming weight, each equal to one. Choose $`1\le d\le n`$ of them in tree order, signs $`s_j\in\{-1,1\}`$ and $`0\lt\lambda\le1`$. An inactive marker $`|\mathrm{aux}\rangle`$ exists since $`2^n-1\gt n`$. Set
 
 ```math
 \begin{aligned}
-v_s&=\frac{\lambda}{\sqrt n}\sum_{j=1}^n s_j|j\rangle+
-\sqrt{1-\lambda^2}|d\rangle,\\
+v_s&=\frac{\lambda}{\sqrt d}\sum_{j=1}^d s_j|j\rangle+
+\sqrt{1-\lambda^2}|\mathrm{aux}\rangle,\\
 w_s&=(|0\rangle-v_s)/\sqrt{2},\\
 O_s&=I-2|w_s\rangle\langle w_s|.
 \end{aligned}
 ```
 
-Here $`|j\rangle`$ denotes the corresponding marker and $`s_j\in\{-1,1\}`$. The update rotates the root against each marker by $`-s_j t`$ where $`t=\beta\lambda/\sqrt{n}`$. The root output $`|\psi_s'\rangle`$ has amplitude $`\cos^n t`$ at zero and $`-s_j\sin t\cos^{j-1}t`$ at marker $`j`$. Each real root-to-marker density-matrix entry has sign $`-s_j`$ and magnitude at least $`0.97\beta\lambda/\sqrt{n}`$ by the elementary sine and cosine bounds.
+Here $`|j\rangle`$ denotes the $`j`$th chosen marker. The reflection sends the root to $`v_s`$. The update rotates the root against these markers by $`t_j=-s_j t`$ with $`t=\beta\lambda/\sqrt d`$. [Late address selection](reuse.md#quantum-lower-bound-by-selecting-a-late-address) uses subsets. Here take $`d=n`$. The root output $`|\psi_s'\rangle`$ has amplitude $`\cos^n t`$ at zero and $`-s_j\sin t\cos^{j-1}t`$ at marker $`j`$. Each real root-to-marker density-matrix entry has sign $`-s_j`$ and magnitude at least $`0.97\beta\lambda/\sqrt{n}`$ by the elementary sine and cosine bounds.
 
-Given an ordinary string $`z`$, let $`\rho_z`$ be the processor's output on the root input, averaging all remaining randomness. This density matrix can be evaluated to arbitrary accuracy at no objective charge. Crucially, the processor has no other information about $`s`$. With $`\sigma_s=|\psi_s'\rangle\langle\psi_s'|`$, the averaged-channel promise gives
+**Decoding a classical file.** For any fixed tester with pure ideal output $`\sigma_s`$, the conditional output $`\rho_z`$ can be computed from the file $`z`$ alone, to arbitrary accuracy at no objective charge. The pure-state trace distance bound and the test projecting onto $`\sigma_s`$ give
 
 ```math
-\begin{aligned}
-\mathbb{E}_z(1-\mathrm{Tr}\,\rho_z\sigma_s)&\le\epsilon,\\
-\mathbb{E}_z\|\rho_z-\sigma_s\|_1^2&\le4\epsilon .
-\end{aligned}
+\mathbb{E}_z\|\rho_z-\sigma_s\|_1^2
+\le4\mathbb{E}_z(1-\mathrm{Tr}\,\rho_z\sigma_s)
+\le2\epsilon .
 ```
 
-The second inequality uses pure-state trace distance. The squared Euclidean error in one column is bounded by the squared trace norm. Reading signs therefore gives mean bit error at most $`4\epsilon/(0.97\beta\lambda)^2`$. Setting $`\lambda=10\sqrt\epsilon/\beta`$ makes this error fraction at most $`4/(9.7)^2\lt 1/2`$. Flipping one sign changes $`w_s`$ by $`\sqrt{2/n}\lambda`$ in one orthogonal direction. The [overlap bound](lookup.md#progress-under-one-reflection) then forces $`\Omega(n/\lambda)`$ calls, proving the averaged lower bound. The decoding proof would fail for an unknown quantum program, since the builder cannot simply read its classical description.
+The last step uses the [unhalved trace norm](model.md#when-is-a-program-successful) on the averaged output. The squared Euclidean error in one column is at most the squared trace norm. Thus if the ideal root-to-marker entries have signs $`-s_j`$ and magnitudes at least $`b/\sqrt n`$, negating the signs of the corresponding real entries of $`\rho_z`$ (breaking ties arbitrarily) gives mean bit error at most $`2\epsilon/b^2`$. This argument requires a classical description of the conditional output.
+
+For one root input take $`b=0.97\beta\lambda`$ and $`\lambda=10\sqrt\epsilon/\beta`$. The error fraction is below $`1/2`$. Flipping one sign changes $`w_s`$ by $`\sqrt{2/n}\lambda`$ in one orthogonal direction. The [overlap bound](lookup.md#progress-under-one-reflection) forces $`\Omega(n/\lambda)`$ calls.
 
 ## A description that is itself reliable
 
-First consider a simple alternative using measurement records. Measure
-$`(|0\rangle|0^n\rangle+|1\rangle W^\dagger OW|0^n\rangle)/\sqrt{2}`$ in the joint Hadamard basis. For ancilla bit $`b`$, system bits $`z`$ and marker $`m_j`$, return $`a_j(-1)^{b+z\cdot m_j}`$. Subtracting the two ancilla probabilities isolates the linear interference term. Walsh orthogonality then picks out $`y_j`$. This is the [Hopf QBP record](https://arxiv.org/abs/2610.14177) scaled for the present half-gradient convention.
-
-For each global Hopf parity record the entry estimating $`y_j`$ is $`a_j`$ times a measured sign. Its squared vector norm is $`n`$. From $`M`$ independent records the mean-square Euclidean error is at most $`n/M`$. The [frame derivative bound](records.md#from-angle-error-to-joint-error) controls operator error by Euclidean angle error. The [copy comparison](records.md) also gives the sharp averaged cost when only independent interference states are supplied. With $`M=O(1+\beta^2n/\epsilon^2)`$, Markov's inequality gives a good frame with probability at least $`2/3`$. The recorded bit strings and the old model already form a classical program. The program may decode an individual angle on demand or explicitly synthesize the whole table. Computing those parities and applying the rotations are additional work.
+Measuring $`M`$ independent [Hopf QBP records](https://arxiv.org/abs/2610.14177) gives mean-square half-gradient error at most $`n/M`$ by the [parity calculation](records.md#a-classical-file-from-independent-measurements). The [frame derivative bound](records.md#from-angle-error-to-joint-error) and Markov's inequality then give operator error at most $`\epsilon`$ with probability at least $`2/3`$ for $`M\ge3\beta^2n/\epsilon^2`$. Store the bit strings and old model. The processor can decode individual angles on demand or synthesize the whole table.
 
 For the sharp lower bound repeat the all-left example with $`\lambda=10\epsilon/\beta`$. On a good description the root output density matrix has trace-norm error at most $`2\epsilon`$. Its signs have error fraction at most $`4/(9.7)^2`$. Even counting every failure as wrong leaves mean bit error below $`1/2`$. The same progress bound gives $`\Omega(\beta n/\epsilon)`$ calls.
 

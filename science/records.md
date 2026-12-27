@@ -51,7 +51,7 @@ Differentiate $`W(\cdot)W^\dagger`$ to get diamond bounds $`2\|h\|_2`$ and $`(4+
 
 ## A classical file from independent measurements
 
-The [parity estimator](programs.md#a-description-that-is-itself-reliable) of the half-gradient is $`Y_j=a_j(-1)^{b+m_j\cdot z}`$, for branch and data outcomes $`b,z`$ in the Hadamard basis. Here $`a_j`$ is the signed incoming amplitude. Interference gives $`\mathbb E Y_j=y_j=a_j\mathrm{Re}\,r_{m_j}`$ even for complex responses. Since $`\|Y\|_2^2=n`$, the average of $`m`$ independent samples gives
+Measure the [Hopf QBP record](https://arxiv.org/abs/2610.14177) in the Hadamard basis. For branch and data outcomes $`b,z`$ use $`Y_j=a_j(-1)^{b+m_j\cdot z}`$, with signed incoming amplitude $`a_j`$. Subtracting the branch probabilities isolates the interference term. Walsh orthogonality gives $`\mathbb E Y_j=y_j=a_j\mathrm{Re}\,r_{m_j}`$ even for complex responses. Since $`\|Y\|_2^2=n`$, the average of $`m`$ independent samples gives
 
 ```math
 h=-\beta(\overline Y-y),\qquad
@@ -100,14 +100,7 @@ Indeed the component error is at most $`k|\delta_j|(D^2/2+k\delta_j^2/2+\delta_j
 
 ### A file must reveal many signs
 
-Choose independent uniform $`z_j=\pm1`$. Then $`cu_j`$ has sign $`-z_j`$ and magnitude at least $`0.97D/\sqrt n`$. For each file $`f`$ the conditional output $`\rho_f`$ on this test is determined by the file alone. For the pure ideal output $`\pi`$, testing the projector $`\pi`$ gives
-
-```math
-\mathbb E_f\|\rho_f-\pi\|_1^2
-\le4\mathbb E_f(1-\mathrm{Tr}\,\rho_f\pi)\le2\epsilon .
-```
-
-The squared error of one column is at most the squared trace norm. Decode by negating the signs of its real marker entries, breaking ties arbitrarily. The mean bit error is $`p\le2\epsilon/(0.97D)^2\lt0.022`$.
+Choose independent uniform $`z_j=\pm1`$. Then $`cu_j`$ has sign $`-z_j`$ and magnitude at least $`0.97D/\sqrt n`$. The [classical file decoding bound](programs.md#lower-bound-even-when-the-classical-record-is-hidden) with $`b=0.97D`$ gives mean bit error $`p\le2\epsilon/(0.97D)^2\lt0.022`$. This uses only the output guarantee for the feedback test, independently of how the file was built.
 
 Even given every other sign, the two possible single copies have overlap $`1-\lambda^2/n`$. Binary discrimination on $`m`$ copies, averaged over indices and the other signs, implies
 

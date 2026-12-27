@@ -55,39 +55,20 @@ Only the original feedback test needs the promised $`k`$ forward uses. The cycle
 
 ## Real objectives
 
-Start with all old angles zero. The frame is the identity and the $`n`$ markers on the all-left path have incoming weight one. Every other marker has weight zero. Since $`2^n-1\gt n`$, there is an inactive marker $`|\mathrm{aux}\rangle`$ even when we use the whole path.
-
-Choose $`1\le d\le n`$ path markers and independent uniform signs $`s_i\in\{-1,1\}`$. For $`0\lt\lambda\le1`$ set
-
-```math
-v_s=\frac{\lambda}{\sqrt d}\sum_{i=1}^d s_i|i\rangle
- +\sqrt{1-\lambda^2}\,|\mathrm{aux}\rangle,\qquad
-w_s=\frac{|0\rangle-v_s}{\sqrt2}.
-```
-
-The reflection $`O_s=I-2w_sw_s^\dagger`$ sends the root to $`v_s`$. The update $`U`$ rotates the root against the chosen markers in tree order, with angles $`t_i=-s_i t`$ and $`t=\beta\lambda/\sqrt d`$.
+Use the [all-left sign family](programs.md#lower-bound-even-when-the-classical-record-is-hidden) on $`1\le d\le n`$ markers with independent uniform signs. The reflection $`O_s=I-2w_sw_s^\dagger`$ gives an updated frame $`U`$ with root-to-marker rotations $`t_i=-s_i t`$, where $`t=\beta\lambda/\sqrt d`$.
 
 ### Choose the address after disconnection
 
-To read sign $`j`$, let $`F`$ negate all the other chosen markers and let $`G`$ negate just $`j`$. Use $`T=(UF)^k`$. We need an operator estimate for the [forward sign test](reuse.md#quantum-lower-bound-by-selecting-a-late-address) because each cycle also uses the inverse of the known circuit.
-
-Write $`U=A_1R_j(t_j)A_2`$ and $`D=A_1A_2F`$. Then $`D`$ fixes both $`|j\rangle`$ and the unit vector
+To read sign $`j`$, let $`F`$ negate the other chosen markers and $`G`$ negate just $`j`$. For $`T=(UF)^k`$ the [forward rotation estimate](reuse.md#quantum-lower-bound-by-selecting-a-late-address) gives
 
 ```math
-a\ \propto\ |0\rangle+\sum_{i\ne j}\tan(t_i/2)|i\rangle .
+\|T-R_{a,j}(kt_j)D^k\|\le6k|t|\beta\lambda ,
 ```
 
-Indeed, $`F`$ negates these marker amplitudes and each remaining rotation sends $`(1,-\tan(t_i/2))`$ to $`(1,\tan(t_i/2))`$. In $`UF=(A_1R_j(t_j)A_1^\dagger)D`$, the rotation pairs $`|j\rangle`$ with $`A_1|0\rangle`$. The latter is within $`2\beta\lambda`$ of the root by the [path bound](programs.md#converting-angle-accuracy-to-frame-accuracy). The vector $`a`$ is within $`\beta\lambda`$ of the root since $`|\tan(t_i/2)|\le|t_i|`$.
-
-Write $`R_{a,j}(\theta)`$ for the rotation that sends $`a`$ to $`\cos\theta\,a+\sin\theta\,|j\rangle`$. Its generator is $`|j\rangle\langle a|-|a\rangle\langle j|`$. Changing the axis changes the generator by at most twice the axis distance. Integrating the rotation therefore costs at most $`6|t|\beta\lambda`$ per sweep when replacing $`A_1|0\rangle`$ by $`a`$.
-
-The new rotation commutes with $`D`$. Also $`G`$ commutes with $`D`$ and reverses this rotation. Telescoping the sweeps and then the two factors involving $`T`$ gives
+where $`D`$ fixes $`|j\rangle`$ and the axis $`a`$, which is within $`\beta\lambda`$ of the root. Thus $`D`$ commutes with the rotation and with $`G`$, while $`G`$ reverses the rotation. Telescoping the two factors involving $`T`$ gives
 
 ```math
-\begin{aligned}
-\|T-R_{a,j}(kt_j)D^k\|&\le6k|t|\beta\lambda,\\
-\|GT^\dagger GT-R_{a,j}(2kt_j)\|&\le12k|t|\beta\lambda .
-\end{aligned}
+\|GT^\dagger GT-R_{a,j}(2kt_j)\|\le12k|t|\beta\lambda .
 ```
 
 ### Set the signal strength
@@ -128,7 +109,7 @@ q=\Omega(d/\lambda)=\Omega(h\sqrt d)
 
 ## Complex objectives
 
-A Hermitian reflection is its own adjoint. We allow controlled calls and adjoints, with no oracle for the entrywise conjugate. The [clean-output argument](complex.md) counts Fourier modes with a negative exponent. A detached processor may leave unknown phase information in discarded work. To handle it, we compare the marker amplitudes with the root amplitude **in the same work registers**.
+A Hermitian reflection is its own adjoint. We allow controlled calls and adjoints, with no oracle for the entrywise conjugate. The clean-output test counts Fourier modes with a negative exponent. A detached processor may leave unknown phase information in discarded work. To handle it, we compare the marker amplitudes with the root amplitude **in the same work registers**.
 
 ### Accumulate the real parts
 
@@ -184,7 +165,7 @@ The Fourier argument below uses the actual vectors $`g,M`$. It needs no choice o
 
 ### Bound the negative modes produced by queries
 
-Write the Fourier modes as $`z^\alpha=\prod_j z_j^{\alpha_j}`$ for $`\alpha\in\mathbb Z^n`$. Let $`P_-`$ project onto modes with at least one negative exponent. All norms below are $`L^2`$ norms, including the work registers. Known operations preserve Fourier support. Initially only the constant mode is present.
+The per-query estimate here holds for every $`r\ge1`$, including the [live case](complex.md#live-clean-implementation) at $`r=1`$. Write the Fourier modes as $`z^\alpha=\prod_j z_j^{\alpha_j}`$ for $`\alpha\in\mathbb Z^n`$. Let $`P_-`$ project onto modes with at least one negative exponent. All norms below are $`L^2`$ norms, including the work registers. Known operations preserve Fourier support. Initially only the constant mode is present.
 
 Consider one query on an input $`f`$ supported on nonnegative modes. Only the bra $`w_z^\dagger`$ can introduce negative exponents. Its term at address $`j`$ multiplies by $`-\bar z_j/(r\sqrt n)`$ and can cross into $`P_-`$ only from modes with $`\alpha_j=0`$. Crossings at different addresses have their unique negative coordinate in different positions, so they are orthogonal. With $`f_j`$ the input component at address $`j`$, Parseval gives
 

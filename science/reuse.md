@@ -40,15 +40,23 @@ The sum is bounded independently of $`D`$. Choose $`m=\lceil C_1 k^2\rceil`$ for
 
 ## Quantum lower bound by selecting a late address
 
-Use $`m\le n`$ chosen all-left markers in the [sign construction](programs.md#lower-bound-even-when-the-classical-record-is-hidden), replacing $`n`$ by $`m`$ in the signal normalization. The new frame $`U`$ is a sequence of rotations between the root and the chosen markers with angles $`t_i=-s_i t`$, $`t=\beta\lambda/\sqrt{m}`$. Only after cutoff choose $`j`$. Set $`F`$ to negate the other active markers while fixing the root and $`j`$. Repeat $`UF`$ exactly $`k`$ times. All uses are forward.
+Use $`m`$ chosen markers in the [all-left sign family](programs.md#lower-bound-even-when-the-classical-record-is-hidden) with $`d=m`$. The updated frame $`U`$ rotates the root against marker $`i`$ by $`t_i=-s_i t`$, $`t=\beta\lambda/\sqrt m`$. Only after disconnection choose $`j`$. Let $`F`$ negate the other chosen markers while fixing the root and $`j`$. Repeat $`UF`$ exactly $`k`$ times. All uses are forward.
 
-Write $`U=A R_j(t_j) B`$ in tree order, suppressing the root in the two-level rotation notation. The product $`ABF`$ fixes both $`|j\rangle`$ and the normalized vector
+Write $`U=A R_j(t_j) B`$ in tree order and $`D=ABF`$. Then $`D`$ fixes both $`|j\rangle`$ and the unit vector
 
 ```math
-q\ \propto\ |0\rangle+\sum_{i\ne j}\tan(t_i/2)|i\rangle .
+a\ \propto\ |0\rangle+\sum_{i\ne j}\tan(t_i/2)|i\rangle .
 ```
 
-Indeed the flip negates those marker amplitudes. Each remaining rotation maps $`(1,-\tan(t_i/2))`$ to $`(1,\tan(t_i/2))`$, restoring the marker while preserving the root. Moreover $`UF=(A R_j(t_j)A^\dagger)(ABF)`$. The conjugated rotation pairs $`j`$ with $`A|0\rangle`$. Replace this axis by $`q`$ for the analysis. The root is within $`\beta\lambda`$ of $`q`$ and within $`2\beta\lambda`$ of $`A|0\rangle`$ by the [path bound](programs.md#converting-angle-accuracy-to-frame-accuracy). Changing the axis perturbs a rotation by at most $`2|t|`$ times the axis distance, by integrating the difference of the skew generators. Telescoping and replacing the initial and final axis gives
+Indeed the flip negates those marker amplitudes. Each remaining rotation maps $`(1,-\tan(t_i/2))`$ to $`(1,\tan(t_i/2))`$, restoring the marker while preserving the root. In $`UF=(A R_j(t_j)A^\dagger)D`$ the rotation pairs $`j`$ with $`A|0\rangle`$. The root is within $`\beta\lambda`$ of $`a`$ since $`|\tan(t_i/2)|\le |t_i|`$, and within $`2\beta\lambda`$ of $`A|0\rangle`$ by the [path bound](programs.md#converting-angle-accuracy-to-frame-accuracy).
+
+Replace the axis $`A|0\rangle`$ by $`a`$ for the analysis. The new rotation $`R_{a,j}(t_j)`$ has generator $`|j\rangle\langle a|-|a\rangle\langle j|`$ and commutes with $`D`$. Integrating the generator difference costs at most twice the axis distance times $`|t|`$ per sweep. Telescoping gives the operator estimate used by the [precision lower bound](precision-lower.md#choose-the-address-after-disconnection).
+
+```math
+\|(UF)^k-R_{a,j}(kt_j)D^k\|\le6k|t|\beta\lambda .
+```
+
+Replacing the root by $`a`$ on input and restoring it on output gives
 
 ```math
 \begin{gathered}
@@ -57,7 +65,7 @@ Indeed the flip negates those marker amplitudes. Each remaining rotation maps $`
 \end{gathered}
 ```
 
-Choose $`m=\min(n,\lfloor10^{-4}\beta^2 k^2\rfloor)`$ and $`\lambda=\pi\sqrt{m}/(4\beta k)`$ when the floor is positive. Then $`kt=\pi/4`$, $`\beta\lambda\le\pi/400`$ and the right side is below $`0.06`$. Measuring in the root-marker plus/minus basis decodes the chosen sign with constant bias even with the allowed joint error. The [address progress bound](lookup.md#progress-under-one-reflection) requires $`\Omega(m/\lambda)=\Omega_\beta(\min\{k^2,k\sqrt{n}\})`$ builder calls. When the floor vanishes, $`k`$ is bounded in terms of fixed $`\beta`$ and the one-use lower bound suffices. The auxiliary inactive marker exists even for $`m=n`$ since $`n\ge2`$.
+Choose $`m=\min(n,\lfloor10^{-4}\beta^2 k^2\rfloor)`$ and $`\lambda=\pi\sqrt{m}/(4\beta k)`$ when the floor is positive. Then $`kt=\pi/4`$, $`\beta\lambda\le\pi/400`$ and the right side is below $`0.06`$. Measuring in the root-marker plus/minus basis decodes the chosen sign with constant bias even with the allowed joint error. The [address progress bound](lookup.md#progress-under-one-reflection) requires $`\Omega(m/\lambda)=\Omega_\beta(\min\{k^2,k\sqrt{n}\})`$ builder calls. When the floor vanishes, $`k`$ is bounded in terms of fixed $`\beta`$ and the one-use lower bound suffices.
 
 ## Classical upper bound with correlated uses
 
@@ -73,8 +81,8 @@ The same channel expansion as for one use bounds joint error by $`4nk^2q_0`$. Th
 
 ## Classical lower bound by repeating on the same system
 
-Use all $`n`$ spine signs with $`\lambda=10\sqrt\epsilon/(\beta k)`$. For each classical record run the processor on the root, feeding each output back as the next input. This is a fixed tester. Its ideal final state is $`U^k|0\rangle`$. Any prefix of these rotations stays within $`2k\beta\lambda`$ of the initial state by the path bound and telescoping. In particular each root amplitude stays at least $`0.98`$. Marker $`j`$ receives a contribution of the same sign on every sweep. Subsequent visits attenuate each contribution by at most the factor loss $`1-\cos^{k-1}(t)\le kt^2/2`$, where $`t=\beta\lambda/\sqrt{n}`$. The real root-marker coherences have magnitude at least $`0.9 k\beta\lambda/\sqrt{n}`$.
+Use all $`n`$ signs with $`\lambda=10\sqrt\epsilon/(\beta k)`$. Feed the root through $`k`$ forward uses, returning each output as the next input. The [repeated rotation calculation](records.md#a-common-test-for-the-other-lower-bounds) gives root-to-marker coherences of sign $`-s_j`$ and magnitude at least $`0.97k\beta\lambda/\sqrt n`$. Thus [decoding a classical file](programs.md#lower-bound-even-when-the-classical-record-is-hidden) yields mean bit error below $`0.022`$, even with arbitrary processor memory after disconnection.
 
-As in the one-use argument, the conditional output density matrix can be computed from a classical record alone. The averaged joint guarantee bounds its mean squared trace error by $`4\epsilon`$. The mean fraction of wrong signs is therefore at most $`4/81`$. The overlap bound requires $`\Omega(n/\lambda)`$ calls. This proof allows arbitrary internal memory created by the processor after the cutoff.
+The same test works for copy and programmable access. Here the builder can choose its probes, so apply the [reflection overlap bound](lookup.md#progress-under-one-reflection) to the $`n`$ orthogonal sign changes of length $`\sqrt{2/n}\lambda`$. This requires $`\Omega(n/\lambda)=\Omega_\beta(nK)`$ calls.
 
 For the cost of saving this one update see [program storage](storage.md). For changing the model at each iteration see [training trajectories](trajectories.md).
