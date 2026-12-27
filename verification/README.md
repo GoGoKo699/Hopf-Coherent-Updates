@@ -2,14 +2,18 @@
 
 [Project](../README.md) · [Proof guide](../science/README.md)
 
-Use Python 3.11 or later with NumPy and SciPy. The largest precision example uses several hundred megabytes. Run these commands from the repository root. Use a normal Python interpreter with assertions enabled. Setting OPENBLAS_NUM_THREADS=1 can speed up the many small matrix products.
+Use Python 3.11 or later with assertions enabled. Run these commands from the repository root.
 
 ```bash
 python -m pip install -r verification/requirements.txt
 python verification/run_all.py
 ```
 
-The [runner](run_all.py) discovers the `verify_*.py` scripts and finishes with the navigation check. It rejects disabled assertions and stops on the first failure. To repeat a single check, run its linked script directly. Last-place differences between numerical libraries are expected.
+The [runner](run_all.py) checks navigation first, then runs every `verify_*.py` script in a separate interpreter, up to four at a time. It reports results in filename order. If a check fails, the runner stops launching scripts, waits for active checks to finish and exits with an error.
+
+The largest precision example uses several hundred megabytes. Use `python verification/run_all.py --jobs 1` to run the same checks serially. The runner defaults OpenBLAS, OpenMP and MKL to one thread per process. Some scripts also enforce this limit. Last-place differences between numerical libraries are expected.
+
+For a quick document check, run `python verification/check_navigation.py`. To repeat a single numerical check, run its linked script directly.
 
 ## What to look for
 
