@@ -6,19 +6,13 @@ In the cube-root range, three more initialized qubits halve the asymptotic call 
 
 ## The full call law
 
-Use [the hidden-weight task](weighted.md#statement) for a known signed Hopf tree of depth $`n`$ with arbitrary next real reflection $`Q`$. The first real reflection $`O`$ sets the ordinary step at fixed $`0\lt \beta\le1/8`$. Both calibrated devices remain live. The updated frame $`W'_O`$ and its signed incoming amplitudes $`a_i'`$ are hidden. For supplied data $`x=|0^n\rangle`$ write
+Use the [hidden-weight task](weighted.md#statement) with arbitrary next real reflection $`Q`$ at fixed $`0\lt\beta\le1/8`$. Change only the workspace. In addition to the supplied $`x=|0^n\rangle`$ and arbitrary borrowed work, allow $`a\ge0`$ initialized helper qubits, so $`A=2^a`$. Count calls to both live devices on every draw of the independent circuit randomness. For the hidden half-gradient $`g`$, the common terminal readout must satisfy
 
 ```math
-r=(W'_O)^T Q W'_O x,\qquad g_i=a_i'\langle e_i,r\rangle ,
+|Y_i|\le1,\qquad \|\mathbb E Y-g\|_2\le\beta^2/8
 ```
 
-where $`e_i`$ denotes the marker ket. The circuit may use $`a\ge0`$ initialized helper qubits besides $`x`$, with $`A=2^a`$, arbitrary finite borrowed space and arbitrary known gates. Count all calls to both devices, including controls and inverses. No intermediate measurement or reset is allowed. Independent classical randomness before the circuit is allowed. The requirement is a common terminal readout of all coordinates with
-
-```math
-|Y_i|\le1,\qquad \|\mathbb E Y-g\|_2\le\beta^2/8 .
-```
-
-Expectation includes the independent choices and the terminal outcome. Accuracy must hold on every pair of devices and every borrowed input. The call cap holds on every draw.
+for every pair of devices and every borrowed input. The expectation averages over the circuit randomness and terminal outcome.
 
 **Theorem.** For $`n\ge2`$, take the worst case over known signed old trees and both hidden reflections. Uniformly in $`a\ge0`$, the optimal number of calls as $`n`$ grows is
 
@@ -29,16 +23,7 @@ Expectation includes the independent choices and the terminal outcome. Accuracy 
 
 Equivalently the required number of initialized helpers is $`\max\{0,\log_2 n-3\log_2 q\}+O_\beta(1)`$ for call budgets above the fixed construction constant. The theorem does not set a minimum absolute constant for bounded-call algorithms.
 
-| Initialized side dimension | Optimal calls for hidden weighted means |
-|---|---|
-| $`1`$ | $`\Theta_\beta(n^{1/3})`$ |
-| $`\Theta(n^\alpha)`$ with $`0\lt \alpha\lt 1`$ | $`\Theta_\beta(n^{(1-\alpha)/3})`$ |
-| $`\Theta(n/\log^6 n)`$ | $`\Theta_\beta(\log^2 n)`$ |
-| $`\Theta(n/\log^3 n)`$ | $`\Theta_\beta(\log n)`$ |
-| $`\Theta(n/\log n)`$ | $`\Theta_\beta((\log n)^{1/3})`$ |
-| $`\Omega(n)`$ | $`\Theta_\beta(1)`$ |
-
-The dimension multipliers in this table are fixed. In particular the minimum initialization for an order-$`\log^2 n`$ budget is $`\log_2 n-6\log_2\log_2 n+O_\beta(1)`$ qubits. At $`A`$ of order $`n/\log n`$, [producing the coherent response](next-profile.md#consequences-for-coherent-circuits) at vector error $`\beta^2/8`$ takes order $`\log n`$ calls. At $`A=1`$ the relative costs reverse. The readout task controls bias in the means. A [classical estimate](weighted.md#learning-a-classical-vector) with success probability $`2/3`$ at this tolerance costs order $`n`$ total calls. A coherent gradient state and the precision dependence for much smaller bias are separate questions.
+The minimum initialization for an order-$`\log^2 n`$ budget is $`\log_2 n-6\log_2\log_2 n+O_\beta(1)`$ initialized qubits. At $`A=\Theta(n/\log n)`$, the weighted means cost order $`(\log n)^{1/3}`$ calls while the [coherent response](next-profile.md#consequences-for-coherent-circuits) at vector error $`\beta^2/8`$ costs order $`\log n`$. At $`A=1`$ the relative costs reverse. A [classical estimate](weighted.md#learning-a-classical-vector) with success probability $`2/3`$ at this tolerance costs order $`n`$ total calls. The costs of a coherent gradient state and of much smaller bias remain separate questions.
 
 ## Proof
 
@@ -66,5 +51,3 @@ For clarity, the large-space error budget is as follows. The proxy and lineariza
 5. Choose the final rotation and block synthesis errors to bound the last contribution using the dimension-independent [readout estimate](weighted-pairs.md#a-single-terminal-measurement).
 
 The sum is below $`\beta^2/8`$ because $`.097+1/64+2e^{-32}+.010\lt .125`$. This fixes every constant before the asymptotic depth and helper count vary. The address reservations can be made after these choices since all outer expressions have fixed size. All required data labels fit for sufficiently large $`n`$ uniformly in $`A`$, and [finite depths](weighted.md#finite-depths) admit finite caps. This proves the theorem.
-
-The possible savings here depend on averaging the measurement results across the independent classical choices. The lower and upper bounds concern this same model. Neither requires the updated angle table.

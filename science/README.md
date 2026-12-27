@@ -30,8 +30,7 @@ The [update rule](model.md#the-update) uses the old signed incoming amplitudes. 
 | Does the next QBP step need the frame? | [Coherent response, samples and gradients](next-qbp.md) | [Repeated losses](next-profile.md), [arbitrary readout](next-measurement.md), and [two-sided thresholds](next-threshold.md) |
 | What if the updated weights are hidden? | [Optimal half-gradient calls](weighted.md) | [Reusing a loss](weighted-repeat.md) versus [two sign tests](weighted-fresh.md) and [grouped amplification](weighted-groups.md) |
 | What does initialization save for an arbitrary next loss? | [Optimal weighted call law](weighted-space.md) | [Order correction](weighted-proxy.md), [measured comparisons](weighted-pairs.md) and [batched circuit](weighted-batches.md) |
-
-For an arbitrary next objective, the hidden-weight call law is $`\Theta_\beta(\max\{1,(n/2^a)^{1/3}\})`$ at half-gradient bias $`\beta^2/8`$. Here $`a`$ counts initialized helpers beyond the supplied input. For the same objective twice, $`\Theta_\beta(\log^2 n)`$ is sharp at $`a=0`$. A [classical estimate](weighted.md#learning-a-classical-vector) at the same Euclidean tolerance and success probability $`2/3`$ costs $`\Theta_\beta(n)`$ total calls in either case.
+| What if a classical vector must be accurate with probability $`2/3`$? | [Classical estimate](weighted.md#learning-a-classical-vector) | Two independent batches and sign recovery on a repeated loss |
 
 ## Initialization threshold
 

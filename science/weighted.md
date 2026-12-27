@@ -30,7 +30,7 @@ The only supplied pure input is $`x`$. All helpers are borrowed, in arbitrary st
 | $`Q=O`$ | $`\Theta_\beta(\log^2(n+2))`$ | [Repeated signed swaps](next-profile.md) and [bounded means](next-measurement.md) | [Joint sign measurement](weighted-repeat.md) and [circuit](weighted-circuit.md) |
 | Arbitrary $`Q`$ | $`\Theta_\beta(n^{1/3})`$ | [Two disjoint sign tests](weighted-fresh.md) | [Grouped signed sums](weighted-groups.md) |
 
-Both upper bounds supply **all coordinates from the same outcome**. The lower bounds even allow incompatible terminal observables on the common state and loss of all work. Both lower bounds use the zero-angle old tree. For the first row the earlier test has signal $`M_g\gt .14\beta^2\gt \beta^2/8`$. For the second row the stronger bound is $`q^3 A=\Omega_\beta(n)`$ with $`A`$ the initialized side dimension. Even with any constant number of initialized helpers the arbitrary-loss cost remains $`\Theta_\beta(n^{1/3})`$.
+Both upper bounds supply **all coordinates from the same outcome**. Both lower bounds use the zero-angle old tree and allow incompatible terminal observables on one common state and loss of all work. The repeated-loss test has signal $`M_g\gt .14\beta^2\gt \beta^2/8`$. The arbitrary-loss bound $`q^3\cdot 2^a=\Omega_\beta(n)`$ extends to $`a`$ initialized helpers and gives the [full tradeoff](weighted-space.md) together with the batched construction.
 
 ## Why the two costs differ
 
@@ -38,7 +38,7 @@ On a branch that had zero incoming amplitude, the updated weight can depend on a
 
 For the same loss, $`\|r-v\|_2\le2\beta`$. The readout can reuse its large response entries and encode just a small correction. Its proved bias is at most $`5\beta^4`$. A common random-sign measurement then supplies the products directly. The circuit uses ordered comparisons at the existing frame call order.
 
-These are objective-call bounds for **bias of the mean vector**. They do not bound the number of samples needed to learn the vector to a given confidence, the cost of listing exponentially many coordinates or the native gates. The updated branch weights are never supplied as advice. The arbitrary-loss guarantee is for the mean over the independent choices of signs and the terminal measurement. It need not hold conditional on one choice of signs. For arbitrary next objectives the [full tradeoff with $`a`$ initialized helpers](weighted-space.md) is $`\Theta_\beta(\max\{1,(n/2^a)^{1/3}\})`$ at the stated bias. The sharp precision dependence below the displayed guarantees remains open.
+The **bias of the mean vector** averages over both the circuit choices and the measurement. It need not hold conditional on a particular choice of signs. The call counts exclude native gates and the cost of listing the coordinates. The sharp dependence on smaller bias remains open.
 
 ## Learning a classical vector
 
@@ -77,13 +77,7 @@ This tends to zero for $`q\le n/32`$ since the binary entropies satisfy $`h_2(1/
 
 ## Reproducible checks
 
-- [Repeated-loss readout and signed trees](../verification/verify_weighted.py) checks normalization, sign moments, leakage, masked incoming scalars, column readout and the classical estimate lower-bound family.
-- [Two-device obstruction](../verification/verify_weighted_fresh.py) checks the signed tree examples, interaction-picture projections and correlation bounds.
-- [Grouped construction](../verification/verify_weighted_groups.py) checks signed averages, clipping, amplification, complex prefix columns, radial projection and the mass-dependent error in the two-anchor commutator. The five-qubit examples combine the ideal group sums with a terminal measurement and average both random choices, including on the family used for the lower bound.
-
-The [helper tradeoff](weighted-space.md) has separate checks for the [response approximation](../verification/verify_weighted_proxy.py), [comparisons](../verification/verify_weighted_pairs.py) and [batched circuit](../verification/verify_weighted_batches.py).
-
-The finite examples test the identities used by the proofs. The asymptotic call orders follow from the uniform estimates above.
+The [verification table](../verification/README.md#what-to-look-for) lists the six hidden-weight checks, from [signed trees and classical estimates](../verification/verify_weighted.py) to the [batched circuit](../verification/verify_weighted_batches.py). In particular, the [five-qubit examples](../verification/verify_weighted_groups.py) combine ideal group sums with a terminal measurement and average both random choices, including on the lower-bound family.
 
 ## Finite depths
 
