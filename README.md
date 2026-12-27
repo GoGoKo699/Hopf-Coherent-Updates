@@ -27,6 +27,8 @@ In the last two rows, one terminal outcome supplies all bounded coordinate reado
 
 Each marker response is multiplied by the updated signed amplitude entering its split. A previously empty branch can acquire a sign from the first loss. An arbitrary next loss can hide a second sign in the response. The [lower bound](science/weighted-fresh.md) tests their product.
 
+[How far can the objective move?](science/weighted-drift.md) At half-gradient bias $`\beta^3`$ with zero initialized helpers, allow $`\|Q-O\|_{\rm op}\le C\sqrt\beta`$. For each fixed $`C\ge0`$ and sufficiently small fixed $`\beta`$, the worst-case cost is $`\Theta(L^2)`$ if $`C\le2^{3/4}`$ and $`\Theta(n^{1/3})`$ if $`C\gt2^{3/4}`$. The [exact transition at a fixed step](science/weighted-drift.md#finite-step-bounds) remains open.
+
 With $`a`$ initialized helpers beyond the input, put $`A=2^a`$. For an arbitrary next loss, the [optimal call count](science/weighted-space.md) for the weighted means is $`\Theta_\beta(\max\{1,(n/A)^{1/3}\})`$. The [matching circuit](science/weighted-batches.md) measures many comparisons together.
 
 <a id="what-if-the-device-stays-connected"></a>

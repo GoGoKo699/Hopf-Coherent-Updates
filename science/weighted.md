@@ -38,7 +38,7 @@ On a branch that had zero incoming amplitude, the updated weight can depend on a
 
 For the same loss, $`\|r-v\|_2\le2\beta`$. The readout can reuse its large response entries and encode just a small correction. Its proved bias is at most $`5\beta^4`$. A common random-sign measurement then supplies the products directly. The circuit uses ordered comparisons at the existing frame call order.
 
-The **bias of the mean vector** averages over both the circuit choices and the measurement. It need not hold conditional on a particular choice of signs. The call counts exclude native gates and the cost of listing the coordinates. The sharp dependence on smaller bias remains open.
+The **bias of the mean vector** averages over both the circuit choices and the measurement. It need not hold conditional on a particular choice of signs. The call counts exclude native gates and the cost of listing the coordinates. For zero initialized helpers the [objective drift theorem](weighted-drift.md) covers $`\beta^3\le\epsilon\le\beta^2/8`$. It locates the leading transition between the two call orders as the step shrinks. The sharp dependence on bias tending to zero with depth remains open.
 
 ## Learning a classical vector
 
@@ -77,7 +77,7 @@ This tends to zero for $`q\le n/32`$ since the binary entropies satisfy $`h_2(1/
 
 ## Reproducible checks
 
-The [verification table](../verification/README.md#what-to-look-for) lists the six hidden-weight checks, from [signed trees and classical estimates](../verification/verify_weighted.py) to the [batched circuit](../verification/verify_weighted_batches.py). In particular, the [five-qubit examples](../verification/verify_weighted_groups.py) combine ideal group sums with a terminal measurement and average both random choices, including on the lower-bound family.
+The [verification table](../verification/README.md#what-to-look-for) lists the hidden-weight checks, from [signed trees and classical estimates](../verification/verify_weighted.py) to the [batched circuit](../verification/verify_weighted_batches.py). In particular, the [five-qubit examples](../verification/verify_weighted_groups.py) combine ideal group sums with a terminal measurement and average both random choices, including on the lower-bound family.
 
 ## Finite depths
 

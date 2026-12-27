@@ -20,6 +20,23 @@ gradient and Newton steps for constrained polynomial optimization.
 register under a loss Hamiltonian. [Wesołowski, Eisert and Pira](https://arxiv.org/abs/2612.15679)
 bound learning in that model using the integrated strength of the loss.
 
+## When the next objective changes
+
+The [drift theorem](../science/weighted-drift.md) concerns two fixed reflections
+available throughout one circuit. It quantifies how close they must be to retain
+the call order for [reusing the same loss](../science/weighted-repeat.md).
+[Hu, Chakraborty and Chen](https://arxiv.org/abs/2612.36392) study dynamic regret
+when an arm's reward mean can change during a sequence of queries.
+
+[Kaniewski, Lee and de Wolf](https://arxiv.org/abs/1411.7280) characterize exact
+nonnegative scalar expectations on Boolean inputs. Here the same terminal
+outcome supplies signed, bounded coordinates with a Euclidean bias tolerance.
+[Bhateja, Esmaili and Mantri](https://arxiv.org/abs/2610.06721) obtain a cube-root
+query order for collision sampling in the number of outcomes and also study
+coherent Hadamard products. The [hidden-weight bound](../science/weighted-fresh.md)
+uses tree depth $`n`$ with $`2^n`$ leaves. It tests a product of two hidden signs
+and a separate coordinate on one common state.
+
 ## What can be saved for later?
 
 [Bisio et al.](https://arxiv.org/abs/0903.0543) study storage and retrieval
