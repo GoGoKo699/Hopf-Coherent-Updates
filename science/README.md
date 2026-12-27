@@ -29,6 +29,7 @@ The [update rule](model.md#the-update) uses the old signed incoming amplitudes. 
 | How much cheaper is just the updated state? | [First column versus frame](state.md) | A [balanced output test](state-lower.md) and [ordered correction](state-tree.md) give the cubic threshold and the optimal zero-helper rates |
 | Does the next QBP step need the frame? | [Coherent response, samples and gradients](next-qbp.md) | [Repeated losses](next-profile.md), [arbitrary readout](next-measurement.md), and [two-sided thresholds](next-threshold.md) |
 | What if the updated weights are hidden? | [Optimal half-gradient calls](weighted.md) | [Reusing a loss](weighted-repeat.md) versus [two sign tests](weighted-fresh.md) and [grouped amplification](weighted-groups.md) |
+| How far can the next objective move? | [Drift and the leading bias](weighted-drift.md) | [Correlated measurement](weighted-drift-readout.md) and [two reflections at a prescribed distance](weighted-drift-pair.md) |
 | What does initialization save for an arbitrary next loss? | [Optimal weighted call law](weighted-space.md) | [Order correction](weighted-proxy.md), [measured comparisons](weighted-pairs.md) and [batched circuit](weighted-batches.md) |
 | What if a classical vector must be accurate with probability $`2/3`$? | [Classical estimate](weighted.md#learning-a-classical-vector) | Two independent batches and sign recovery on a repeated loss |
 
@@ -91,7 +92,7 @@ The local experiment allows a coherent choice of whether to probe. Its [classica
 
 ## Boundaries and open problems
 
-Two accuracy questions remain after fixing the call orders. How much can general signed trees [improve on the frame threshold](endpoint-margin.md) with $`2^a=o(L)`$? How does the [hidden-weight tradeoff](weighted-space.md) change when the allowed bias tends to zero?
+How much can general signed trees [improve on the frame threshold](endpoint-margin.md) with $`2^a=o(L)`$? How does the [hidden-weight tradeoff](weighted-space.md) change when the allowed bias tends to zero with depth? For fixed $`\beta`$, which call orders occur between the [two drift bounds](weighted-drift.md#finite-step-bounds)?
 
 The [general gate upper bound](gates.md) prices one use with oracle costs separate. The [gate separation](device.md) includes a specified device and uses an identity starting frame. Neither result implies faster training, convergence, energy savings or a physical QRAM implementation. A small update need not give a large improvement. For a known objective gate list the complex-access obstruction can disappear. The optimal joint dependence of memory on accuracy and reuse, the gate cost of joint preparation and the complexity of long stable trajectories remain open here.
 

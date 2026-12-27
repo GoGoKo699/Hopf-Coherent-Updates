@@ -64,17 +64,22 @@ def tree_test():
     print(f"{cases} signed tree updates and paired reflections passed.")
 
 
-def sector_test():
+def sector_test(projectors=None):
     """Check the proof on complex gate prefixes, controls and borrowed columns."""
     n, q, borrowed = 6, 4, 2
     placements = tuple(locations(n))
     labels = sorted({0} | {label for a in placements for label in a})
     m = n//3
-    beta = 1/8
-    s = sin(beta)
-    c = 1/sqrt(1+s*s)
-    coeff = np.array([[1., 0., -1., 0.], [cos(beta), -c, -s, s*c]])/sqrt(2)
-    assert np.max(abs(np.sum(coeff**2, axis=1)-1)) < 1e-14
+    if projectors is None:
+        beta = 1/8
+        s = sin(beta)
+        c = 1/sqrt(1+s*s)
+        coeff = np.array([[1., 0., -1., 0.], [cos(beta), -c, -s, s*c]])/sqrt(2)
+        assert np.max(abs(np.sum(coeff**2, axis=1)-1)) < 1e-14
+    else:
+        for p in projectors:
+            assert norm(p-p.T) < 1e-13 and norm(p@p-p) < 1e-13
+            assert abs(np.trace(p)-2) < 1e-13
     rng = np.random.default_rng(103847)
 
     def isometry(rows, cols):
@@ -117,10 +122,18 @@ def sector_test():
 
             def output(slots, signs):
                 f = start.copy()
+                sign = np.array((1., *signs))
                 for t in range(q):
-                    normal = np.einsum('i,ijk->jk', coeff[t%2]*(1., *signs), slots[t])
-                    assert norm(normal, 2) <= 1+1e-12
-                    f -= 2*normal@controls[t]@(normal.conj().T@f)
+                    if projectors is None:
+                        insert = np.einsum('i,ijk->jk', coeff[t%2]*sign, slots[t])
+                        enabled = controls[t]
+                    else:
+                        # One call for the entire signed negative projector.
+                        insert = np.hstack(slots[t])
+                        p = sign[:, None]*projectors[t%2]*sign
+                        enabled = np.kron(p, controls[t])
+                    assert norm(insert, 2) <= 1+1e-12
+                    f -= 2*insert@enabled@(insert.conj().T@f)
                 return f
 
             positive = output(modified, (1., 1., 1.))
