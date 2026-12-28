@@ -6,6 +6,8 @@ Use the [model](model.md) with one fixed real reflection and $`0\lt \beta\le1/8`
 
 **Trajectory theorem.** Fix $`0\lt \beta\le1/8`$. For $`T_0`$ prescribed updates at sufficiently small fixed error, the worst-case objective cost is exponential in $`T_0`$. The upper bound implements the complete frame and the lower bound already holds for a state. The bases of these exponentials have not been matched in general.
 
+A complementary [fixed-step-count result](hierarchy.md) lets the tree depth grow and uses a complex reflection without conjugate access. Its lower bound comes from alternating products hidden in the iterates. The instability below already occurs with a real reflection at fixed depth.
+
 ## The obstruction in one qubit
 
 Use $`O_x=R(x)\mathrm{diag}(1,-1)`$ and start at $`\theta_0=0`$. The objective is $`\cos(2\theta-x)`$. Set $`u_t=\theta_t-x/2`$. The update is

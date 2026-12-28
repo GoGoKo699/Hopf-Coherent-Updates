@@ -20,6 +20,11 @@ Start with the [model](science/model.md) for calibrated calls, signed amplitudes
 - [Objective drift](science/weighted-drift.md). With $`A=1`$, half-gradient bias $`\beta^3`$ and $`\|Q-O\|_{\rm op}\le C\sqrt\beta`$, the worst-case orders are $`L^2`$ for $`C\le2^{3/4}`$ and $`n^{1/3}`$ for $`C\gt2^{3/4}`$. Fix $`C\ge0`$, take a sufficiently small fixed step, then let depth grow. The exact finite-step transition is open.
 - [One-step compiler](science/compiler.md), [gate counts and T-depth](science/gates.md) and [sealed sign device](science/device.md). Separate the correction, objective and old-tree traversal. [Hopf Frame Compilation](https://github.com/GoGoKo699/Hopf-Frame-Compilation/blob/9fb3ae1c823209bbd30a1503298771cd3b260585/docs/JOINT_RETURN_FRAMES.md) supplies traversals with zero initialized helpers and approximate joint return.
 
+### Repeated ordinary updates
+
+- [Fixed-horizon hierarchy](science/hierarchy.md). One repeated complex reflection, controlled direct and adjoint calls, no conjugate port, unrestricted initialized work. At fixed $`s`$ and sufficiently small fixed error the final state and clean frame cost $`\Theta(n^{s/(s+1)})`$. See the [two-query Haar reduction](science/hierarchy-haar.md), [common draw for every prefix](science/hierarchy-haar.md#one-draw-for-all-prefixes), [independent Gaussian lower bound](science/hierarchy-gaussian.md) and [general signed-tree algorithm](science/hierarchy-upper.md).
+- [Fixed adaptive uses](science/hierarchy-upper.md#fixed-uses-after-disconnection) of that final frame have the same order with a quantum program. Separate growing step count, growing reuse and shrinking error.
+
 ### Complete frame at the initialization threshold
 
 - [Sharp operator error](science/threshold.md) for bounded calls with zero initialization. At $`\beta=1/8`$ the infimum is about 0.004965727624. Above it see [chains](science/chain.md), [borrowed comparisons](science/order.md), [grouped calls](science/grouped.md) and [positive slack](science/endpoint-tradeoff.md#positive-slack). At $`\beta=1/8`$ and error 1/64 see [explicit budgets](science/initialization.md#live-call-budgets) and [why six calls with one helper cannot suffice](science/initialization.md#six-calls-and-one-clean-helper).

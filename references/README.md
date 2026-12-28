@@ -20,6 +20,14 @@ gradient and Newton steps for constrained polynomial optimization.
 register under a loss Hamiltonian. [Wesołowski, Eisert and Pira](https://arxiv.org/abs/2612.15679)
 bound learning in that model using the integrated strength of the loss.
 
+## Repeated updates and conjugation
+
+[Tang, Wright and Zhandry](https://arxiv.org/abs/2510.07622v2) establish an advantage for conjugate queries in a black-box problem. [Quantum Conjugation Hierarchy, Theorem A](https://github.com/GoGoKo699/Quantum-Conjugation-Hierarchy/blob/fd66326e0a3b76413b2add3d08003919caff8281/science/README.md#1-up-to-the-dimension) supplies the one-output Haar fidelity bound for a word in $`U`$ and $`\bar U`$ when all calls use the same $`U`$ or its adjoint. Its alternating-word exponent is an input to the [Haar proof](../science/hierarchy-haar.md#one-draw-for-all-prefixes).
+
+For background on real representations of complex vectors, see [McKague, Mosca and Gisin](https://arxiv.org/abs/0810.1923). The [two-query reduction](../science/hierarchy-haar.md#two-calls-per-reflection) uses complementary projections in one Hermitian reflection. Taking the real part in the ordinary gradient selects the orientation at each step. A pair of paths makes the same distribution work for every prefix of a fixed schedule.
+
+The [independent Gaussian proof](../science/hierarchy-gaussian.md) derives the fixed-horizon exponent without the word theorem. The [matching algorithm](../science/hierarchy-upper.md) works on general signed trees, where compressing a reflection gives a contraction. It uses the [all-column identity](../science/compiler.md#a-formula-for-all-changed-rotations), a qubitized walk and, for [fixed detached uses](../science/hierarchy-upper.md#fixed-uses-after-disconnection), a cyclic permutation of the data and program copies. See the simulation and reflection references below.
+
 ## When the next objective changes
 
 The [drift theorem](../science/weighted-drift.md) concerns two fixed reflections
