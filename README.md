@@ -4,7 +4,7 @@
 
 A hidden objective determines an [ordinary gradient step](science/model.md#the-update) on a known real Hopf tree. With the device connected, preparing the new state can be much cheaper than reading the next gradient. For [one future input](science/programs.md) after disconnection at fixed small error, a quantum program costs a constant number of calls. A classical file costs order $`n`$ calls even if it can control a quantum processor.
 
-Assume a signed tree of depth $`n\ge2`$, a fixed step $`0\lt\beta=2\eta\le1/8`$ and calibrated controlled access to real reflections. Reversing the objective sign reverses the step. We count worst-case calls to all devices, including controls and inverses.
+Unless stated otherwise, assume a signed tree of depth $`n\ge2`$, a fixed step $`0\lt\beta=2\eta\le1/8`$ and calibrated controlled access to real reflections. Reversing the objective sign reverses the step. We count worst-case calls to all devices, including controls and inverses.
 
 ## What if only the updated state is needed?
 
@@ -44,6 +44,12 @@ The [live compiler](science/compiler.md) uses the data register as its query por
 | [Strictly below threshold](science/live-law.md), positive | $`\max\{1,\min\{L,n/A\},L^2/A\}`$ |
 
 At equality, a sufficiently large fixed call cap requires [about $`\log_2\log_2\log_2 n`$ initialized helpers](science/endpoint-helpers.md). How far the same call order can reach below threshold [remains open for small helper budgets](science/endpoint-margin.md). The [state alone](science/state.md) has a smaller threshold.
+
+## What if the same complex objective sets every step?
+
+When a complex reflection supplies only direct and adjoint calls, each [ordinary update](science/hierarchy.md) can raise the worst-case cost even for the final state alone. For fixed $`s`$ steps and sufficiently small fixed error, the state and the complete frame both cost **$`\Theta(n^{s/(s+1)})`$** calls. The first three orders are $`\sqrt n`$, $`n^{2/3}`$ and $`n^{3/4}`$. Initialized work is unrestricted here.
+
+[One hidden Haar unitary](science/hierarchy-haar.md) gives a hard distribution for all prefixes of a fixed schedule. The [matching algorithm](science/hierarchy-upper.md) works on any signed tree. A separate controlled conjugate port restores bounded cost at fixed step count and accuracy.
 
 ## What does quantum memory buy?
 

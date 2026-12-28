@@ -6,6 +6,8 @@ Keep the tree real. The [one-step proof](compiler.md) needs the real part of a v
 
 For fixed $`0\lt \beta\le1/8`$ and sufficiently small fixed error depending on $`\beta`$, the worst-case clean full-frame cost changes to $`\Theta_\beta(\sqrt{n})`$ if the objective is an arbitrary complex Hermitian reflection accessible only by controlled calls and its adjoint. Here $`n`$ is tree depth. Conjugate access restores [the one-step construction](compiler.md). If a gate list can be conjugated, the black-box restriction may have little practical relevance.
 
+For [several ordinary updates](hierarchy.md) the same device can cost $`\Theta(n^{s/(s+1)})`$ calls at fixed step count $`s`$ and sufficiently small fixed error, even for the final root state. The following bounds concern one update.
+
 ## When the objective is disconnected
 
 In the [detached experiment](reuse.md), a hidden program must supply $`k`$ uses of one fixed frame. Put $`K=k/\sqrt{\epsilon}`$ for joint trace error $`0\lt\epsilon\le\beta^2/10^4`$. Without conjugate access the worst-case quantum cost is $`\Theta_\beta(K\sqrt n)`$. The [upper bound](precision.md#joint-phase-program-for-either-objective) takes the Hermitian part of a diagonal overlap. The [lower bound](precision-lower.md#complex-objectives) compares the work vectors at a marker and the root even when the processor discards private work. This extra argument matters because the clean proof below fixes the output phase.

@@ -255,6 +255,13 @@ trajectory costly. A [complex objective](../science/complex.md) changes
 another assumption. Its adjoint need not give access to its entrywise
 conjugate.
 
+Now take [two ordinary steps with the same complex device](../science/hierarchy.md).
+The first can reveal a direction set by the device. The second can
+require applying its conjugate to a direction that depends on it.
+At sufficiently small fixed error the worst-case call order for the
+root alone rises from $`\sqrt n`$ to $`n^{2/3}`$, even with unrestricted
+initialized work.
+
 Try holding the input fixed. In the [phase test](../science/feedback.md),
 every response tells you the address and none reveals the signs. Make
 one ordinary update and query again. The new state puts amplitude on

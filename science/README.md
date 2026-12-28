@@ -4,7 +4,7 @@
 
 A hidden objective sets the changes to $`2^n-1`$ angles of a known real Hopf tree. Which output must the circuit supply? A state fixes one column. A frame fixes the others too, including those used by the next decoder. If access ends before the user supplies an input, the builder must store a program.
 
-[Live frame](#one-update-on-the-full-frame) · [State and next gradient](#state-and-next-gradient) · [Initialization threshold](#initialization-threshold) · [Detached programs](#reuse-precision-and-storage) · [Other tasks](#what-changes-when-the-task-changes)
+[Live frame](#one-update-on-the-full-frame) · [State and next gradient](#state-and-next-gradient) · [Repeated updates](#repeated-updates) · [Initialization threshold](#initialization-threshold) · [Detached programs](#reuse-precision-and-storage) · [Other tasks](#what-changes-when-the-task-changes)
 
 ## One update on the full frame
 
@@ -32,6 +32,16 @@ The [update rule](model.md#the-update) uses the old signed incoming amplitudes. 
 | How far can the next objective move? | [Drift and the leading bias](weighted-drift.md) | [Correlated measurement](weighted-drift-readout.md) and [two reflections at a prescribed distance](weighted-drift-pair.md) |
 | What does initialization save for an arbitrary next loss? | [Optimal weighted call law](weighted-space.md) | [Order correction](weighted-proxy.md), [measured comparisons](weighted-pairs.md) and [batched circuit](weighted-batches.md) |
 | What if a classical vector must be accurate with probability $`2/3`$? | [Classical estimate](weighted.md#learning-a-classical-vector) | Two independent batches and sign recovery on a repeated loss |
+
+## Repeated updates
+
+For a [fixed number $`s`$ of ordinary updates](hierarchy.md), unrestricted initialized space and sufficiently small fixed error, the worst-case state and frame costs are both $`\Theta(n^{s/(s+1)})`$ without conjugate access to the complex reflection. One repeated device suffices for the lower bound.
+
+| Question | Argument | What it uses |
+|---|---|---|
+| Can the same device witness every prefix? | [Two calls per reflection](hierarchy-haar.md) | Two paths with opposite orientations and a root coherence that survives discards |
+| How can arbitrary starting angles be handled? | [Matching construction](hierarchy-upper.md) | Active subtrees, projected contractions, learned cuts and [fixed uses after disconnection](hierarchy-upper.md#fixed-uses-after-disconnection) |
+| Can the exponent be proved independently of the Haar result? | [Gaussian lower bound](hierarchy-gaussian.md) | A single reflection with independent Gaussian blocks and joint progress on path intervals |
 
 ## Initialization threshold
 

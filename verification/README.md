@@ -22,6 +22,8 @@ For a quick document check, run `python verification/check_navigation.py`. To re
 | [Tree and trajectories](verify_hopf_update.py) | Central differences of the scalar objective versus the marker formula | 570 derivatives for real and complex reflections, including zero incoming amplitudes. Maximum discrepancy below 1e-8. |
 | [Tree and trajectories](verify_hopf_update.py) | Direct rotations versus the transfer identity on 288 frames of depth 1 to 6 | Largest Frobenius residual below 2e-15. For the supported step 1/8 the largest degree-eight spectral error is below 3e-14. |
 | [Tree and trajectories](verify_hopf_update.py) | Exact sign experiments, an unstable scalar orbit, negative Fourier coefficients and a path estimate | 276 sign tables and 128 path checks. At step 128, an objective angle near 2e-13 separates the states by about 0.247 in trace distance. |
+| [Repeated updates](verify_hierarchy.py) | Full rotation trees, opposite paths, phase selection and Gaussian blocks | 48 single paths and 126 paired prefixes through six steps, including 18 comparisons to the full tree. Both tagged expansions tested through five steps. |
+| [Repeated frame construction](verify_hierarchy_upper.py) | Masked transfer, mass cuts, exchange, sine clock and offline reflection | 120 signed trees with 186 zero and 515 negative arrivals, 360 pairs of cut bounds, 12 exchange orientations, 345 clock tests and 45 cyclic program checks. |
 | [Gate budgets](verify_gates.py) | Reversible addresses, conditional phases, port recovery and swap simulation | 6,139 small trees and 80 deeper trees. 512 operator-norm phase comparisons. Three compact preparations with six copy banks. |
 | [Gate budgets](verify_gates.py) | Grouped generators, ordered Taylor coefficients and clean amplification | 108 frames and 60 series through degree eight. Rational error budgets pass for the 6, 18 and 71,540 call constructions. Both borrowed control sectors are checked. |
 | [Live batches](verify_batches.py) | Isometric encoding, shared controlled call, fourth-order cancellation and coherent decoding | Eleven batches with at least two per tree. Worst all-column error below 0.0009. |
@@ -72,6 +74,12 @@ For a quick document check, run `python verification/check_navigation.py`. To re
 | [Local trees](verify_local_tree.py) | Reverse derivatives, sign recovery, coherent routing and alternatives to the ordinary step | 4,583 probes over both geometries, including 3,096 nonincreasing moves. Full responses for all 30 choices of tree, size and Walsh row. |
 | [Local access](verify_local_access.py) | Rational score bounds, decoder inequalities and adaptive queries | At eleven path probes, classical feedback stays below 0.9419 and a coherent 5+6 split exceeds 0.9421. Checks cover 1,001 decoder inputs and 201 coherent protocols. |
 | [Navigation](check_navigation.py) | Repository-local links, heading destinations, milestone sequence and math delimiters | A clean report with 30 ordered milestones. |
+
+## Repeated gradient updates
+
+The [Haar checks](verify_hierarchy.py) compare the [two-path construction](../science/hierarchy-haar.md) to all split rotations and their inverse sweep on small trees. Across the paired prefixes the largest coherence error is below 0.291 times the proved bound. Giving both paths the same first projection breaks the projection identity. A reserve label of weight two produces an off-path gradient of norm about 0.029. A common phase mixes the two orders at length two. Independent tags isolate the alternating term. Halving the scale of the [Gaussian reflection](../science/hierarchy-gaussian.md) approximately quarters the normalized remainder.
+
+The [algorithm checks](verify_hierarchy_upper.py) compare the [all-column transfer](../science/hierarchy-upper.md#transferring-all-columns) to direct rotations, including masked splits. The Frobenius discrepancy stays below $`10^{-13}`$. Every adjoint exchange detects deliberately swapped indices. The cyclic test checks the error Gram matrix on the whole input space. These are finite tests of the proof ingredients. The uniform lower bounds and the general query accounting are analytical.
 
 ## Interpretation
 
